@@ -325,16 +325,68 @@ function vibra() {
   }
 }
 
-/* Mostra il fumetto in basso per qualche secondo. */
+/*
+  ---------- L'avviso in basso e il pulsante "Annulla" ----------
+  Come funziona "Annulla":
+  1. PRIMA di ogni azione (spuntare, staccare, eliminare...) facciamo una "fotocopia"
+     di tutti i dati con ricordaPerAnnulla();
+  2. dopo l'azione mostriamo l'avviso con il pulsante "Annulla";
+  3. se lo premi, rimettiamo la fotocopia al posto dei dati attuali: è come se l'azione
+     non fosse mai successa. Il resto dello storico non viene toccato.
+  La fotocopia vale solo finché l'avviso è visibile.
+*/
 let timerAvviso = null;
-function mostraAvviso(testo) {
-  elementoAvviso.textContent = testo;
+let ultimaCopia = null; // la "fotocopia" dei dati prima dell'ultima azione (null = niente da annullare)
+
+/*
+  Fa la fotocopia. JSON.stringify trasforma i dati in un testo: è un modo semplice
+  per farne una copia completa e indipendente (modificare i dati non cambia la copia).
+*/
+function ricordaPerAnnulla() {
+  ultimaCopia = JSON.stringify({ medicine: medicine, storico: storico });
+}
+
+/*
+  Mostra l'avviso in basso.
+  - testo: il messaggio;
+  - conAnnulla: true se vogliamo anche il pulsante "Annulla".
+*/
+function mostraAvviso(testo, conAnnulla) {
+  testoAvviso.textContent = testo;
+  pulsanteAnnullaAzione.hidden = !conAnnulla;
+  // classList.toggle(nome, condizione) aggiunge la classe se la condizione è vera, altrimenti la toglie.
+  elementoAvviso.classList.toggle("con-annulla", conAnnulla === true);
   elementoAvviso.classList.add("visibile");
-  clearTimeout(timerAvviso); // se c'era già un fumetto, ricomincia a contare
-  // setTimeout esegue una funzione dopo un certo tempo (in millesimi di secondo: 3500 = 3,5 s).
-  timerAvviso = setTimeout(function () {
-    elementoAvviso.classList.remove("visibile");
-  }, 3500);
+  clearTimeout(timerAvviso); // se c'era già un avviso, ricomincia a contare
+  // setTimeout esegue una funzione dopo un certo tempo (in millesimi di secondo: 6000 = 6 s).
+  timerAvviso = setTimeout(nascondiAvviso, conAnnulla ? 6000 : 3500);
+}
+
+/* Nasconde l'avviso: da quel momento non si può più annullare. */
+function nascondiAvviso() {
+  elementoAvviso.classList.remove("visibile");
+  ultimaCopia = null;
+}
+
+/* Hai premuto "Annulla": rimettiamo i dati com'erano prima dell'ultima azione. */
+function annullaUltimaAzione() {
+  if (ultimaCopia === null) {
+    return;
+  }
+  const copia = JSON.parse(ultimaCopia); // dal testo torniamo ai dati veri
+  medicine = copia.medicine;
+  storico = copia.storico;
+  ultimaCopia = null;
+
+  // Se stavi modificando una medicina che ora non c'è più, chiudiamo il modulo.
+  if (idInModifica !== null && !trovaMedicina(idInModifica)) {
+    terminaModifica();
+    pannelloAggiungi.open = false;
+  }
+
+  salvaTutto();
+  aggiornaTutto();
+  mostraAvviso("Azione annullata", false);
 }
 
 
@@ -347,6 +399,7 @@ function mostraAvviso(testo) {
   stacca la prossima pillola del blister.
 */
 function prendiDose(medicina, orario, data) {
+  ricordaPerAnnulla(); // la "fotocopia" per poter annullare
   let registrazione = { b: null, p: null };
 
   if (haBlister(medicina)) {
@@ -362,11 +415,13 @@ function prendiDose(medicina, orario, data) {
   salvaTutto();
   vibra();
   aggiornaTutto();
+  mostraAvviso(medicina.nome + " segnata come presa", true);
   controllaBlisterFinito(medicina);
 }
 
 /* Toglie la spunta a una dose di un certo giorno: se possibile, rimette la sua pillola nel blister. */
 function annullaDose(medicina, orario, data) {
+  ricordaPerAnnulla();
   const codice = codiceDose(medicina, orario);
   const dosi = dosiDelGiorno(data);
   const registrazione = dosi[codice];
@@ -379,6 +434,7 @@ function annullaDose(medicina, orario, data) {
   delete dosi[codice]; // delete toglie una voce da un oggetto
   salvaTutto();
   aggiornaTutto();
+  mostraAvviso("Spunta tolta: " + medicina.nome, true);
 }
 
 /* Hai toccato una bolla del blister. */
@@ -396,7 +452,10 @@ function toccaPillola(medicina, i) {
     if (!sicura) {
       return;
     }
-  } else {
+  }
+
+  ricordaPerAnnulla(); // la "fotocopia" prima di staccare
+  if (orario !== undefined) {
     // Colleghiamo la pillola alla prima dose di oggi non ancora presa: così si spunta anche in alto.
     dosiDelGiorno(dataDiOggi())[codiceDose(medicina, orario)] = { b: medicina.numeroBlister, p: i };
   }
@@ -406,14 +465,14 @@ function toccaPillola(medicina, i) {
   salvaTutto();
   vibra();
   aggiornaTutto();
+  mostraAvviso("Pillola di " + medicina.nome + " staccata", true);
   controllaBlisterFinito(medicina);
 }
 
 /* Rimette una pillola nel blister (per correggere un tocco sbagliato). */
 function rimettiPillola(medicina, i) {
-  if (!confirm("Vuoi rimettere questa pillola nel blister?")) {
-    return;
-  }
+  // Niente più "Sei sicura?": se è stato un tocco sbagliato, c'è il pulsante Annulla.
+  ricordaPerAnnulla();
   medicina.scoppiate[i] = false;
 
   // Se quella pillola era collegata a una dose (di qualunque giorno), togliamo anche quella spunta.
@@ -429,6 +488,7 @@ function rimettiPillola(medicina, i) {
 
   salvaTutto();
   aggiornaTutto();
+  mostraAvviso("Pillola rimessa nel blister", true);
 }
 
 /*
@@ -450,10 +510,13 @@ function controllaBlisterFinito(medicina) {
     salvaTutto();
     aggiornaTutto();
 
+    // Se l'avviso dell'ultima pillola è ancora visibile, "Annulla" resta disponibile:
+    // annullerebbe insieme l'ultima pillola e il cambio di blister.
+    const siPuoAnnullare = ultimaCopia !== null;
     if (m.blisterRimasti > 0) {
-      mostraAvviso("🎉 Blister finito! Ecco quello nuovo di " + m.nome);
+      mostraAvviso("Blister finito! Ecco quello nuovo di " + m.nome, siPuoAnnullare);
     } else {
-      mostraAvviso("🛒 Hai finito l'ultimo blister di " + m.nome + ": è ora di comprarne altri!");
+      mostraAvviso("Hai finito l'ultimo blister di " + m.nome + ": è ora di comprarne altri", siPuoAnnullare);
     }
   }, 1000);
 }
@@ -478,6 +541,7 @@ function aggiungiScorta(medicina) {
     return;
   }
 
+  ricordaPerAnnulla();
   // Se la scorta era finita, il primo blister nuovo diventa subito quello in uso.
   if (medicina.blisterRimasti === 0) {
     medicina.numeroBlister = medicina.numeroBlister + 1;
@@ -487,14 +551,13 @@ function aggiungiScorta(medicina) {
 
   salvaTutto();
   aggiornaTutto();
-  mostraAvviso("🛍️ Aggiunti " + quanti + " blister di " + medicina.nome);
+  mostraAvviso("Aggiunti " + quanti + " blister di " + medicina.nome, true);
 }
 
 /* Elimina una medicina, dopo aver chiesto conferma. */
 function eliminaMedicina(medicina) {
-  if (!confirm('Vuoi davvero eliminare "' + medicina.nome + '"?')) {
-    return;
-  }
+  // Niente più "Sei sicura?": se l'hai eliminata per sbaglio, c'è il pulsante Annulla.
+  ricordaPerAnnulla();
   // filter tiene solo gli elementi per cui la funzione risponde "vero".
   medicine = medicine.filter(function (m) {
     return m.id !== medicina.id;
@@ -514,6 +577,7 @@ function eliminaMedicina(medicina) {
   }
   salvaTutto();
   aggiornaTutto();
+  mostraAvviso(medicina.nome + " eliminata", true);
 }
 
 
@@ -524,6 +588,42 @@ function eliminaMedicina(medicina) {
    leggendo i dati. Per i testi scritti da te usiamo sempre textContent:
    il browser li tratta come semplice testo, ed è più sicuro.
 */
+
+/*
+  Le icone a linea, disegnate in SVG (come l'illustrazione dell'intestazione).
+  Sono testi scritti da noi, sempre uguali: per questo possiamo inserirli con innerHTML
+  senza rischi. Per i testi scritti da te, invece, usiamo sempre textContent.
+*/
+const ICONE = {
+  matita: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>',
+  piu: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  cestino: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg>'
+};
+
+/*
+  Crea un pulsante "leggero" della barra delle azioni: icona + testo.
+  - testo:  la scritta del pulsante;
+  - icona:  una delle icone qui sopra;
+  - classe: classi CSS in più (es. "azione-elimina" per il rosso);
+  - azione: la funzione da eseguire quando lo tocchi.
+*/
+function creaAzione(testo, icona, classe, azione) {
+  const pulsante = document.createElement("button");
+  pulsante.type = "button";
+  pulsante.className = "azione " + classe;
+
+  const spazioIcona = document.createElement("span");
+  spazioIcona.className = "icona";
+  spazioIcona.innerHTML = icona;
+
+  const scritta = document.createElement("span");
+  scritta.textContent = testo;
+
+  pulsante.appendChild(spazioIcona);
+  pulsante.appendChild(scritta);
+  pulsante.addEventListener("click", azione);
+  return pulsante;
+}
 
 /* Troviamo una volta sola gli elementi della pagina che ci servono (tramite il loro id). */
 const elementoSaluto = document.getElementById("saluto");
@@ -539,16 +639,25 @@ const notaGiorno = document.getElementById("nota-giorno");
 const listaBlister = document.getElementById("lista-blister");
 const vuotoBlister = document.getElementById("vuoto-blister");
 const elementoAvviso = document.getElementById("avviso");
+const testoAvviso = document.getElementById("testo-avviso");
+const pulsanteAnnullaAzione = document.getElementById("annulla-azione");
+const testoVuotoOggi = document.getElementById("testo-vuoto-oggi");
+const pulsanteVaiAdAggiungi = document.getElementById("vai-ad-aggiungi");
+// Le due "pagine" e le due linguette del menu in basso.
+const vistaOggi = document.getElementById("vista-oggi");
+const vistaBlister = document.getElementById("vista-blister");
+const tabOggi = document.getElementById("tab-oggi");
+const tabBlister = document.getElementById("tab-blister");
 
 /* Saluto in base all'ora e data di oggi. */
 function mostraIntestazione() {
   const ora = new Date().getHours();
   if (ora < 12) {
-    elementoSaluto.textContent = "Buongiorno ☀️";
+    elementoSaluto.textContent = "Buongiorno!";
   } else if (ora < 18) {
-    elementoSaluto.textContent = "Buon pomeriggio 🌼";
+    elementoSaluto.textContent = "Buon pomeriggio!";
   } else {
-    elementoSaluto.textContent = "Buonasera 🌙";
+    elementoSaluto.textContent = "Buonasera!";
   }
   const opzioni = { weekday: "long", day: "numeric", month: "long" };
   elementoDataOggi.textContent = new Date().toLocaleDateString("it-IT", opzioni);
@@ -577,33 +686,34 @@ function mostraStrisciaGiorni() {
     pulsante.setAttribute("aria-pressed", data === giornoScelto ? "true" : "false");
     pulsante.setAttribute("aria-label", nomeGiorno(data));
 
-    // In alto: "Ieri", "Oggi", "Domani" oppure il giorno della settimana abbreviato ("lun").
+    // In alto: il giorno della settimana abbreviato, con la prima lettera maiuscola ("Gio").
     const nome = document.createElement("span");
     nome.className = "giorno-nome";
-    if (spostamento >= -1 && spostamento <= 1) {
-      nome.textContent = nomeGiorno(data);
-    } else {
-      nome.textContent = giornoData.toLocaleDateString("it-IT", { weekday: "short" });
-    }
+    const abbreviato = giornoData.toLocaleDateString("it-IT", { weekday: "short" });
+    nome.textContent = abbreviato.charAt(0).toUpperCase() + abbreviato.slice(1);
 
     // In mezzo: il numero del giorno.
     const numero = document.createElement("span");
     numero.className = "giorno-numero";
     numero.textContent = giornoData.getDate();
 
-    // In basso: il pallino (solo per oggi e i giorni passati, se c'erano dosi).
+    // In basso: il pallino, solo se in quel giorno ci sono dosi.
+    //   verde = tutto preso; arancione = giorno passato con qualcosa di dimenticato;
+    //   grigio = dosi in programma (oggi non ancora finite, oppure giorni futuri).
     const pallino = document.createElement("span");
     pallino.className = "giorno-pallino";
-    if (data <= oggi) {
-      const previste = dosiPreviste(data);
+    const previste = dosiPreviste(data);
+    if (previste.length > 0) {
       const registrate = storico[data] || {};
       const prese = previste.filter(function (d) {
         return codiceDose(d.medicina, d.orario) in registrate;
       }).length;
-      if (previste.length > 0 && prese === previste.length) {
-        pallino.classList.add("completo");      // verde: tutto preso
-      } else if (previste.length > 0 && data < oggi) {
-        pallino.classList.add("mancante");      // arancione: un giorno passato con qualcosa di dimenticato
+      if (data <= oggi && prese === previste.length) {
+        pallino.classList.add("completo");
+      } else if (data < oggi) {
+        pallino.classList.add("mancante");
+      } else {
+        pallino.classList.add("previsto");
       }
     }
 
@@ -618,8 +728,10 @@ function mostraStrisciaGiorni() {
     strisciaGiorni.appendChild(pulsante);
   }
 
-  if (daCentrare) {
-    // All'avvio: scorriamo la striscia in modo che il giorno scelto (oggi) sia al centro.
+  // clientWidth è la larghezza visibile della striscia: vale 0 se la pagina "Oggi" è nascosta,
+  // e in quel caso non possiamo centrare (lo faremo quando la pagina torna visibile).
+  if (daCentrare && strisciaGiorni.clientWidth > 0) {
+    // Scorriamo la striscia in modo che il giorno scelto (oggi) sia al centro.
     const scelto = strisciaGiorni.querySelector(".scelto");
     strisciaGiorni.scrollLeft = scelto.offsetLeft - (strisciaGiorni.clientWidth - scelto.offsetWidth) / 2;
     daCentrare = false;
@@ -638,19 +750,9 @@ function mostraListaGiorno() {
   const dosiRegistrate = storico[giornoScelto] || {};
   const dosi = dosiPreviste(giornoScelto);
 
-  // Il titolo cambia in base al giorno.
-  if (giornoScelto === oggi) {
-    titoloGiorno.textContent = "🌸 Da prendere oggi";
-  } else if (ePassato) {
-    titoloGiorno.textContent = "📖 " + nomeGiorno(giornoScelto);
-  } else {
-    titoloGiorno.textContent = "🗓️ " + nomeGiorno(giornoScelto);
-  }
-  // La prima lettera maiuscola (es. "lunedì" → "Lunedì"): la gestisce il CSS solo per la data in alto,
-  // qui lo facciamo a mano: prima lettera in maiuscolo + il resto del testo.
-  const titolo = titoloGiorno.textContent;
-  const spazio = titolo.indexOf(" ") + 1;
-  titoloGiorno.textContent = titolo.slice(0, spazio) + titolo.charAt(spazio).toUpperCase() + titolo.slice(spazio + 1);
+  // Il titolo: "Le dosi di oggi", "Le dosi di ieri", "Le dosi di lunedì 3 dicembre"...
+  // toLowerCase() rende tutto minuscolo ("Oggi" → "oggi").
+  titoloGiorno.textContent = "Le dosi di " + nomeGiorno(giornoScelto).toLowerCase();
 
   let quantePrese = 0;
 
@@ -730,20 +832,27 @@ function mostraListaGiorno() {
       }
     });
 
-    // Montiamo i pezzi uno dentro l'altro, poi aggiungiamo la voce alla lista.
-    pulsante.appendChild(spunta);
+    // La lineetta verticale che separa l'ora dal nome.
+    const divisore = document.createElement("span");
+    divisore.className = "divisore";
+
+    // Montiamo i pezzi in ordine (ora | nome ... cerchietto), poi aggiungiamo la voce alla lista.
     pulsante.appendChild(ora);
+    pulsante.appendChild(divisore);
     pulsante.appendChild(dettagli);
+    pulsante.appendChild(spunta);
     voce.appendChild(pulsante);
     listaOggi.appendChild(voce);
   }
 
   // Il messaggio quando la lista è vuota.
+  // (il pulsante "Aggiungi medicina" compare solo se non hai ancora nessuna medicina).
   vuotoOggi.hidden = dosi.length > 0;
+  pulsanteVaiAdAggiungi.hidden = medicine.length > 0;
   if (medicine.length === 0) {
-    vuotoOggi.textContent = "Non hai ancora medicine. Aggiungine una qui sotto! 👇";
+    testoVuotoOggi.textContent = "Non hai ancora medicine.";
   } else {
-    vuotoOggi.textContent = "Nessuna medicina in questo giorno.";
+    testoVuotoOggi.textContent = "Nessuna medicina in questo giorno.";
   }
 
   // Riepilogo, barra e nota: cambiano se il giorno è passato, oggi o futuro.
@@ -752,11 +861,13 @@ function mostraListaGiorno() {
   if (dosi.length === 0) {
     elementoRiepilogo.textContent = "";
   } else if (eFuturo) {
-    elementoRiepilogo.textContent = "In programma: " + dosi.length + (dosi.length === 1 ? " dose" : " dosi");
+    elementoRiepilogo.textContent = dosi.length + " in programma";
     notaGiorno.textContent = "Potrai spuntarle quando arriva il giorno.";
     notaGiorno.hidden = false;
   } else if (quantePrese === dosi.length) {
-    elementoRiepilogo.textContent = ePassato ? "✅ Quel giorno hai preso tutto!" : "🎉 Hai preso tutto per oggi, brava!";
+    elementoRiepilogo.textContent = quantePrese + " di " + dosi.length + " prese";
+    notaGiorno.textContent = ePassato ? "Quel giorno hai preso tutto." : "Hai preso tutto per oggi, brava!";
+    notaGiorno.hidden = false;
   } else {
     elementoRiepilogo.textContent = quantePrese + " di " + dosi.length + " prese";
     if (ePassato) {
@@ -808,18 +919,6 @@ function creaSchedaBlister(medicina) {
     testa.appendChild(badge);
   }
 
-  // La matita per modificare la medicina.
-  const pulsanteModifica = document.createElement("button");
-  pulsanteModifica.type = "button";
-  pulsanteModifica.className = "pulsante-icona";
-  pulsanteModifica.textContent = "✏️";
-  pulsanteModifica.setAttribute("aria-label", "Modifica " + medicina.nome);
-  pulsanteModifica.title = "Modifica"; // il suggerimento che compare passando col mouse
-  pulsanteModifica.addEventListener("click", function () {
-    iniziaModifica(medicina);
-  });
-  testa.appendChild(pulsanteModifica);
-
   scheda.appendChild(testa);
 
   // --- Il corpo: tre casi possibili ---
@@ -827,7 +926,7 @@ function creaSchedaBlister(medicina) {
     // Caso 1: medicina della prima versione, senza dati sul blister.
     const messaggio = document.createElement("p");
     messaggio.className = "blister-finito";
-    messaggio.textContent = "Questa medicina è della versione precedente: tocca la matita ✏️ e aggiungi i dati del blister.";
+    messaggio.textContent = "Questa medicina è della versione precedente: tocca «Modifica» qui sotto e aggiungi i dati del blister.";
     scheda.appendChild(messaggio);
 
   } else if (medicina.blisterRimasti === 0) {
@@ -912,29 +1011,24 @@ function creaSchedaBlister(medicina) {
     }
   }
 
-  // --- I pulsanti in fondo ---
+  // --- La barra delle azioni in fondo: Modifica · Ho comprato blister · Elimina ---
   const azioni = document.createElement("div");
   azioni.className = "azioni-blister";
 
+  azioni.appendChild(creaAzione("Modifica", ICONE.matita, "", function () {
+    iniziaModifica(medicina);
+  }));
+
+  // "Ho comprato blister" non serve per le medicine della prima versione (non hanno ancora un blister).
   if (!eVecchiaVersione(medicina)) {
-    const pulsanteScorta = document.createElement("button");
-    pulsanteScorta.type = "button";
-    pulsanteScorta.className = "pulsante-secondario";
-    pulsanteScorta.textContent = "🛍️ Ho comprato blister";
-    pulsanteScorta.addEventListener("click", function () {
+    azioni.appendChild(creaAzione("Ho comprato blister", ICONE.piu, "", function () {
       aggiungiScorta(medicina);
-    });
-    azioni.appendChild(pulsanteScorta);
+    }));
   }
 
-  const pulsanteElimina = document.createElement("button");
-  pulsanteElimina.type = "button";
-  pulsanteElimina.className = "pulsante-elimina";
-  pulsanteElimina.textContent = "🗑️ Elimina";
-  pulsanteElimina.addEventListener("click", function () {
+  azioni.appendChild(creaAzione("Elimina", ICONE.cestino, "azione-elimina", function () {
     eliminaMedicina(medicina);
-  });
-  azioni.appendChild(pulsanteElimina);
+  }));
 
   scheda.appendChild(azioni);
   return scheda; // "return" restituisce la scheda pronta a chi ha chiamato la funzione
@@ -980,6 +1074,7 @@ const bloccoPlacebo = document.getElementById("campo-placebo");
 const campoPlacebo = document.getElementById("placebo");
 const campoRighe = document.getElementById("righe");
 const titoloPannello = document.getElementById("titolo-pannello");
+const iconaPannello = document.getElementById("icona-pannello");
 const pulsanteSalva = document.getElementById("pulsante-salva");
 const pulsanteAnnulla = document.getElementById("annulla-modifica");
 
@@ -1059,8 +1154,9 @@ function iniziaModifica(medicina) {
   }
 
   // Cambiamo i testi, così si capisce che stai modificando e non aggiungendo.
-  titoloPannello.textContent = "✏️ Modifica: " + medicina.nome;
-  pulsanteSalva.textContent = "Salva modifiche ✏️";
+  titoloPannello.textContent = "Modifica: " + medicina.nome;
+  iconaPannello.innerHTML = ICONE.matita;
+  pulsanteSalva.textContent = "Salva modifiche";
   pulsanteAnnulla.hidden = false;
   pannelloAggiungi.classList.add("in-modifica");
   pannelloAggiungi.open = true;
@@ -1084,8 +1180,9 @@ function terminaModifica() {
   bloccoPlacebo.hidden = true;
   disegnaCampiOrario();
   elementoErrore.textContent = "";
-  titoloPannello.textContent = "➕ Aggiungi una medicina";
-  pulsanteSalva.textContent = "Salva medicina 💖";
+  titoloPannello.textContent = "Aggiungi medicina";
+  iconaPannello.innerHTML = ICONE.piu;
+  pulsanteSalva.textContent = "Salva medicina";
   pulsanteAnnulla.hidden = true;
   pannelloAggiungi.classList.remove("in-modifica");
 }
@@ -1246,6 +1343,7 @@ form.addEventListener("submit", function (evento) {
   if (idInModifica !== null) {
     const medicina = trovaMedicina(idInModifica);
     if (medicina) {
+      ricordaPerAnnulla(); // la "fotocopia" prima di cambiare la medicina
       applicaModifiche(medicina, {
         nome: nome,
         dosaggio: dosaggio,
@@ -1259,7 +1357,7 @@ form.addEventListener("submit", function (evento) {
         blisterRimasti: quantiBlister
       });
       salvaTutto();
-      mostraAvviso("✏️ Modifiche a " + nome + " salvate!");
+      mostraAvviso("Modifiche a " + nome + " salvate", true);
     }
     terminaModifica();
     pannelloAggiungi.open = false;
@@ -1286,6 +1384,7 @@ form.addEventListener("submit", function (evento) {
     numeroBlister: 1,
     scoppiate: nuovoBlister(pillole)
   };
+  ricordaPerAnnulla(); // la "fotocopia" prima di aggiungere
   medicine.push(nuovaMedicina);
   salvaTutto();
 
@@ -1294,8 +1393,52 @@ form.addEventListener("submit", function (evento) {
   pannelloAggiungi.open = false;
 
   aggiornaTutto();
-  mostraAvviso("💊 " + nome + " aggiunta!");
+  mostraAvviso(nome + " aggiunta", true);
 });
+
+/* ============================================================
+   IL MENU IN BASSO: "Oggi" e "Blister"
+   Le due pagine sono sempre nel file: ne mostriamo una e nascondiamo l'altra.
+   ============================================================ */
+function mostraVista(quale) {
+  const eOggi = quale === "oggi";
+  vistaOggi.hidden = !eOggi;
+  vistaBlister.hidden = eOggi;
+  tabOggi.classList.toggle("attivo", eOggi);
+  tabBlister.classList.toggle("attivo", !eOggi);
+  // aria-current dice ai lettori vocali qual è la pagina attiva.
+  if (eOggi) {
+    tabOggi.setAttribute("aria-current", "page");
+    tabBlister.removeAttribute("aria-current");
+  } else {
+    tabBlister.setAttribute("aria-current", "page");
+    tabOggi.removeAttribute("aria-current");
+  }
+  window.scrollTo(0, 0); // torniamo in cima alla pagina
+
+  if (eOggi) {
+    // Tornando su "Oggi" rimettiamo il giorno scelto al centro della striscia.
+    daCentrare = true;
+    mostraStrisciaGiorni();
+  }
+}
+
+tabOggi.addEventListener("click", function () {
+  mostraVista("oggi");
+});
+tabBlister.addEventListener("click", function () {
+  mostraVista("blister");
+});
+
+/* Il pulsante "Aggiungi medicina" della pagina Oggi: porta al modulo nella pagina Blister. */
+pulsanteVaiAdAggiungi.addEventListener("click", function () {
+  mostraVista("blister");
+  pannelloAggiungi.open = true;
+  pannelloAggiungi.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+/* Il pulsante "Annulla" dell'avviso in basso. */
+pulsanteAnnullaAzione.addEventListener("click", annullaUltimaAzione);
 
 /*
   Se torni sull'app dopo un po' (per esempio il giorno dopo), ridisegniamo tutto:
