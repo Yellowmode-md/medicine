@@ -56,6 +56,15 @@ body {
   line-height: 1.45;
 }
 
+/*
+  L'attributo "hidden" deve vincere SEMPRE, anche sugli elementi a cui diamo un "display"
+  (flex, grid...): senza questa regola alcuni elementi nascosti resterebbero visibili.
+  !important = "questa regola vince sulle altre".
+*/
+[hidden] {
+  display: none !important;
+}
+
 /* Nasconde un testo alla vista ma lo lascia ai lettori vocali (es. i nomi dei colori). */
 .solo-lettori {
   position: absolute;
@@ -137,8 +146,8 @@ body {
 main {
   max-width: 640px;          /* sul computer non si allarga troppo */
   margin: 0 auto;
-  /* Spazio in fondo: così il menu in basso non copre l'ultimo contenuto. */
-  padding: 0 16px calc(var(--altezza-menu) + 40px + env(safe-area-inset-bottom));
+  /* Spazio in fondo: così il menu in basso e il pulsante "+" non coprono l'ultimo contenuto. */
+  padding: 0 16px calc(var(--altezza-menu) + 100px + env(safe-area-inset-bottom));
 }
 
 .scheda {
@@ -188,6 +197,17 @@ h1, h2, h3 {
   margin: 8px 0 0;
   color: var(--testo-tenue);
   font-size: 0.85em;
+}
+/* La serie di giorni ("🔥 5 giorni di fila"): una pastiglia color pesca chiaro. */
+.serie {
+  display: inline-block;
+  margin: 10px 0 0;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #FDEBDD;
+  color: #8A4B1F;
+  font-size: 0.85em;
+  font-weight: 700;
 }
 .illustrazione {
   width: 130px;
@@ -440,6 +460,56 @@ h1, h2, h3 {
   background: rgba(255, 255, 255, 0.6);
 }
 
+/* Dose in ritardo: riga color pesca, cerchio arancione e l'etichetta "in ritardo". */
+.dose.in-ritardo {
+  background: #FFF4EC;
+  border-color: #F5C9A6;
+}
+.dose.in-ritardo .spunta {
+  border-color: #E39B6B;
+}
+.dose.in-ritardo .ora {
+  background: #FDE3CF;
+  color: #8A4B1F;
+}
+.etichetta-ritardo {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #E39B6B;
+  color: var(--bianco);
+  font-size: 0.72em;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+/* "Prossima dose alle 20:00": una riga con l'orologino, sopra la lista. */
+.prossima-dose {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: -4px 0 12px;
+  color: var(--lavanda-scuro);
+  font-size: 0.9em;
+  font-weight: 700;
+}
+.prossima-dose::before {
+  content: "🕗";
+}
+
+/* I titoletti dei momenti della giornata (☀️ Mattina, 🌤️ Pomeriggio, 🌙 Sera). */
+.titolo-momento {
+  margin: 14px 0 6px 4px;
+  color: var(--testo-tenue);
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.titolo-momento:first-child {
+  margin-top: 0;
+}
+
 /* Dosi dei giorni futuri: non si possono spuntare, quindi più sbiadite e tratteggiate. */
 .dose:disabled {
   border-style: dashed;
@@ -564,6 +634,27 @@ h1, h2, h3 {
     0 4px 12px rgba(100, 116, 139, 0.25),
     6px 6px 0 -1px #e2e8f0,
     12px 12px 0 -2px #edf1f5;
+}
+
+/*
+  Il bollino "×2" (quanti blister hai): sta sull'angolo in basso a destra del blister,
+  sopra la pila dei fogli di scorta. "position: absolute" lo toglie dalla griglia delle pillole
+  e lo posiziona rispetto al blister (che ha "position: relative").
+*/
+.badge-scorta {
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  z-index: 1;
+  background: var(--bianco);
+  color: var(--lavanda-scuro);
+  border: 2px solid var(--lilla);
+  font-weight: 800;
+  font-size: 0.85em;
+  padding: 2px 10px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(41, 35, 61, 0.15);
+  pointer-events: none;      /* non "ruba" i tocchi alle pillole vicine */
 }
 
 /* Ogni "bolla" di plastica del blister è un pulsante. */
@@ -724,22 +815,26 @@ h1, h2, h3 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 2px;
+  gap: 8px;
   margin-top: 16px;
-  padding-top: 8px;
+  padding-top: 12px;
   border-top: 1px solid var(--bordo);
 }
+/* Ogni azione è un pulsante grande e comodo (almeno 48px di altezza), su fondo lilla chiaro. */
 .azione {
+  flex: 1 1 auto;            /* le azioni si dividono lo spazio della riga (in base a quanto sono lunghe) */
+  white-space: nowrap;       /* il testo resta su una riga sola */
+  justify-content: center;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: transparent;
+  background: var(--avorio);
   border: none;
-  padding: 0 8px;
+  padding: 0 12px;
   color: var(--testo);
-  font-size: 0.8em;
+  font-size: 0.9em;
   font-weight: 600;
-  border-radius: 12px;
+  border-radius: 14px;
 }
 .azione:hover {
   background: var(--lilla);
@@ -903,6 +998,31 @@ select:focus {
   outline-offset: 2px;
 }
 
+/* Le iconcine dei tipi (pillole, gocce, iniezioni) dentro i pulsantini. */
+.icona-tipo {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* I 7 giorni della settimana: una griglia di 7 colonne uguali, così stanno su una riga. */
+.gruppo-giorni {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+.gruppo-giorni .chip > span {
+  justify-content: center;
+  padding: 0;
+  min-height: 42px;
+  font-size: 0.8em;
+}
+
 /* Le mini-pillole disegnate dentro i pulsantini della forma. */
 .anteprima {
   display: inline-block;
@@ -1008,6 +1128,307 @@ button {
   border: none;
   font-weight: 700;
   padding: 0 20px;
+}
+
+
+/* "Segna tutte le medicine prese": largo quanto la scheda, lilla, con la spunta. */
+.pulsante-segna-tutte {
+  width: 100%;
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--lilla);
+  color: var(--lavanda-scuro);
+  border: none;
+  font-weight: 700;
+  padding: 0 16px;
+}
+/* "display: flex" qui sopra vincerebbe sull'attributo hidden: diciamo esplicitamente di nasconderlo. */
+.pulsante-segna-tutte[hidden] {
+  display: none;
+}
+.pulsante-segna-tutte svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pulsante-segna-tutte:active {
+  transform: translateY(2px);
+}
+
+/* Nella pagina Blister: il riquadro per gocce e iniezioni (al posto del blister). */
+.box-tipo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 16px;
+  background: var(--avorio);
+  border-radius: 16px;
+}
+.cerchio-tipo {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  /* Il colore scelto per la medicina, schiarito con il bianco. */
+  background: color-mix(in srgb, var(--colore) 35%, white);
+  color: var(--prugna);
+}
+.cerchio-tipo svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.box-tipo strong {
+  display: block;
+}
+.nota-tipo {
+  color: var(--testo-tenue);
+  font-size: 0.85em;
+}
+
+
+/* ---------- 11 bis. SIRINGA E BOCCETTA ---------- */
+
+/* Il pulsante che contiene il disegno: un riquadro avorio, senza bordo. */
+.contenitore {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 18px 12px;
+  min-height: 0;
+  background: var(--avorio);
+  border: none;
+  border-radius: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+.contenitore svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;         /* le gocce possono uscire un po' dal disegno */
+}
+.contenitore-iniezione svg {
+  max-width: 290px;
+}
+.contenitore-gocce svg {
+  max-width: 130px;
+}
+.contenitore:active {
+  transform: scale(0.98);
+}
+/* Vuota: un po' sbiadita. */
+.contenitore.vuota svg {
+  opacity: 0.55;
+}
+
+/* Il riquadro attorno alla siringa/boccetta: serve per mettere il bollino "×2" nel suo angolo. */
+.riquadro-contenitore {
+  position: relative;
+}
+
+/* La riga sotto la siringa/boccetta: "Restano ... " e il pulsantino "↻ Nuova siringa". */
+.riga-info {
+  display: flex;
+  flex-wrap: wrap;           /* se non c'è spazio, il pulsantino va a capo */
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
+  margin-top: 14px;
+}
+.riga-info .info-blister {
+  margin: 0;
+}
+.pulsante-nuova {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 0;
+  padding: 4px 12px;
+  border: 1.5px solid var(--lilla);
+  border-radius: 999px;
+  background: var(--bianco);
+  color: var(--lavanda-scuro);
+  font-size: 0.8em;
+  font-weight: 700;
+}
+.pulsante-nuova svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Quando la siringa/boccetta è vuota, il pulsantino si colora: è il momento di usarlo. */
+.pulsante-nuova.evidenzia {
+  background: var(--lavanda-scuro);
+  border-color: var(--lavanda-scuro);
+  color: var(--bianco);
+}
+
+/* I liquidi e le gocce hanno il colore scelto per la medicina. */
+.liquido-siringa,
+.liquido-boccetta,
+.gocciolina,
+.goccia-che-cade {
+  fill: var(--colore);
+}
+
+/*
+  Il liquido si accorcia in base a --livello (1 = pieno, 0 = vuoto).
+  transform-box: fill-box → la trasformazione usa il rettangolo stesso come riferimento;
+  transform-origin → il punto che resta fermo (per la siringa: il lato dell'ago).
+  transition → quando --livello cambia, il liquido scende piano invece che di colpo.
+*/
+.liquido-siringa {
+  transform-box: fill-box;
+  transform-origin: right center;
+  transform: scaleX(var(--livello, 1));
+  transition: transform 0.7s ease;
+}
+/* Lo stantuffo avanza di quanto si è accorciato il liquido (103 = la sua lunghezza da pieno). */
+.stantuffo {
+  transform: translateX(calc((1 - var(--livello, 1)) * 103px));
+  transition: transform 0.7s ease;
+}
+.liquido-boccetta {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transform: scaleY(var(--livello, 1));
+  transition: transform 0.7s ease;
+}
+
+/* Le gocce sono invisibili, finché non parte l'animazione. */
+.gocciolina,
+.goccia-che-cade {
+  opacity: 0;
+}
+
+/* --- Le animazioni quando la tocchi (classe "usata") --- */
+.contenitore.usata .gocciolina {
+  animation: schizzo 0.7s ease-out;
+}
+/* Senza dati la siringa resta piena: lo stantuffo fa solo una "spinta" avanti e indietro. */
+.contenitore.usata.senza-scorta .spinta {
+  animation: spinta 0.6s ease;
+}
+.corpo-boccetta {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+.contenitore.usata .corpo-boccetta {
+  animation: inclina 0.7s ease;
+}
+.pompetta {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.contenitore.usata .pompetta {
+  animation: strizza 0.4s ease;
+}
+.contenitore.usata .goccia-che-cade {
+  animation: cade 0.8s ease-in 0.15s;
+}
+
+@keyframes schizzo {
+  0%   { opacity: 0; transform: translate(0, 0) scale(0.5); }
+  25%  { opacity: 1; transform: translate(3px, 0) scale(1); }
+  100% { opacity: 0; transform: translate(12px, 14px) scale(0.6); }
+}
+@keyframes spinta {
+  0%, 100% { transform: translateX(0); }
+  45%      { transform: translateX(14px); }
+}
+@keyframes inclina {
+  0%, 100% { transform: rotate(0deg); }
+  35%      { transform: rotate(14deg); }
+  70%      { transform: rotate(-4deg); }
+}
+@keyframes strizza {
+  0%, 100% { transform: scale(1, 1); }
+  40%      { transform: scale(1.2, 0.75); }
+}
+@keyframes cade {
+  0%   { opacity: 0; transform: translateY(0) scale(0.6); }
+  15%  { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(60px) scale(0.9); }
+}
+
+/* ---------- 11 ter. LE COSE DA PRENDERE OGGI (pagina Medicine) ---------- */
+
+/* L'etichetta in alto a destra nella scheda: icona (+ orari se mancano dosi). */
+.etichetta-oggi {
+  margin-left: auto;         /* la spinge a destra */
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.85em;
+  font-weight: 700;
+  white-space: nowrap;       /* gli orari restano su una riga */
+}
+.etichetta-oggi svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;      /* l'icona prende il colore del testo */
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Da prendere: lavanda pieno con scritta bianca, così salta all'occhio. */
+.stato-da-prendere {
+  background: var(--lavanda-scuro);
+  color: var(--bianco);
+}
+/* Presa: cerchietto verde salvia con la spunta. */
+.stato-presa {
+  background: var(--salvia);
+  color: var(--salvia-scuro);
+  padding: 4px;
+}
+.stato-presa svg {
+  stroke-width: 3;
+}
+/* Oggi no: lunetta grigia, discreta. */
+.stato-non-oggi {
+  background: var(--grigio-chip);
+  color: var(--testo-tenue);
+  padding: 4px;
+}
+
+/* La scheda di una medicina che oggi non va presa è un po' più tenue. */
+.scheda-blister.non-oggi {
+  opacity: 0.7;
+}
+/*
+  Già presa oggi: solo lo SFONDO della scheda diventa lilla semitrasparente (senza bordo né ombra).
+  Il contenuto (nome, blister, siringa...) resta ben visibile.
+  rgba(238, 232, 247, 0.6) è il nostro lilla (#EEE8F7) con il 60% di opacità.
+*/
+.scheda-blister.presa-oggi {
+  background: rgba(238, 232, 247, 0.6);
+  border-color: transparent;
+  box-shadow: none;
+  transition: background 0.4s;
 }
 
 
@@ -1154,6 +1575,10 @@ button {
   font-weight: 600;
   line-height: 1.35;
   box-shadow: 0 4px 16px rgba(41, 35, 61, 0.05);
+  /* Anche il fumetto si può toccare: il cursore diventa la "manina" e niente riquadro grigio al tocco. */
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;         /* toccandolo più volte non si seleziona il testo */
 }
 /* La codina: un quadratino bianco ruotato di 45° che spunta dal lato sinistro. */
 .fumetto::before {
@@ -1209,6 +1634,251 @@ button {
 }
 
 
+/* ---------- 13 ter. GLI UMORI DELLA MASCOTTE ---------- */
+
+/* All'inizio si vede solo il sorriso normale: le altre bocche e le sopracciglia sono nascoste. */
+.bocca-felice,
+.bocca-preoccupata,
+.sopracciglia {
+  display: none;
+}
+/* Felice (hai preso tutto): bocca aperta contenta. */
+.mascotte.felice .bocca-normale { display: none; }
+.mascotte.felice .bocca-felice { display: inline; }
+/* Preoccupata (c'è una dose in ritardo): bocca storta e sopracciglia all'insù. */
+.mascotte.preoccupata .bocca-normale { display: none; }
+.mascotte.preoccupata .bocca-preoccupata,
+.mascotte.preoccupata .sopracciglia { display: inline; }
+/* Quando è preoccupata non saluta: il braccino sta fermo. */
+.mascotte.preoccupata .braccio-saluto {
+  animation: none;
+}
+
+
+/* ---------- 13 quater. LA FESTA: I CORIANDOLI ---------- */
+
+/* Il contenitore copre tutto lo schermo, ma non "ruba" i tocchi (pointer-events: none). */
+.coriandoli {
+  position: fixed;
+  inset: 0;                  /* = top, right, bottom e left a 0: tutto lo schermo */
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 30;
+}
+.coriandolo {
+  position: absolute;
+  top: -20px;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0;
+  animation-name: cadi;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards; /* alla fine resta com'è (invisibile), non torna su */
+}
+.coriandolo.tondo {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+/* Cade dall'alto fino in fondo allo schermo (100vh = altezza dello schermo), girando e spostandosi. */
+@keyframes cadi {
+  0%   { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  85%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--deriva), 100vh) rotate(var(--giro)); }
+}
+
+
+/* ---------- 13 quinquies. LA FINESTRA DELL'APP ---------- */
+
+/* Il velo scuro che copre la pagina; la finestra sta in basso al centro. */
+.velo-finestra {
+  position: fixed;
+  inset: 0;
+  z-index: 40;               /* sopra a tutto, anche all'avviso e al menu */
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  background: rgba(41, 35, 61, 0.45);
+  animation: appari 0.2s ease;
+}
+.finestra {
+  width: 100%;
+  max-width: 440px;
+  background: var(--bianco);
+  border-radius: 24px;
+  padding: 22px 18px 18px;
+  box-shadow: 0 20px 50px rgba(41, 35, 61, 0.3);
+  animation: sali 0.25s ease;
+}
+.testo-finestra {
+  margin: 0 0 18px;
+  font-size: 1.05em;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+}
+/* Il contatore "−  2  +". */
+.contatore {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.contatore-pulsante {
+  width: 56px;
+  height: 56px;
+  border: none;
+  border-radius: 50%;
+  background: var(--lilla);
+  color: var(--lavanda-scuro);
+  font-size: 1.6em;
+  font-weight: 700;
+  line-height: 1;
+}
+.contatore-pulsante:active {
+  transform: scale(0.92);
+}
+.contatore-valore {
+  min-width: 2ch;            /* ch = larghezza di una cifra: il numero non fa "ballare" i pulsanti */
+  text-align: center;
+  font-size: 2em;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+/* I due pulsanti uno accanto all'altro: "No/Annulla" a sinistra, "Sì/Aggiungi" a destra. */
+.pulsanti-finestra {
+  display: flex;
+  gap: 10px;
+}
+.pulsanti-finestra button {
+  flex: 1;
+  margin: 0;
+}
+@keyframes appari {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes sali {
+  from { transform: translateY(40px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+
+/* ---------- 13 sexies. IL PULSANTE "+" FISSO ---------- */
+
+.pulsante-fisso {
+  position: fixed;
+  right: max(16px, calc((100% - 640px) / 2 + 16px)); /* sul computer resta vicino alla colonna dell'app */
+  bottom: calc(var(--altezza-menu) + 18px + env(safe-area-inset-bottom));
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--lavanda-scuro);
+  color: var(--bianco);
+  box-shadow: 0 8px 20px rgba(107, 84, 153, 0.4);
+  z-index: 6;
+  transition: transform 0.3s ease;
+}
+.pulsante-fisso svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.pulsante-fisso:active {
+  transform: scale(0.92);
+}
+/* Quando compare l'avviso in basso, il "+" sale un po' per non finirci sotto.
+   "~" = un elemento che viene DOPO, allo stesso livello (l'avviso sta prima del pulsante). */
+.avviso.visibile ~ .pulsante-fisso {
+  transform: translateY(-66px);
+}
+
+
+/* ---------- 13 septies. MODULO: "ALTRI DETTAGLI" ED "ELIMINA" ---------- */
+
+.altri-dettagli {
+  margin-top: 18px;
+  border-top: 1px solid var(--bordo);
+  padding-top: 6px;
+}
+.altri-dettagli summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--lavanda-scuro);
+  list-style: none;          /* togliamo il triangolino standard... */
+}
+.altri-dettagli summary::-webkit-details-marker {
+  display: none;
+}
+/* ...e mettiamo la nostra freccina, che gira quando si apre. */
+.altri-dettagli summary::after {
+  content: "▾";
+  margin-left: auto;
+  transition: transform 0.2s;
+}
+.altri-dettagli[open] summary::after {
+  transform: rotate(180deg);
+}
+
+/* "Elimina medicina": rosso, leggero, in fondo al modulo quando modifichi. */
+.pulsante-elimina {
+  width: 100%;
+  margin-top: 10px;
+  background: transparent;
+  color: var(--rosso);
+  border: 1px solid #F1C9D3;
+  font-weight: 600;
+}
+.pulsante-elimina:hover {
+  background: #FBEAEE;
+}
+
+
+/* ---------- 13 octies. I TUOI DATI ---------- */
+
+.sezione-dati h2 {
+  font-size: 1.1em;
+}
+.sezione-dati .nota {
+  margin: 6px 0 14px;
+}
+/* I due pulsanti uno sotto l'altro, larghi quanto la scheda. */
+.pulsanti-dati {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pulsanti-dati button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.pulsanti-dati svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
 /* ---------- 14. TELEFONI ---------- */
 /* Regole valide solo se lo schermo è largo al massimo 420px. */
 @media (max-width: 420px) {
@@ -1235,16 +1905,8 @@ button {
     padding: 10px;
   }
   /* La barra delle azioni più compatta, così le tre azioni stanno su una riga sola. */
-  .azioni-blister {
-    justify-content: space-between;
-  }
+  /* Sul telefono le azioni (ora due: Modifica e Aggiungi) si dividono la riga, belle grandi. */
   .azione {
-    padding: 0 4px;
-    gap: 4px;
-    font-size: 0.74em;
-  }
-  .azione .icona svg {
-    width: 16px;
-    height: 16px;
+    font-size: 0.85em;
   }
 }

@@ -55,7 +55,7 @@ const TESTI = {
     notaDimenticata: "Ti eri dimenticata di segnarne una? Puoi spuntarla ancora.",
     menuPrincipale: "Menu principale",
     tabOggi: "Oggi",
-    tabBlister: "Blister",
+    tabBlister: "Medicine",
 
     // --- Avvisi in basso ---
     annulla: "Annulla",
@@ -77,7 +77,7 @@ const TESTI = {
     numeroNonValido: "Scrivi un numero da 1 a 99, per esempio 2.",
 
     // --- Pagina Blister ---
-    mieiBlister: "I miei blister",
+    mieiBlister: "Le mie medicine",
     suggerimentoBlister: "Tocca una pillola per staccarla. Tocca un buco vuoto per rimetterla.",
     vuotoBlister: "Qui compariranno i tuoi blister.",
     orari: "ore {orari}",
@@ -102,7 +102,7 @@ const TESTI = {
     dosaggio: "Dosaggio",
     facoltativo: "(facoltativo)",
     esempioDosaggio: "Es. 1 compressa da 500 mg",
-    colorePillola: "Colore della pillola",
+    colorePillola: "Colore",
     rosa: "Rosa", lilla: "Lilla", celeste: "Celeste", menta: "Menta", pesca: "Pesca", giallo: "Giallo",
     formaPillola: "Forma della pillola",
     tonda: "Tonda", ovale: "Ovale", capsula: "Capsula",
@@ -132,6 +132,116 @@ const TESTI = {
     errorePlacebo: "I placebo devono essere almeno 1 e meno delle pillole del blister.",
     erroreRighe: "Le righe devono essere da 1 a {massimo}.",
     erroreRigheImpossibili: "Con {pillole} pillole non si possono fare {righe} righe: prova con {righeVere}.",
+
+    // --- Tipo di medicina e giorni ---
+    tipoMedicina: "Che cos'è?",
+    tipoPillole: "Pillole",
+    tipoGocce: "Gocce",
+    tipoIniezione: "Iniezioni",
+    tipoBustina: "Bustine",
+    etichettaGocce: "Gocce",
+    etichettaIniezione: "Iniezione",
+    etichettaBustina: "Bustina",
+    notaSenzaBlister: "Niente blister: la spunti dalla pagina Oggi.",
+    esempioDosaggioGocce: "Es. 20 gocce",
+    esempioDosaggioIniezione: "Es. 1 fiala",
+    esempioDosaggioBustina: "Es. 1 bustina sciolta in acqua",
+    tuttiIGiorni: "Tutti i giorni",
+    qualiGiorni: "In quali giorni la prendi?",
+    notaGiorni: "Tocca i giorni in cui la prendi.",
+    erroreGiorni: "Scegli almeno un giorno.",
+    confermaNonOggi: "Oggi non è un giorno in cui prendi {nome}. Vuoi staccare comunque una pillola?",
+
+    // --- Siringa e boccetta ---
+    contenutoSiringa: "Contenuto della siringa",
+    doseIniezione: "Dose di ogni iniezione",
+    contenutoBoccetta: "Contenuto della boccetta",
+    unaGoccia: "Una goccia contiene",
+    gocceVolta: "Gocce ogni volta",
+    unita: "Unità",
+    unitaUI: "UI",
+    notaScorta: "Facoltativo: se lasci vuoto, la vedrai sempre piena.",
+    erroreDoseSiringa: "Scrivi la dose di ogni iniezione (più di 0 e non più del contenuto).",
+    erroreGocce: "Scrivi quanto contiene una goccia e quante gocce prendi (più di 0, non più del contenuto).",
+    erroreContenuto: "Il contenuto deve essere più di 0.",
+    restanoQuantita: "Restano {rimasto} {unita} su {totale} {unita}",
+    quanteSiringhe: "Quante siringhe hai?",
+    quanteBoccette: "Quante boccette hai?",
+    erroreSiringhe: "Scrivi quante siringhe hai: un numero da 1 a 99.",
+    erroreBoccette: "Scrivi quante boccette hai: un numero da 1 a 99.",
+    titoloSiringhe: "Siringhe che hai (compresa quella in uso)",
+    titoloBoccette: "Boccette che hai (compresa quella in uso)",
+    aggiungiSiringhe: "Aggiungi siringhe",
+    aggiungiBoccette: "Aggiungi boccette",
+    quanteSiringheComprate: "Quante siringhe nuove di {nome} hai comprato?",
+    quanteBoccetteComprate: "Quante boccette nuove di {nome} hai comprato?",
+    siringheAggiunte: "Aggiunte {n} siringhe di {nome}",
+    boccetteAggiunte: "Aggiunte {n} boccette di {nome}",
+    ultimaSiringa: "È l'ultima siringa: ricordati di comprarne altre!",
+    ultimaBoccetta: "È l'ultima boccetta: ricordati di comprarne altre!",
+    nienteSiringhe: "Non hai altre siringhe: tocca «Aggiungi siringhe»",
+    nienteBoccette: "Non hai altre boccette: tocca «Aggiungi boccette»",
+    toccaSiringa: "Tocca la siringa quando fai l'iniezione",
+    toccaBoccetta: "Tocca la boccetta quando prendi le gocce",
+    etichettaSiringa: "Siringa di {nome}: tocca per segnare l'iniezione",
+    etichettaBoccetta: "Boccetta di {nome}: tocca per segnare le gocce",
+    siringaVuota: "La siringa è vuota: tocca «Nuova siringa»",
+    boccettaVuota: "La boccetta è vuota: tocca «Nuova boccetta»",
+    siringaFinita: "Siringa di {nome} finita",
+    boccettaFinita: "Boccetta di {nome} finita",
+    nuovaSiringa: "Nuova siringa",
+    nuovaBoccetta: "Nuova boccetta",
+    siringaPronta: "Nuova siringa di {nome} pronta",
+    boccettaPronta: "Nuova boccetta di {nome} pronta",
+    confermaDoseExtra: "Hai già preso tutte le dosi di oggi di {nome}. Vuoi segnarne comunque un'altra?",
+    confermaNonOggiDose: "Oggi non è un giorno in cui prendi {nome}. Vuoi segnare comunque una dose?",
+    daPrendereOggi: "Da prendere oggi alle {orari}",
+    presaOggi: "Presa oggi",
+    nonOggi: "Oggi non va presa",
+
+    // --- Segnare più cose insieme ---
+    segnaTutte: "Segna tutte le medicine prese",
+    segnataUna: "1 dose segnata come presa",
+    segnateTutte: "{n} dosi segnate come prese",
+    domandaPrecedente1: "Prima di questa c'è ancora 1 pillola nel blister. Vuoi segnare come presa anche quella?",
+    domandaPrecedenti: "Prima di questa ci sono ancora {n} pillole nel blister. Vuoi segnare come prese anche quelle?",
+    pilloleStaccate: "{n} pillole di {nome} staccate",
+
+    // --- La finestra dell'app (al posto di quelle grigie del browser) ---
+    si: "Sì",
+    no: "No",
+    annullaScelta: "Annulla",
+    aggiungiPulsante: "Aggiungi",
+    unoInMeno: "Uno in meno",
+    unoInPiu: "Uno in più",
+
+    // --- Oggi: ritardi, prossima dose, momenti del giorno, serie ---
+    inRitardo: "in ritardo",
+    prossimaDose: "Prossima dose alle {ora}",
+    mattina: "☀️ Mattina",
+    pomeriggio: "🌤️ Pomeriggio",
+    sera: "🌙 Sera",
+    serieGiorni: "🔥 {n} giorni di fila",
+    serieTitolo: "Giorni di fila in cui hai preso tutto",
+    fraseFesta: "Brava! Tutto fatto per oggi 🎉",
+    fraseRitardo: "Psst… c'è una dose in ritardo 👀",
+
+    // --- Modulo semplificato ---
+    altriDettagli: "Altri dettagli",
+    facoltativi: "(facoltativi)",
+    notaPilloleVuoto: "Se lasci vuoto il numero di pillole, ne conto 28.",
+    eliminaMedicina: "Elimina medicina",
+
+    // --- I tuoi dati (salva / carica una copia) ---
+    tuoiDati: "I tuoi dati",
+    notaDati: "Sono salvati solo su questo telefono. Ogni tanto salvane una copia: così non li perdi se cambi telefono o cancelli i dati del browser.",
+    esporta: "Salva una copia",
+    importa: "Carica una copia",
+    copiaSalvata: "Copia salvata: la trovi tra i download",
+    confermaImporta: "Vuoi sostituire tutti i dati di questa app con quelli della copia? Medicine nella copia: {n}.",
+    caricaPulsante: "Carica",
+    copiaCaricata: "Copia caricata",
+    copiaNonValida: "Questo file non è una copia di Le mie medicine",
 
     // --- Mascotte ---
     toccaMascotte: "Tocca la mascotte per una frase motivazionale",
@@ -178,7 +288,7 @@ const TESTI = {
     notaDimenticata: "Forgot to tick one off? You can still do it.",
     menuPrincipale: "Main menu",
     tabOggi: "Today",
-    tabBlister: "Blisters",
+    tabBlister: "Medicines",
 
     // --- Notices at the bottom ---
     annulla: "Undo",
@@ -200,7 +310,7 @@ const TESTI = {
     numeroNonValido: "Type a number from 1 to 99, for example 2.",
 
     // --- Blisters page ---
-    mieiBlister: "My blisters",
+    mieiBlister: "My medicines",
     suggerimentoBlister: "Tap a pill to pop it. Tap an empty hole to put it back.",
     vuotoBlister: "Your blisters will appear here.",
     orari: "at {orari}",
@@ -225,7 +335,7 @@ const TESTI = {
     dosaggio: "Dosage",
     facoltativo: "(optional)",
     esempioDosaggio: "E.g. 1 tablet of 500 mg",
-    colorePillola: "Pill colour",
+    colorePillola: "Colour",
     rosa: "Pink", lilla: "Lilac", celeste: "Sky blue", menta: "Mint", pesca: "Peach", giallo: "Yellow",
     formaPillola: "Pill shape",
     tonda: "Round", ovale: "Oval", capsula: "Capsule",
@@ -255,6 +365,116 @@ const TESTI = {
     errorePlacebo: "Placebo pills must be at least 1 and fewer than the pills in the blister.",
     erroreRighe: "Rows must be from 1 to {massimo}.",
     erroreRigheImpossibili: "With {pillole} pills you can't make {righe} rows: try {righeVere}.",
+
+    // --- Medicine type and days ---
+    tipoMedicina: "What is it?",
+    tipoPillole: "Pills",
+    tipoGocce: "Drops",
+    tipoIniezione: "Injections",
+    tipoBustina: "Sachets",
+    etichettaGocce: "Drops",
+    etichettaIniezione: "Injection",
+    etichettaBustina: "Sachet",
+    notaSenzaBlister: "No blister: tick it off on the Today page.",
+    esempioDosaggioGocce: "E.g. 20 drops",
+    esempioDosaggioIniezione: "E.g. 1 vial",
+    esempioDosaggioBustina: "E.g. 1 sachet dissolved in water",
+    tuttiIGiorni: "Every day",
+    qualiGiorni: "Which days do you take it?",
+    notaGiorni: "Tap the days you take it.",
+    erroreGiorni: "Choose at least one day.",
+    confermaNonOggi: "Today isn't one of your {nome} days. Pop a pill anyway?",
+
+    // --- Syringe and bottle ---
+    contenutoSiringa: "Syringe content",
+    doseIniezione: "Dose per injection",
+    contenutoBoccetta: "Bottle content",
+    unaGoccia: "One drop contains",
+    gocceVolta: "Drops each time",
+    unita: "Unit",
+    unitaUI: "IU",
+    notaScorta: "Optional: leave it empty and it will always look full.",
+    erroreDoseSiringa: "Type the dose per injection (more than 0 and no more than the content).",
+    erroreGocce: "Type how much one drop contains and how many drops you take (more than 0, no more than the content).",
+    erroreContenuto: "The content must be more than 0.",
+    restanoQuantita: "{rimasto} of {totale} {unita} left",
+    quanteSiringhe: "How many syringes do you have?",
+    quanteBoccette: "How many bottles do you have?",
+    erroreSiringhe: "Type how many syringes you have: a number from 1 to 99.",
+    erroreBoccette: "Type how many bottles you have: a number from 1 to 99.",
+    titoloSiringhe: "Syringes you have (including the one in use)",
+    titoloBoccette: "Bottles you have (including the one in use)",
+    aggiungiSiringhe: "Add syringes",
+    aggiungiBoccette: "Add bottles",
+    quanteSiringheComprate: "How many new {nome} syringes did you buy?",
+    quanteBoccetteComprate: "How many new {nome} bottles did you buy?",
+    siringheAggiunte: "Added {n} syringes of {nome}",
+    boccetteAggiunte: "Added {n} bottles of {nome}",
+    ultimaSiringa: "This is the last syringe: remember to buy more!",
+    ultimaBoccetta: "This is the last bottle: remember to buy more!",
+    nienteSiringhe: "No more syringes: tap “Add syringes”",
+    nienteBoccette: "No more bottles: tap “Add bottles”",
+    toccaSiringa: "Tap the syringe when you inject",
+    toccaBoccetta: "Tap the bottle when you take the drops",
+    etichettaSiringa: "{nome} syringe: tap to mark the injection",
+    etichettaBoccetta: "{nome} bottle: tap to mark the drops",
+    siringaVuota: "The syringe is empty: tap “New syringe”",
+    boccettaVuota: "The bottle is empty: tap “New bottle”",
+    siringaFinita: "{nome} syringe finished",
+    boccettaFinita: "{nome} bottle finished",
+    nuovaSiringa: "New syringe",
+    nuovaBoccetta: "New bottle",
+    siringaPronta: "New {nome} syringe ready",
+    boccettaPronta: "New {nome} bottle ready",
+    confermaDoseExtra: "You've already taken all of today's doses of {nome}. Mark another one anyway?",
+    confermaNonOggiDose: "Today isn't one of your {nome} days. Mark a dose anyway?",
+    daPrendereOggi: "To take today at {orari}",
+    presaOggi: "Taken today",
+    nonOggi: "Not today",
+
+    // --- Marking several things at once ---
+    segnaTutte: "Mark all medicines as taken",
+    segnataUna: "1 dose marked as taken",
+    segnateTutte: "{n} doses marked as taken",
+    domandaPrecedente1: "There's still 1 pill before this one in the blister. Mark it as taken too?",
+    domandaPrecedenti: "There are still {n} pills before this one in the blister. Mark them as taken too?",
+    pilloleStaccate: "{n} {nome} pills popped",
+
+    // --- The app's own pop-up ---
+    si: "Yes",
+    no: "No",
+    annullaScelta: "Cancel",
+    aggiungiPulsante: "Add",
+    unoInMeno: "One less",
+    unoInPiu: "One more",
+
+    // --- Today: late doses, next dose, times of day, streak ---
+    inRitardo: "late",
+    prossimaDose: "Next dose at {ora}",
+    mattina: "☀️ Morning",
+    pomeriggio: "🌤️ Afternoon",
+    sera: "🌙 Evening",
+    serieGiorni: "🔥 {n} days in a row",
+    serieTitolo: "Days in a row you took everything",
+    fraseFesta: "Well done! All done for today 🎉",
+    fraseRitardo: "Psst… a dose is running late 👀",
+
+    // --- Simpler form ---
+    altriDettagli: "More details",
+    facoltativi: "(optional)",
+    notaPilloleVuoto: "If you leave the number of pills empty, I'll count 28.",
+    eliminaMedicina: "Delete medicine",
+
+    // --- Your data (save / load a copy) ---
+    tuoiDati: "Your data",
+    notaDati: "It's saved only on this phone. Save a copy now and then, so you don't lose it if you change phone or clear your browser data.",
+    esporta: "Save a copy",
+    importa: "Load a copy",
+    copiaSalvata: "Copy saved: you'll find it in your downloads",
+    confermaImporta: "Replace all the data in this app with the copy? Medicines in the copy: {n}.",
+    caricaPulsante: "Load",
+    copiaCaricata: "Copy loaded",
+    copiaNonValida: "This file isn't a copy of My medicines",
 
     // --- Mascot ---
     toccaMascotte: "Tap the mascot for a motivational quote",
@@ -503,14 +723,126 @@ function trovaMedicina(id) {
   });
 }
 
-/* Le medicine create con la prima versione non hanno informazioni sul blister. */
+/*
+  Il tipo di medicina: "pillole", "gocce", "iniezione" o "bustina".
+  Le medicine create prima di questa versione non hanno il tipo: erano tutte pillole.
+*/
+function tipoDi(medicina) {
+  return medicina.tipo || "pillole";
+}
+
+/* Le pillole create con la prima versione non hanno informazioni sul blister. */
 function eVecchiaVersione(medicina) {
-  return typeof medicina.pilloleBlister !== "number";
+  return tipoDi(medicina) === "pillole" && typeof medicina.pilloleBlister !== "number";
+}
+
+/* Vero se la medicina è a pillole e ha i dati del blister (anche se la scorta è finita). */
+function usaBlister(medicina) {
+  return tipoDi(medicina) === "pillole" && !eVecchiaVersione(medicina);
 }
 
 /* Vero se la medicina ha un blister in uso (cioè ne hai almeno uno). */
 function haBlister(medicina) {
-  return !eVecchiaVersione(medicina) && medicina.blisterRimasti > 0;
+  return usaBlister(medicina) && medicina.blisterRimasti > 0;
+}
+
+/*
+  ---------- Siringa e boccetta ----------
+  Per iniezioni e gocce puoi scrivere quanto contiene la siringa (o la boccetta)
+  e quanto ne usi ogni volta. Li ricordiamo in medicina.scorta:
+  {
+    totale: 3,       ← quanto contiene quando è piena
+    unita: "ml",     ← "ml", "mg" o "UI"
+    dose: 0.5,       ← quanto ne usi ogni volta
+    rimasto: 2.5,    ← quanto ne resta adesso
+    perGoccia: 0.05, gocceVolta: 20   ← solo per le gocce: dose = perGoccia × gocceVolta
+  }
+  Se non li hai scritti, scorta è null: la siringa (o la boccetta) resta sempre piena.
+*/
+
+/* Vero se è una medicina con siringa o boccetta. */
+function usaContenitore(medicina) {
+  return tipoDi(medicina) === "iniezione" || tipoDi(medicina) === "gocce";
+}
+
+/* Vero se per questa siringa/boccetta sappiamo quanto contiene. */
+function haScorta(medicina) {
+  return usaContenitore(medicina) && medicina.scorta && typeof medicina.scorta.totale === "number";
+}
+
+/*
+  Quante siringhe/boccette hai, compresa quella in uso (come per i blister).
+  Le medicine create prima di questa versione non lo sanno: contiamo 1.
+*/
+function quantiContenitori(medicina) {
+  return typeof medicina.contenitori === "number" ? medicina.contenitori : 1;
+}
+
+/* Vero se non ne resta abbastanza per un'altra dose. */
+function scortaVuota(medicina) {
+  // 0.0001: un piccolissimo margine, perché i numeri con la virgola nei computer non sono sempre esatti.
+  return haScorta(medicina) && medicina.scorta.rimasto < medicina.scorta.dose - 0.0001;
+}
+
+/* Quanto è piena, da 0 (vuota) a 1 (piena). Senza dati: sempre piena. */
+function livello(medicina) {
+  if (!haScorta(medicina)) {
+    return 1;
+  }
+  return Math.max(0, medicina.scorta.rimasto / medicina.scorta.totale);
+}
+
+/* Arrotonda a 3 cifre dopo la virgola (es. 2.4999999 → 2.5). */
+function arrotonda(numero) {
+  return Math.round(numero * 1000) / 1000;
+}
+
+/* Scrive un numero nella lingua scelta: 2.5 → "2,5" in italiano, "2.5" in inglese. */
+function scriviQuantita(numero) {
+  return arrotonda(numero).toLocaleString(FORMATO_DATE[lingua]);
+}
+
+/* Il nome dell'unità da mostrare ("UI" in italiano, "IU" in inglese). */
+function nomeUnita(unita) {
+  return unita === "UI" ? t("unitaUI") : unita;
+}
+
+/*
+  Toglie una dose dalla siringa/boccetta, se possibile.
+  Restituisce quanto ha tolto (o null se non c'era niente da togliere).
+*/
+function consumaDose(medicina) {
+  if (!haScorta(medicina) || scortaVuota(medicina)) {
+    return null;
+  }
+  medicina.scorta.rimasto = arrotonda(medicina.scorta.rimasto - medicina.scorta.dose);
+  return medicina.scorta.dose;
+}
+
+/*
+  ---------- I giorni della settimana ----------
+  JavaScript numera i giorni così: 0 = domenica, 1 = lunedì, ... 6 = sabato.
+  medicina.giorni è la lista dei giorni in cui la prendi, es. [1, 3, 5] = lunedì, mercoledì, venerdì.
+  Se non c'è (o è null) la prendi tutti i giorni.
+*/
+const ORDINE_GIORNI = [1, 2, 3, 4, 5, 6, 0]; // da lunedì a domenica, l'ordine in cui li mostriamo
+
+/* Vero se la medicina va presa in quella data. */
+function siPrendeNelGiorno(medicina, data) {
+  if (!Array.isArray(medicina.giorni)) {
+    return true; // nessuna lista: tutti i giorni
+  }
+  // getDay() dice che giorno della settimana è una data (0-6).
+  return medicina.giorni.includes(dataDaTesto(data).getDay());
+}
+
+/*
+  Il nome corto di un giorno della settimana, nella lingua scelta: 1 → "Lun" / "Mon".
+  Trucco: il 7 gennaio 2024 era una domenica, quindi 7 + n è il giorno della settimana "n".
+*/
+function nomeGiornoSettimana(n) {
+  const testo = new Date(2024, 0, 7 + n).toLocaleDateString(FORMATO_DATE[lingua], { weekday: "short" });
+  return testo.charAt(0).toUpperCase() + testo.slice(1);
 }
 
 /* Crea un blister nuovo: una lista di "false" (nessuna pillola staccata). */
@@ -544,10 +876,37 @@ function eUnPlacebo(medicina, i) {
   (undefined se le hai già prese tutte).
 */
 function primoOrarioLibero(medicina) {
+  // Se oggi non è uno dei suoi giorni, non c'è nessuna dose di oggi da collegare.
+  if (!siPrendeNelGiorno(medicina, dataDiOggi())) {
+    return undefined;
+  }
   const dosiDiOggi = dosiDelGiorno(dataDiOggi());
   return medicina.orari.find(function (orario) {
     return !(codiceDose(medicina, orario) in dosiDiOggi); // "in" controlla se il codice esiste
   });
+}
+
+/*
+  Le dosi di questa medicina che NON hai segnato nei giorni passati (al massimo 60 giorni fa),
+  in ordine dalla più vecchia alla più recente. Es. [{ data: "2026-12-05", orario: "08:00" }, ...]
+*/
+function dosiDimenticate(medicina) {
+  const oggi = dataDiOggi();
+  const elenco = [];
+  for (let quantiGiorniFa = GIORNI_DA_TENERE; quantiGiorniFa >= 1; quantiGiorniFa--) {
+    const data = spostaGiorni(oggi, -quantiGiorniFa);
+    // "continue" salta al giorno successivo: in questo giorno la medicina non andava presa.
+    if (!esisteNelGiorno(medicina, data) || !siPrendeNelGiorno(medicina, data)) {
+      continue;
+    }
+    const registrate = storico[data] || {};
+    for (const orario of medicina.orari) {
+      if (!(codiceDose(medicina, orario) in registrate)) {
+        elenco.push({ data: data, orario: orario });
+      }
+    }
+  }
+  return elenco;
 }
 
 /*
@@ -567,7 +926,7 @@ function esisteNelGiorno(medicina, data) {
 function dosiPreviste(data) {
   const dosi = [];
   for (const medicina of medicine) {
-    if (esisteNelGiorno(medicina, data)) {
+    if (esisteNelGiorno(medicina, data) && siPrendeNelGiorno(medicina, data)) {
       for (const orario of medicina.orari) {
         dosi.push({ medicina: medicina, orario: orario });
       }
@@ -577,6 +936,79 @@ function dosiPreviste(data) {
     return a.orario.localeCompare(b.orario);
   });
   return dosi;
+}
+
+/* Vero se in quel giorno c'erano dosi e le hai segnate TUTTE. */
+function giornataCompleta(data) {
+  const previste = dosiPreviste(data);
+  if (previste.length === 0) {
+    return false;
+  }
+  const registrate = storico[data] || {};
+  // every() risponde "vero" solo se TUTTI gli elementi soddisfano la condizione.
+  return previste.every(function (dose) {
+    return codiceDose(dose.medicina, dose.orario) in registrate;
+  });
+}
+
+/*
+  La "serie": quanti giorni di fila hai preso tutto.
+  Partiamo da oggi (se hai già finito) oppure da ieri, e andiamo indietro finché troviamo
+  un giorno con qualcosa di dimenticato. I giorni senza nessuna dose non contano e non la interrompono.
+  Lo storico più vecchio di GIORNI_DA_TENERE viene cancellato, quindi oltre non possiamo contare.
+*/
+function serieDiGiorni() {
+  const oggi = dataDiOggi();
+  let giorno = giornataCompleta(oggi) ? oggi : spostaGiorni(oggi, -1);
+  let quanti = 0;
+  for (let i = 0; i < GIORNI_DA_TENERE; i++) {
+    if (dosiPreviste(giorno).length > 0) {
+      if (!giornataCompleta(giorno)) {
+        break; // "break" interrompe il ciclo: la serie finisce qui
+      }
+      quanti = quanti + 1;
+    }
+    giorno = spostaGiorni(giorno, -1);
+  }
+  return quanti;
+}
+
+/* "08:30" → 510 (i minuti passati dalla mezzanotte). Così è facile confrontare gli orari. */
+function minutiDi(orario) {
+  const pezzi = orario.split(":"); // "08:30" → ["08", "30"]
+  return Number(pezzi[0]) * 60 + Number(pezzi[1]);
+}
+
+/* I minuti passati dalla mezzanotte, adesso. */
+function minutiAdesso() {
+  const adesso = new Date();
+  return adesso.getHours() * 60 + adesso.getMinutes();
+}
+
+/*
+  Una dose di oggi è "in ritardo" se non l'hai ancora segnata e il suo orario è passato
+  da più di MARGINE_RITARDO minuti (così alle 08:01 non ti diamo già della ritardataria).
+*/
+const MARGINE_RITARDO = 30;
+function eInRitardo(orario) {
+  return minutiAdesso() > minutiDi(orario) + MARGINE_RITARDO;
+}
+
+/* Il momento della giornata di un orario: prima delle 12 mattina, prima delle 18 pomeriggio, poi sera. */
+function momentoDi(orario) {
+  const minuti = minutiDi(orario);
+  if (minuti < 12 * 60) return "mattina";
+  if (minuti < 18 * 60) return "pomeriggio";
+  return "sera";
+}
+
+/* Le dosi di oggi non ancora segnate e già in ritardo. */
+function dosiInRitardoOggi() {
+  const oggi = dataDiOggi();
+  const registrate = storico[oggi] || {};
+  return dosiPreviste(oggi).filter(function (dose) {
+    return !(codiceDose(dose.medicina, dose.orario) in registrate) && eInRitardo(dose.orario);
+  });
 }
 
 /* Il nome da mostrare per un giorno: "Oggi", "Ieri", "Domani" o es. "lunedì 1 dicembre". */
@@ -684,6 +1116,101 @@ function annullaUltimaAzione() {
   mostraAvviso(t("azioneAnnullata"), false);
 }
 
+/*
+  ---------- La finestra dell'app ----------
+  Prende il posto delle finestrelle grigie del browser (confirm e prompt), che sono brutte
+  e su iPhone sembrano quasi un errore. La nostra sale dal basso, con lo stile dell'app.
+
+  Come funziona: la finestra non "blocca" il codice come faceva confirm(). Restituisce invece
+  una PROMESSA (Promise): un "ti farò sapere". Chi la usa scrive
+      const risposta = await chiediConferma("Sei sicura?");
+  e "await" aspetta che tu tocchi un pulsante prima di andare avanti.
+  (Per poter usare await, la funzione che lo contiene deve essere "async".)
+*/
+const veloFinestra = document.getElementById("velo-finestra");
+const testoFinestra = document.getElementById("testo-finestra");
+const contatoreFinestra = document.getElementById("contatore-finestra");
+const valoreFinestra = document.getElementById("valore-finestra");
+const pulsanteMenoFinestra = document.getElementById("meno-finestra");
+const pulsantePiuFinestra = document.getElementById("piu-finestra");
+const pulsanteSiFinestra = document.getElementById("si-finestra");
+const pulsanteNoFinestra = document.getElementById("no-finestra");
+
+let rispondiFinestra = null; // la funzione che "mantiene la promessa" con la risposta (null = finestra chiusa)
+let numeroFinestra = 1;      // il numero mostrato nel contatore "−  1  +"
+
+/*
+  Apre la finestra. opzioni = { testo, si, no, numero }:
+  - testo: la domanda;
+  - si / no: le scritte dei due pulsanti;
+  - numero: true se deve comparire il contatore (allora la risposta è il numero, o null).
+*/
+function apriFinestra(opzioni) {
+  return new Promise(function (risolvi) {
+    testoFinestra.textContent = opzioni.testo;
+    pulsanteSiFinestra.textContent = opzioni.si;
+    pulsanteNoFinestra.textContent = opzioni.no;
+    contatoreFinestra.hidden = !opzioni.numero;
+    numeroFinestra = 1;
+    valoreFinestra.textContent = "1";
+    veloFinestra.hidden = false;
+    rispondiFinestra = risolvi;
+    pulsanteSiFinestra.focus(); // così con la tastiera basta premere Invio
+  });
+}
+
+/* Chiude la finestra e dà la risposta a chi aspettava. */
+function chiudiFinestra(risposta) {
+  if (rispondiFinestra === null) {
+    return;
+  }
+  const risolvi = rispondiFinestra;
+  rispondiFinestra = null;
+  veloFinestra.hidden = true;
+  risolvi(risposta);
+}
+
+/* Una domanda sì/no. Risponde true (sì) o false (no). */
+function chiediConferma(testo, testoSi, testoNo) {
+  return apriFinestra({ testo: testo, si: testoSi || t("si"), no: testoNo || t("no"), numero: false });
+}
+
+/* Chiede un numero da 1 a 99 con il contatore. Risponde il numero, o null se annulli. */
+function chiediNumero(testo) {
+  return apriFinestra({ testo: testo, si: t("aggiungiPulsante"), no: t("annullaScelta"), numero: true });
+}
+
+/* Cambia il numero del contatore (senza scendere sotto 1 né salire sopra 99). */
+function cambiaNumeroFinestra(di) {
+  numeroFinestra = Math.min(99, Math.max(1, numeroFinestra + di));
+  valoreFinestra.textContent = numeroFinestra;
+  suonoTic();
+}
+
+pulsanteMenoFinestra.addEventListener("click", function () {
+  cambiaNumeroFinestra(-1);
+});
+pulsantePiuFinestra.addEventListener("click", function () {
+  cambiaNumeroFinestra(1);
+});
+pulsanteSiFinestra.addEventListener("click", function () {
+  chiudiFinestra(contatoreFinestra.hidden ? true : numeroFinestra);
+});
+pulsanteNoFinestra.addEventListener("click", function () {
+  chiudiFinestra(contatoreFinestra.hidden ? false : null);
+});
+// Toccare il velo scuro fuori dalla finestra (o premere Esc) è come dire "No".
+veloFinestra.addEventListener("click", function (evento) {
+  if (evento.target === veloFinestra) {
+    chiudiFinestra(contatoreFinestra.hidden ? false : null);
+  }
+});
+document.addEventListener("keydown", function (evento) {
+  if (evento.key === "Escape" && rispondiFinestra !== null) {
+    chiudiFinestra(contatoreFinestra.hidden ? false : null);
+  }
+});
+
 
 /* ============================================================
    3. LE AZIONI
@@ -694,10 +1221,32 @@ function annullaUltimaAzione() {
   stacca la prossima pillola del blister.
 */
 function prendiDose(medicina, orario, data) {
+  const eraCompleta = giornataCompleta(dataDiOggi()); // per la festa (vale solo per oggi)
   ricordaPerAnnulla(); // la "fotocopia" per poter annullare
+  registraDose(medicina, orario, data);
+  salvaTutto();
+  vibra();
+  suonoSpunta();
+  aggiornaTutto();
+  mostraAvviso(t("segnataPresa", { nome: medicina.nome }), true);
+  forseFesta(eraCompleta);
+  controllaBlisterFinito(medicina);
+  controllaScortaFinita(medicina);
+}
+
+/*
+  Il "cuore" di prendiDose: segna la dose nello storico e, se è una pillola, stacca la prossima
+  dal blister. Non salva e non ridisegna: lo fa chi la chiama (così si può usare anche per
+  segnare tante dosi insieme).
+*/
+function registraDose(medicina, orario, data) {
   let registrazione = { b: null, p: null };
 
   if (haBlister(medicina)) {
+    // Se il blister in uso è finito ma ne hai altri, apriamo subito quello nuovo.
+    if (prossimaPillola(medicina) === -1 && medicina.blisterRimasti > 1) {
+      passaAlBlisterSuccessivo(medicina);
+    }
     const i = prossimaPillola(medicina);
     if (i !== -1) {
       medicina.scoppiate[i] = true;
@@ -706,13 +1255,49 @@ function prendiDose(medicina, orario, data) {
     }
   }
 
+  // Siringa o boccetta: togliamo una dose e ricordiamo quanto (q), per poterla rimettere.
+  const tolta = consumaDose(medicina);
+  if (tolta !== null) {
+    registrazione.q = tolta;
+  }
+
   dosiDelGiorno(data)[codiceDose(medicina, orario)] = registrazione;
+}
+
+/* Il pulsante "Segna tutte le medicine prese": spunta tutte le dosi mancanti del giorno scelto. */
+function segnaTutteLePrese() {
+  const data = giornoScelto;
+  const registrate = storico[data] || {};
+  // filter tiene solo le dosi non ancora segnate.
+  const daSegnare = dosiPreviste(data).filter(function (dose) {
+    return !(codiceDose(dose.medicina, dose.orario) in registrate);
+  });
+  if (daSegnare.length === 0) {
+    return;
+  }
+
+  const eraCompleta = giornataCompleta(dataDiOggi());
+  ricordaPerAnnulla(); // una sola "fotocopia": Annulla toglie tutte le spunte insieme
+  for (const dose of daSegnare) {
+    registraDose(dose.medicina, dose.orario, data);
+  }
+  ultimaStaccata = null; // tante pillole insieme: niente animazione della singola pillola
+
   salvaTutto();
   vibra();
-  suonoSpunta();
+  suonoSalva();
   aggiornaTutto();
-  mostraAvviso(t("segnataPresa", { nome: medicina.nome }), true);
-  controllaBlisterFinito(medicina);
+  if (daSegnare.length === 1) {
+    mostraAvviso(t("segnataUna"), true);
+  } else {
+    mostraAvviso(t("segnateTutte", { n: daSegnare.length }), true);
+  }
+  forseFesta(eraCompleta);
+  // Qualche blister potrebbe essere appena finito.
+  for (const medicina of medicine) {
+    controllaBlisterFinito(medicina);
+    controllaScortaFinita(medicina);
+  }
 }
 
 /* Toglie la spunta a una dose di un certo giorno: se possibile, rimette la sua pillola nel blister. */
@@ -726,6 +1311,10 @@ function annullaDose(medicina, orario, data) {
   if (registrazione && registrazione.p !== null && registrazione.b === medicina.numeroBlister && haBlister(medicina)) {
     medicina.scoppiate[registrazione.p] = false;
   }
+  // Siringa o boccetta: rimettiamo la dose che avevamo tolto (senza superare il pieno).
+  if (registrazione && registrazione.q && haScorta(medicina)) {
+    medicina.scorta.rimasto = arrotonda(Math.min(medicina.scorta.totale, medicina.scorta.rimasto + registrazione.q));
+  }
 
   delete dosi[codice]; // delete toglie una voce da un oggetto
   salvaTutto();
@@ -734,36 +1323,84 @@ function annullaDose(medicina, orario, data) {
   mostraAvviso(t("spuntaTolta", { nome: medicina.nome }), true);
 }
 
-/* Hai toccato una bolla del blister. */
-function toccaPillola(medicina, i) {
+/*
+  Hai toccato una bolla del blister.
+  "async": dentro usiamo "await" per aspettare le risposte alla finestra dell'app.
+*/
+async function toccaPillola(medicina, i) {
   // Se la bolla è vuota, vuoi rimettere la pillola.
   if (medicina.scoppiate[i]) {
     rimettiPillola(medicina, i);
     return;
   }
 
+  // Le pillole ancora nel blister PRIMA di quella toccata (le loro posizioni).
+  const precedenti = [];
+  for (let j = 0; j < i; j++) {
+    if (!medicina.scoppiate[j]) {
+      precedenti.push(j);
+    }
+  }
+
+  // Se ne hai saltata qualcuna, chiediamo se vuoi segnare come prese anche quelle.
+  let segnaPrecedenti = false;
+  if (precedenti.length === 1) {
+    segnaPrecedenti = await chiediConferma(t("domandaPrecedente1"));
+  } else if (precedenti.length > 1) {
+    segnaPrecedenti = await chiediConferma(t("domandaPrecedenti", { n: precedenti.length }));
+  }
+
+  const oggi = dataDiOggi();
   const orario = primoOrarioLibero(medicina);
-  if (orario === undefined) {
-    // Hai già preso tutte le dosi di oggi: chiediamo conferma prima di staccarne un'altra.
-    const sicura = confirm(t("confermaPillolaExtra", { nome: medicina.nome }));
-    if (!sicura) {
+  // Nessuna dose di oggi da collegare: chiediamo conferma prima di staccare
+  // (non serve se hai appena risposto "sì" alla domanda sulle pillole precedenti).
+  if (orario === undefined && !segnaPrecedenti) {
+    let domanda = t("confermaPillolaExtra", { nome: medicina.nome });     // hai già preso tutto
+    if (!siPrendeNelGiorno(medicina, oggi)) {
+      domanda = t("confermaNonOggi", { nome: medicina.nome });            // oggi non è un suo giorno
+    }
+    if (!(await chiediConferma(domanda))) {
       return;
     }
   }
 
+  const eraCompleta = giornataCompleta(oggi); // per la festa, se con questa pillola finisci tutto
   ricordaPerAnnulla(); // la "fotocopia" prima di staccare
   if (orario !== undefined) {
     // Colleghiamo la pillola alla prima dose di oggi non ancora presa: così si spunta anche in alto.
-    dosiDelGiorno(dataDiOggi())[codiceDose(medicina, orario)] = { b: medicina.numeroBlister, p: i };
+    dosiDelGiorno(oggi)[codiceDose(medicina, orario)] = { b: medicina.numeroBlister, p: i };
+  }
+  medicina.scoppiate[i] = true;
+
+  if (segnaPrecedenti) {
+    /*
+      Le pillole saltate le colleghiamo alle dosi dimenticate dei giorni passati, le più recenti:
+      così anche quei giorni risultano "presi". slice(-n) prende gli ultimi n elementi di una lista.
+      Se le dosi dimenticate sono meno delle pillole, le prime pillole vengono solo staccate.
+    */
+    const dimenticate = dosiDimenticate(medicina).slice(-precedenti.length);
+    const senzaGiorno = precedenti.length - dimenticate.length;
+    for (let k = 0; k < precedenti.length; k++) {
+      const posizione = precedenti[k];
+      medicina.scoppiate[posizione] = true;
+      if (k >= senzaGiorno) {
+        const dose = dimenticate[k - senzaGiorno];
+        dosiDelGiorno(dose.data)[codiceDose(medicina, dose.orario)] = { b: medicina.numeroBlister, p: posizione };
+      }
+    }
   }
 
-  medicina.scoppiate[i] = true;
   ultimaStaccata = { id: medicina.id, p: i };
   salvaTutto();
   vibra();
   suonoPop(); // "pop!" (ogni volta un po' diverso)
   aggiornaTutto();
-  mostraAvviso(t("pillolaStaccata", { nome: medicina.nome }), true);
+  if (segnaPrecedenti) {
+    mostraAvviso(t("pilloleStaccate", { n: precedenti.length + 1, nome: medicina.nome }), true);
+  } else {
+    mostraAvviso(t("pillolaStaccata", { nome: medicina.nome }), true);
+  }
+  forseFesta(eraCompleta);
   controllaBlisterFinito(medicina);
 }
 
@@ -822,6 +1459,107 @@ function controllaBlisterFinito(medicina) {
   }, 1000);
 }
 
+/*
+  Ricorda quale siringa/boccetta hai appena toccato e quanto era piena PRIMA,
+  così al prossimo disegno il liquido può "scendere" con un'animazione.
+*/
+let ultimoContenitore = null;
+
+/* Hai toccato una siringa o una boccetta nella pagina Medicine. ("async": usa la finestra dell'app.) */
+async function toccaContenitore(medicina) {
+  const eGocce = tipoDi(medicina) === "gocce";
+
+  // Vuota: non si può usare finché non ne prendi una nuova.
+  if (scortaVuota(medicina)) {
+    suonoErrore();
+    // Se era l'ultima, ti diciamo di aggiungerne altre; se no, di aprirne una nuova.
+    let chiave = eGocce ? "boccettaVuota" : "siringaVuota";
+    if (quantiContenitori(medicina) <= 1) {
+      chiave = eGocce ? "nienteBoccette" : "nienteSiringhe";
+    }
+    mostraAvviso(t(chiave), false);
+    return;
+  }
+
+  const oggi = dataDiOggi();
+  const orario = primoOrarioLibero(medicina);
+  if (orario === undefined) {
+    // Nessuna dose di oggi da segnare: chiediamo conferma prima di contarne una in più.
+    let domanda = t("confermaDoseExtra", { nome: medicina.nome });
+    if (!siPrendeNelGiorno(medicina, oggi)) {
+      domanda = t("confermaNonOggiDose", { nome: medicina.nome });
+    }
+    if (!(await chiediConferma(domanda))) {
+      return;
+    }
+  }
+
+  const eraCompleta = giornataCompleta(oggi);
+  ricordaPerAnnulla();
+  const prima = livello(medicina); // quanto era piena prima del tocco
+  if (orario !== undefined) {
+    registraDose(medicina, orario, oggi); // segna la dose di oggi (e toglie la dose dalla siringa)
+  } else {
+    consumaDose(medicina);                // dose in più: togliamo solo la quantità
+  }
+  ultimoContenitore = { id: medicina.id, prima: prima };
+
+  salvaTutto();
+  vibra();
+  if (eGocce) {
+    // Tanti "plip" quante sono le gocce, ma al massimo 3 (senza dati: uno solo).
+    suonoGocce(haScorta(medicina) ? medicina.scorta.gocceVolta : 1);
+  } else {
+    suonoSiringa();
+  }
+  aggiornaTutto();
+  mostraAvviso(t("segnataPresa", { nome: medicina.nome }), true);
+  forseFesta(eraCompleta);
+  controllaScortaFinita(medicina);
+}
+
+/*
+  "Nuova siringa" / "Nuova boccetta": butti quella in uso e ne apri una nuova, piena.
+  Così il numero di siringhe/boccette che hai scende di 1 (come quando finisce un blister).
+*/
+function nuovaScorta(medicina) {
+  const eGocce = tipoDi(medicina) === "gocce";
+  // Se è l'ultima che hai, non c'è niente di nuovo da aprire.
+  if (quantiContenitori(medicina) <= 1) {
+    suonoErrore();
+    mostraAvviso(t(eGocce ? "nienteBoccette" : "nienteSiringhe"), false);
+    return;
+  }
+  ricordaPerAnnulla();
+  if (haScorta(medicina)) {
+    // Il liquido "risale" con l'animazione, dal livello di prima a pieno.
+    ultimoContenitore = { id: medicina.id, prima: livello(medicina) };
+    medicina.scorta.rimasto = medicina.scorta.totale;
+  }
+  medicina.contenitori = quantiContenitori(medicina) - 1;
+  salvaTutto();
+  suonoSalva();
+  aggiornaTutto();
+  const chiave = tipoDi(medicina) === "gocce" ? "boccettaPronta" : "siringaPronta";
+  mostraAvviso(t(chiave, { nome: medicina.nome }), true);
+}
+
+/* Se la siringa/boccetta è appena finita, dopo un secondo lo diciamo (come per i blister). */
+function controllaScortaFinita(medicina) {
+  if (!scortaVuota(medicina)) {
+    return;
+  }
+  setTimeout(function () {
+    const m = trovaMedicina(medicina.id);
+    if (!m || !scortaVuota(m)) {
+      return; // nel frattempo hai annullato o preso una nuova siringa
+    }
+    suonoScortaFinita();
+    const chiave = tipoDi(m) === "gocce" ? "boccettaFinita" : "siringaFinita";
+    mostraAvviso(t(chiave, { nome: m.nome }), ultimaCopia !== null);
+  }, 1000);
+}
+
 /* Toglie il blister finito e, se ce ne sono altri, ne mette uno nuovo pieno. */
 function passaAlBlisterSuccessivo(medicina) {
   medicina.blisterRimasti = medicina.blisterRimasti - 1;
@@ -829,17 +1567,31 @@ function passaAlBlisterSuccessivo(medicina) {
   medicina.scoppiate = nuovoBlister(medicina.pilloleBlister);
 }
 
-/* Hai comprato altri blister: li aggiungiamo alla scorta. */
-function aggiungiScorta(medicina) {
-  // prompt mostra una finestrella in cui scrivere. Restituisce il testo, o null se premi Annulla.
-  const risposta = prompt(t("quantiComprati", { nome: medicina.nome }), "1");
-  if (risposta === null) {
+/*
+  Hai comprato altre siringhe/boccette: le aggiungiamo a quelle che hai.
+  (Quella in uso resta com'è: le nuove sono "di scorta".)
+*/
+async function aggiungiContenitori(medicina) {
+  const eGocce = tipoDi(medicina) === "gocce";
+  const domanda = t(eGocce ? "quanteBoccetteComprate" : "quanteSiringheComprate", { nome: medicina.nome });
+  // La finestra con il contatore "−  1  +": risponde il numero, o null se annulli.
+  const quante = await chiediNumero(domanda);
+  if (quante === null) {
     return;
   }
-  const quanti = parseInt(risposta, 10); // parseInt trasforma un testo in numero intero
-  if (isNaN(quanti) || quanti < 1 || quanti > 99) { // isNaN = "non è un numero"
-    suonoErrore();
-    alert(t("numeroNonValido"));
+  ricordaPerAnnulla();
+  medicina.contenitori = Math.min(99, quantiContenitori(medicina) + quante);
+  salvaTutto();
+  aggiornaTutto();
+  suonoSalva();
+  mostraAvviso(t(eGocce ? "boccetteAggiunte" : "siringheAggiunte", { n: quante, nome: medicina.nome }), true);
+}
+
+/* Hai comprato altri blister: li aggiungiamo alla scorta. */
+async function aggiungiScorta(medicina) {
+  // La finestra dell'app con il contatore: niente da scrivere, solo − e +. null = hai annullato.
+  const quanti = await chiediNumero(t("quantiComprati", { nome: medicina.nome }));
+  if (quanti === null) {
     return;
   }
 
@@ -901,7 +1653,18 @@ function eliminaMedicina(medicina) {
 const ICONE = {
   matita: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>',
   piu: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
-  cestino: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg>'
+  cestino: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg>',
+  // Le icone dei tipi di medicina (hanno lo stesso nome del tipo, così ICONE[tipo] trova quella giusta).
+  gocce: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5C9 8 6.5 11 6.5 14.5a5.5 5.5 0 0 0 11 0C17.5 11 15 8 12 3.5z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></svg>',
+  iniezione: '<svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><rect x="9" y="6" width="6" height="10" rx="1.2"/><path d="M12 16v5.5M9.5 3h5M12 3v3M9 9h2.5M9 12h2.5"/></g></svg>',
+  // La bustina: un sacchetto con i bordi seghettati sopra e sotto, e due righe di "scritta".
+  bustina: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l1.5-1.5L9 5l1.5-1.5L12 5l1.5-1.5L15 5l1.5-1.5L18 5v14l-1.5 1.5L15 19l-1.5 1.5L12 19l-1.5 1.5L9 19l-1.5 1.5L6 19z"/><path d="M9 10h6M9 13.5h4"/></svg>',
+  // Due frecce in cerchio: "apri una nuova" siringa/boccetta.
+  ricarica: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 0 1-12.2 4.7"/><path d="M5 12a7 7 0 0 1 12.2-4.7"/><path d="M17.5 3.5v4h-4"/><path d="M6.5 20.5v-4h4"/></svg>',
+  // Le icone dello stato di oggi (pagina Medicine): orologio = da prendere, spunta = presa, luna = oggi no.
+  orologio: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  spunta: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  luna: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg>'
 };
 
 /*
@@ -947,6 +1710,11 @@ const testoAvviso = document.getElementById("testo-avviso");
 const pulsanteAnnullaAzione = document.getElementById("annulla-azione");
 const testoVuotoOggi = document.getElementById("testo-vuoto-oggi");
 const pulsanteVaiAdAggiungi = document.getElementById("vai-ad-aggiungi");
+const pulsanteSegnaTutte = document.getElementById("segna-tutte");
+pulsanteSegnaTutte.addEventListener("click", segnaTutteLePrese);
+const elementoSerie = document.getElementById("serie");
+const elementoProssima = document.getElementById("prossima-dose");
+const suggerimentoBlister = document.getElementById("suggerimento-blister");
 // Le due "pagine" e le due linguette del menu in basso.
 const vistaOggi = document.getElementById("vista-oggi");
 const vistaBlister = document.getElementById("vista-blister");
@@ -964,6 +1732,12 @@ function mostraIntestazione() {
     elementoSaluto.textContent = t("buonasera");
   }
   elementoDataOggi.textContent = dataLunga(dataDiOggi());
+
+  // La serie di giorni: la mostriamo da 2 giorni in su (1 giorno "di fila" non è ancora una serie).
+  const serie = serieDiGiorni();
+  elementoSerie.hidden = serie < 2;
+  elementoSerie.textContent = t("serieGiorni", { n: serie });
+  elementoSerie.title = t("serieTitolo");
 }
 
 /*
@@ -1057,6 +1831,18 @@ function mostraListaGiorno() {
   titoloGiorno.textContent = titoloDelGiorno(giornoScelto);
 
   let quantePrese = 0;
+  const eOggi = giornoScelto === oggi;
+  let prossima = null; // la prima dose di oggi ancora da prendere e non in ritardo
+
+  /*
+    I momenti della giornata (☀️ Mattina, 🌤️ Pomeriggio, 🌙 Sera): mettiamo i titoletti
+    solo se le dosi sono in almeno due momenti diversi (con un momento solo sarebbero inutili).
+    "new Set(...)" tiene i valori senza doppioni: .size dice quanti momenti diversi ci sono.
+  */
+  const momentiDiversi = new Set(dosi.map(function (dose) {
+    return momentoDi(dose.orario);
+  })).size;
+  let ultimoMomento = null;
 
   for (const dose of dosi) {
     const medicina = dose.medicina;
@@ -1064,6 +1850,21 @@ function mostraListaGiorno() {
     const giaPresa = codice in dosiRegistrate;
     if (giaPresa) {
       quantePrese = quantePrese + 1;
+    }
+    // Solo oggi: è in ritardo? Oppure è la prossima da prendere?
+    const ritardo = eOggi && !giaPresa && eInRitardo(dose.orario);
+    if (eOggi && !giaPresa && !ritardo && prossima === null) {
+      prossima = dose.orario;
+    }
+
+    // Il titoletto del momento, quando cambia (prima della prima dose di ogni momento).
+    const momento = momentoDi(dose.orario);
+    if (momentiDiversi > 1 && momento !== ultimoMomento) {
+      const titoletto = document.createElement("li");
+      titoletto.className = "titolo-momento";
+      titoletto.textContent = t(momento);
+      listaOggi.appendChild(titoletto);
+      ultimoMomento = momento;
     }
 
     // Capiamo se la pillola di questa dose è (o sarà) un placebo, per mostrarlo.
@@ -1087,6 +1888,9 @@ function mostraListaGiorno() {
     pulsante.className = "dose";
     if (giaPresa) {
       pulsante.classList.add("presa");
+    }
+    if (ritardo) {
+      pulsante.classList.add("in-ritardo"); // riga color pesca
     }
     // aria-pressed dice ai lettori vocali se il pulsante è "attivo" (dose presa) o no.
     pulsante.setAttribute("aria-pressed", giaPresa ? "true" : "false");
@@ -1113,6 +1917,13 @@ function mostraListaGiorno() {
       etichetta.className = "etichetta-placebo";
       etichetta.textContent = "placebo";
       nome.appendChild(etichetta);
+    }
+    // L'etichetta "in ritardo", accanto al nome.
+    if (ritardo) {
+      const etichettaRitardo = document.createElement("span");
+      etichettaRitardo.className = "etichetta-ritardo";
+      etichettaRitardo.textContent = t("inRitardo");
+      nome.appendChild(etichettaRitardo);
     }
 
     dettagli.appendChild(nome);
@@ -1159,6 +1970,8 @@ function mostraListaGiorno() {
 
   // Riepilogo, barra e nota: cambiano se il giorno è passato, oggi o futuro.
   barra.hidden = dosi.length === 0 || eFuturo;
+  // "Segna tutte le medicine prese" compare solo se c'è ancora qualcosa da spuntare (e non nel futuro).
+  pulsanteSegnaTutte.hidden = eFuturo || dosi.length === 0 || quantePrese === dosi.length;
   notaGiorno.hidden = true;
   if (dosi.length === 0) {
     elementoRiepilogo.textContent = "";
@@ -1177,9 +1990,137 @@ function mostraListaGiorno() {
       notaGiorno.hidden = false;
     }
   }
+  // "Prossima dose alle 20:00": solo oggi, se c'è ancora una dose in arrivo.
+  elementoProssima.hidden = prossima === null;
+  if (prossima !== null) {
+    elementoProssima.textContent = t("prossimaDose", { ora: prossima });
+  }
+
   // Math.round arrotonda; la barra si riempie in proporzione (es. 2 su 5 = 40%).
   const percentuale = dosi.length === 0 ? 0 : Math.round((quantePrese / dosi.length) * 100);
   barraPiena.style.width = percentuale + "%";
+}
+
+/*
+  Com'è messa oggi questa medicina? Risponde con un oggetto:
+  - { stato: "da-prendere", mancanti: ["08:00", ...] } → ci sono ancora dosi da prendere;
+  - { stato: "presa" } → tutte le dosi di oggi sono segnate;
+  - { stato: "non-oggi" } → oggi non è un suo giorno.
+*/
+function statoOggi(medicina) {
+  const oggi = dataDiOggi();
+  if (!esisteNelGiorno(medicina, oggi) || !siPrendeNelGiorno(medicina, oggi)) {
+    return { stato: "non-oggi" };
+  }
+  const registrate = storico[oggi] || {};
+  // filter() tiene solo gli orari non ancora segnati oggi.
+  const mancanti = medicina.orari.filter(function (orario) {
+    return !(codiceDose(medicina, orario) in registrate);
+  });
+  return mancanti.length > 0 ? { stato: "da-prendere", mancanti: mancanti } : { stato: "presa" };
+}
+
+/* Crea l'etichetta con l'icona: 🕗 08:00 (da prendere), ✓ (presa), 🌙 (oggi no). */
+function creaEtichettaOggi(info) {
+  const etichetta = document.createElement("span");
+  etichetta.className = "etichetta-oggi stato-" + info.stato;
+  let descrizione;
+  if (info.stato === "da-prendere") {
+    etichetta.innerHTML = ICONE.orologio; // icona nostra, sicura
+    const orari = document.createElement("span");
+    orari.textContent = info.mancanti.join(" · ");
+    etichetta.appendChild(orari);
+    descrizione = t("daPrendereOggi", { orari: info.mancanti.join(", ") });
+  } else if (info.stato === "presa") {
+    etichetta.innerHTML = ICONE.spunta;
+    descrizione = t("presaOggi");
+  } else {
+    etichetta.innerHTML = ICONE.luna;
+    descrizione = t("nonOggi");
+  }
+  // Chi usa un lettore di schermo sente la frase intera; tenendo il dito sopra compare il suggerimento.
+  etichetta.setAttribute("role", "img");
+  etichetta.setAttribute("aria-label", descrizione);
+  etichetta.title = descrizione;
+  return etichetta;
+}
+
+/*
+  I disegni della siringa e della boccetta (SVG scritti da noi, quindi sicuri con innerHTML).
+  Le parti che si muovono hanno una classe, usata dal CSS:
+  - liquido-siringa / liquido-boccetta: si accorciano in base a --livello (da 0 a 1);
+  - stantuffo: scorre in avanti man mano che la siringa si svuota;
+  - gocciolina / goccia-che-cade: compaiono solo durante l'animazione del tocco.
+*/
+const DISEGNO_SIRINGA =
+  '<svg viewBox="0 0 210 60" aria-hidden="true" focusable="false">' +
+    // Lo stantuffo (asta + impugnatura + testa), dentro un gruppo per la "spinta" quando non ci sono dati.
+    '<g class="stantuffo"><g class="spinta">' +
+      '<rect x="6" y="27" width="38" height="6" rx="2" fill="#6B5499"/>' +
+      '<rect x="2" y="14" width="8" height="32" rx="3" fill="#6B5499"/>' +
+      '<rect x="42" y="20" width="6" height="20" rx="2" fill="#6B5499"/>' +
+    '</g></g>' +
+    // Il liquido: un rettangolo colorato che si accorcia verso l'ago.
+    '<rect class="liquido-siringa" x="47" y="21" width="103" height="18" rx="3"/>' +
+    // Il cilindro trasparente, con le tacche e le alette.
+    '<rect x="40" y="18" width="112" height="24" rx="6" fill="#ffffff" fill-opacity="0.25" stroke="#9275BD" stroke-width="2.5"/>' +
+    '<path d="M64 18v7M82 18v5M100 18v7M118 18v5M136 18v7" stroke="#9275BD" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<rect x="34" y="8" width="6" height="44" rx="3" fill="#9275BD"/>' +
+    // La punta e l'ago.
+    '<path d="M152 25 L164 27.5 V32.5 L152 35 Z" fill="#9275BD"/>' +
+    '<path d="M164 30 H198" stroke="#8E8A99" stroke-width="2" stroke-linecap="round"/>' +
+    // La gocciolina che esce dall'ago.
+    '<circle class="gocciolina" cx="201" cy="30" r="3.2"/>' +
+  '</svg>';
+
+const DISEGNO_BOCCETTA =
+  '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+    '<g class="corpo-boccetta">' +
+      // La pompetta del contagocce (si "strizza" al tocco) e il collo.
+      '<ellipse class="pompetta" cx="60" cy="20" rx="10" ry="12" fill="#6B5499"/>' +
+      '<rect x="48" y="30" width="24" height="16" rx="3" fill="#9275BD"/>' +
+      // Il vetro, il liquido che scende e il riflesso di luce.
+      '<rect x="34" y="44" width="52" height="68" rx="14" fill="#ffffff" stroke="#9275BD" stroke-width="2.5"/>' +
+      '<rect class="liquido-boccetta" x="38" y="50" width="44" height="58" rx="10"/>' +
+      '<rect x="42" y="54" width="5" height="34" rx="2.5" fill="#ffffff" opacity="0.7"/>' +
+    '</g>' +
+    // La goccia che cade di lato.
+    '<path class="goccia-che-cade" d="M100 30 C97 35 95 38 95 41 a5 5 0 0 0 10 0 C105 38 103 35 100 30 Z"/>' +
+  '</svg>';
+
+/* Crea la siringa (o la boccetta) da toccare, già al livello giusto. */
+function creaContenitore(medicina) {
+  const eGocce = tipoDi(medicina) === "gocce";
+  const pulsante = document.createElement("button");
+  pulsante.type = "button";
+  pulsante.className = "contenitore " + (eGocce ? "contenitore-gocce" : "contenitore-iniezione");
+  pulsante.innerHTML = eGocce ? DISEGNO_BOCCETTA : DISEGNO_SIRINGA;
+  pulsante.setAttribute("aria-label", t(eGocce ? "etichettaBoccetta" : "etichettaSiringa", { nome: medicina.nome }));
+  if (!haScorta(medicina)) {
+    pulsante.classList.add("senza-scorta"); // senza dati: resta piena, ma l'animazione c'è lo stesso
+  }
+  if (scortaVuota(medicina)) {
+    pulsante.classList.add("vuota");
+  }
+
+  const ora = livello(medicina);
+  if (ultimoContenitore && ultimoContenitore.id === medicina.id) {
+    // L'hai appena toccata: partiamo dal livello di prima e facciamo partire le animazioni...
+    pulsante.style.setProperty("--livello", ultimoContenitore.prima);
+    pulsante.classList.add("usata");
+    // ...poi, un attimo dopo (quando il browser l'ha già disegnata), mettiamo il livello nuovo:
+    // il CSS lo fa scendere piano grazie a "transition".
+    setTimeout(function () {
+      pulsante.style.setProperty("--livello", ora);
+    }, 50);
+  } else {
+    pulsante.style.setProperty("--livello", ora);
+  }
+
+  pulsante.addEventListener("click", function () {
+    toccaContenitore(medicina);
+  });
+  return pulsante;
 }
 
 /* Crea la scheda di una medicina con il suo blister. */
@@ -1203,6 +2144,16 @@ function creaSchedaBlister(medicina) {
   sottotitolo.className = "sottotitolo";
   // join(", ") unisce gli orari in un testo: ["08:00","20:00"] → "08:00, 20:00"
   let testoOrari = t("orari", { orari: medicina.orari.join(", ") });
+  // Se non la prendi tutti i giorni, mostriamo quali (es. "Lun, Mer, Ven · ore 08:00").
+  if (Array.isArray(medicina.giorni)) {
+    const nomi = [];
+    for (const n of ORDINE_GIORNI) {
+      if (medicina.giorni.includes(n)) {
+        nomi.push(nomeGiornoSettimana(n));
+      }
+    }
+    testoOrari = nomi.join(", ") + " · " + testoOrari;
+  }
   if (medicina.dosaggio) {
     testoOrari = medicina.dosaggio + " · " + testoOrari; // il dosaggio solo se c'è
   }
@@ -1212,19 +2163,106 @@ function creaSchedaBlister(medicina) {
 
   testa.appendChild(pallino);
   testa.appendChild(titoli);
-
-  if (!eVecchiaVersione(medicina)) {
-    const badge = document.createElement("span");
-    badge.className = "badge";
-    badge.textContent = "x" + medicina.blisterRimasti;
-    badge.title = t("badgeTitolo");
-    testa.appendChild(badge);
+  // In alto a destra: l'etichetta con lo stato di oggi (orologio, spunta o luna).
+  const comeVaOggi = statoOggi(medicina);
+  if (comeVaOggi.stato === "non-oggi") {
+    scheda.classList.add("non-oggi"); // la scheda diventa un po' più tenue
+  } else if (comeVaOggi.stato === "presa") {
+    scheda.classList.add("presa-oggi"); // già fatto: sfondo lilla e scheda meno evidente
   }
+  testa.appendChild(creaEtichettaOggi(comeVaOggi));
+  // (Il bollino "×2" con i blister che hai ora sta sull'angolo del blister, più sotto.)
 
   scheda.appendChild(testa);
 
-  // --- Il corpo: tre casi possibili ---
-  if (eVecchiaVersione(medicina)) {
+  // --- Il corpo: cinque casi possibili ---
+  if (usaContenitore(medicina)) {
+    // Caso A: iniezione o gocce → la siringa o la boccetta da toccare, con la scritta sotto.
+    const eGocce = tipoDi(medicina) === "gocce";
+    const quante = quantiContenitori(medicina);
+
+    // Un riquadro che contiene il disegno e il bollino "×2" (quante ne hai) nell'angolo in basso a destra,
+    // proprio come sul blister.
+    const riquadro = document.createElement("div");
+    riquadro.className = "riquadro-contenitore";
+    riquadro.appendChild(creaContenitore(medicina));
+    const badge = document.createElement("span");
+    badge.className = "badge-scorta";
+    badge.textContent = "×" + quante;
+    badge.title = t(eGocce ? "titoloBoccette" : "titoloSiringhe");
+    badge.setAttribute("role", "img");
+    badge.setAttribute("aria-label", badge.title + ": " + quante);
+    riquadro.appendChild(badge);
+    scheda.appendChild(riquadro);
+
+    // Sotto: quanto resta e, accanto, il pulsantino "↻ Nuova" per aprirne un'altra.
+    const rigaInfo = document.createElement("div");
+    rigaInfo.className = "riga-info";
+    const info = document.createElement("p");
+    info.className = "info-blister";
+    if (haScorta(medicina)) {
+      info.textContent = t("restanoQuantita", {
+        rimasto: scriviQuantita(Math.max(0, medicina.scorta.rimasto)),
+        unita: nomeUnita(medicina.scorta.unita),
+        totale: scriviQuantita(medicina.scorta.totale)
+      });
+    } else {
+      info.textContent = t(eGocce ? "toccaBoccetta" : "toccaSiringa");
+    }
+    rigaInfo.appendChild(info);
+    // Il pulsantino c'è solo se hai almeno un'altra siringa/boccetta da aprire.
+    if (quante > 1) {
+      const nuova = document.createElement("button");
+      nuova.type = "button";
+      nuova.className = "pulsante-nuova";
+      // Se è vuota lo facciamo risaltare: è proprio il momento di aprirne una nuova.
+      if (scortaVuota(medicina)) {
+        nuova.classList.add("evidenzia");
+      }
+      nuova.innerHTML = ICONE.ricarica; // icona nostra, sicura
+      const testoNuova = document.createElement("span");
+      testoNuova.textContent = t(eGocce ? "nuovaBoccetta" : "nuovaSiringa");
+      nuova.appendChild(testoNuova);
+      nuova.addEventListener("click", function () {
+        nuovaScorta(medicina);
+      });
+      rigaInfo.appendChild(nuova);
+    }
+    scheda.appendChild(rigaInfo);
+
+    // Promemoria quando stai usando l'ultima (come per i blister).
+    if (quante === 1) {
+      const avvisoScorta = document.createElement("p");
+      avvisoScorta.className = "avviso-scorta";
+      avvisoScorta.textContent = t(eGocce ? "ultimaBoccetta" : "ultimaSiringa");
+      scheda.appendChild(avvisoScorta);
+    }
+
+  } else if (tipoDi(medicina) !== "pillole") {
+    // Caso 0: bustina. Niente blister: un riquadro con l'icona e una breve nota.
+    const riquadro = document.createElement("div");
+    riquadro.className = "box-tipo";
+
+    const cerchio = document.createElement("span");
+    cerchio.className = "cerchio-tipo";
+    cerchio.innerHTML = ICONE[tipoDi(medicina)]; // icona fissa scritta da noi: innerHTML va bene
+
+    const testi = document.createElement("div");
+    const etichetta = document.createElement("strong");
+    // Il nome del tipo: "Gocce", "Iniezione" o "Bustina".
+    const etichette = { gocce: "etichettaGocce", iniezione: "etichettaIniezione", bustina: "etichettaBustina" };
+    etichetta.textContent = t(etichette[tipoDi(medicina)]);
+    const nota = document.createElement("span");
+    nota.className = "nota-tipo";
+    nota.textContent = t("notaSenzaBlister");
+    testi.appendChild(etichetta);
+    testi.appendChild(nota);
+
+    riquadro.appendChild(cerchio);
+    riquadro.appendChild(testi);
+    scheda.appendChild(riquadro);
+
+  } else if (eVecchiaVersione(medicina)) {
     // Caso 1: medicina della prima versione, senza dati sul blister.
     const messaggio = document.createElement("p");
     messaggio.className = "blister-finito";
@@ -1292,6 +2330,17 @@ function creaSchedaBlister(medicina) {
       });
       blister.appendChild(alveolo);
     }
+
+    // Il bollino "×2" sull'angolo in basso a destra, proprio sopra la pila dei blister di scorta:
+    // così si capisce che indica quanti blister hai (compreso quello in uso).
+    const badge = document.createElement("span");
+    badge.className = "badge-scorta";
+    badge.textContent = "×" + medicina.blisterRimasti;
+    badge.title = t("badgeTitolo");
+    badge.setAttribute("role", "img");
+    badge.setAttribute("aria-label", t("badgeTitolo") + ": " + medicina.blisterRimasti);
+    blister.appendChild(badge);
+
     scheda.appendChild(blister);
 
     // Informazioni sotto il blister.
@@ -1322,27 +2371,62 @@ function creaSchedaBlister(medicina) {
   }));
 
   // "Aggiungi blister" non serve per le medicine della prima versione (non hanno ancora un blister).
-  if (!eVecchiaVersione(medicina)) {
+  if (usaBlister(medicina)) {
     azioni.appendChild(creaAzione(t("hoComprato"), ICONE.piu, "", function () {
       aggiungiScorta(medicina);
     }));
   }
 
-  azioni.appendChild(creaAzione(t("elimina"), ICONE.cestino, "azione-elimina", function () {
-    eliminaMedicina(medicina);
-  }));
+  // "Aggiungi siringhe" / "Aggiungi boccette": quando ne compri altre.
+  if (usaContenitore(medicina)) {
+    const testoAggiungi = tipoDi(medicina) === "gocce" ? t("aggiungiBoccette") : t("aggiungiSiringhe");
+    azioni.appendChild(creaAzione(testoAggiungi, ICONE.piu, "", function () {
+      aggiungiContenitori(medicina);
+    }));
+  }
+
+  // (Elimina ora sta dentro "Modifica": si usa di rado, e così la barra ha pulsanti più grandi.)
 
   scheda.appendChild(azioni);
   return scheda; // "return" restituisce la scheda pronta a chi ha chiamato la funzione
 }
 
+/* L'ordine delle schede nella pagina Medicine (un elenco di id). null = da ricalcolare. */
+let ordineSchede = null;
+
 /* Disegna tutte le schede dei blister. */
 function mostraBlister() {
   listaBlister.innerHTML = "";
-  for (const medicina of medicine) {
+  // L'ordine lo ricalcoliamo solo quando entri nella pagina (o se non c'è ancora):
+  // così, se tocchi una siringa mentre la guardi, la scheda non "salta" via da sotto il dito.
+  if (ordineSchede === null || vistaBlister.hidden) {
+    // Prima quelle ancora da prendere oggi, poi quelle già prese, in fondo quelle che oggi non vanno prese.
+    const ordine = { "da-prendere": 0, "presa": 1, "non-oggi": 2 };
+    // slice() fa una copia, così l'ordine salvato delle medicine non cambia.
+    ordineSchede = medicine.slice().sort(function (a, b) {
+      return ordine[statoOggi(a).stato] - ordine[statoOggi(b).stato];
+    }).map(function (medicina) {
+      return medicina.id;
+    });
+  }
+  // Mettiamo le medicine nell'ordine deciso; una medicina nuova (non ancora nell'elenco) va in fondo.
+  const ordinate = medicine.slice().sort(function (a, b) {
+    const posA = ordineSchede.indexOf(a.id);
+    const posB = ordineSchede.indexOf(b.id);
+    return (posA === -1 ? Infinity : posA) - (posB === -1 ? Infinity : posB);
+  });
+  for (const medicina of ordinate) {
     listaBlister.appendChild(creaSchedaBlister(medicina));
   }
   vuotoBlister.hidden = medicine.length > 0;
+
+  // Il suggerimento "Tocca una pillola per staccarla..." serve solo se hai almeno un blister
+  // e non hai ancora mai staccato una pillola (dopo, l'hai capito!).
+  const conBlister = medicine.filter(haBlister);
+  const maiStaccata = conBlister.every(function (m) {
+    return m.numeroBlister === 1 && !m.scoppiate.includes(true);
+  });
+  suggerimentoBlister.hidden = conBlister.length === 0 || !maiStaccata;
 }
 
 /* Ridisegna tutto. La chiamiamo dopo ogni modifica. */
@@ -1352,11 +2436,28 @@ function aggiornaTutto() {
   mostraStrisciaGiorni();
   mostraListaGiorno();
   mostraBlister();
-  ultimaStaccata = null; // l'animazione è stata assegnata: la dimentichiamo
+  aggiornaMascotte();
+  ultimaStaccata = null;     // le animazioni sono state assegnate: le dimentichiamo
+  ultimoContenitore = null;
   if (medicine.length === 0) {
     pannelloAggiungi.open = true; // se non ci sono medicine, apriamo subito il modulo
   }
+  aggiornaPulsanteFisso();
 }
+
+/*
+  Ogni minuto controlliamo se l'ora è cambiata: così, se l'app resta aperta,
+  le dosi diventano "in ritardo" e la "prossima dose" si aggiorna da sole.
+  (Ridisegniamo solo la pagina Oggi e la mascotte: è veloce e non disturba la pagina Medicine.)
+*/
+setInterval(function () {
+  if (!document.hidden) {
+    controllaCambioGiorno();
+    mostraIntestazione();
+    mostraListaGiorno();
+    aggiornaMascotte();
+  }
+}, 60 * 1000);
 
 
 /* ============================================================
@@ -1379,6 +2480,71 @@ const titoloPannello = document.getElementById("titolo-pannello");
 const iconaPannello = document.getElementById("icona-pannello");
 const pulsanteSalva = document.getElementById("pulsante-salva");
 const pulsanteAnnulla = document.getElementById("annulla-modifica");
+const pulsanteEliminaMedicina = document.getElementById("elimina-medicina");
+const altriDettagli = document.getElementById("altri-dettagli");
+// I pezzi del modulo che servono solo per le pillole (forma, dimensione, blister...).
+const campiSoloPillole = document.querySelectorAll(".solo-pillole");
+// ...solo per le iniezioni (la siringa) e solo per le gocce (la boccetta).
+const campiSoloIniezione = document.querySelector(".solo-iniezione");
+const campiSoloGocce = document.querySelector(".solo-gocce");
+const campoSiringaTotale = document.getElementById("siringa-totale");
+const campoSiringaUnita = document.getElementById("siringa-unita");
+const campoSiringaDose = document.getElementById("siringa-dose");
+const campoBoccettaTotale = document.getElementById("boccetta-totale");
+const campoBoccettaUnita = document.getElementById("boccetta-unita");
+const campoGocciaQuantita = document.getElementById("goccia-quantita");
+const campoGocceVolta = document.getElementById("gocce-volta");
+const campoQuanteSiringhe = document.getElementById("quante-siringhe");
+const campoQuanteBoccette = document.getElementById("quante-boccette");
+// "Tutti i giorni" e le 7 caselline dei giorni della settimana (con il riquadro che le contiene).
+const casellaTuttiIGiorni = document.getElementById("tutti-i-giorni");
+const sceltaGiorni = document.getElementById("scelta-giorni");
+const caselleGiorni = form.querySelectorAll('input[name="giorni"]');
+
+/* Mostra i giorni della settimana solo se "Tutti i giorni" NON è spuntata. */
+function aggiornaCampiGiorni() {
+  sceltaGiorni.hidden = casellaTuttiIGiorni.checked;
+}
+
+/* Quando togli (o rimetti) "Tutti i giorni": i giorni ripartono tutti vuoti, da scegliere. */
+casellaTuttiIGiorni.addEventListener("change", function () {
+  for (const casella of caselleGiorni) {
+    casella.checked = false;
+  }
+  aggiornaCampiGiorni();
+});
+
+/* Il tipo scelto nel modulo: "pillole", "gocce", "iniezione" o "bustina". */
+function tipoScelto() {
+  return form.querySelector('input[name="tipo"]:checked').value;
+}
+
+/*
+  Mostra i campi del blister solo per le pillole,
+  e cambia l'esempio grigio del dosaggio in base al tipo.
+*/
+function aggiornaCampiTipo() {
+  const tipo = tipoScelto();
+  for (const campo of campiSoloPillole) {
+    campo.hidden = tipo !== "pillole";
+  }
+  campiSoloIniezione.hidden = tipo !== "iniezione";
+  campiSoloGocce.hidden = tipo !== "gocce";
+  if (tipo === "gocce") {
+    campoDosaggio.placeholder = t("esempioDosaggioGocce");
+  } else if (tipo === "iniezione") {
+    campoDosaggio.placeholder = t("esempioDosaggioIniezione");
+  } else if (tipo === "bustina") {
+    campoDosaggio.placeholder = t("esempioDosaggioBustina");
+  } else {
+    campoDosaggio.placeholder = t("esempioDosaggio");
+  }
+}
+
+/* Quando scegli un altro tipo, aggiorniamo subito il modulo. */
+for (const scelta of form.querySelectorAll('input[name="tipo"]')) {
+  scelta.addEventListener("change", aggiornaCampiTipo);
+}
 
 /*
   Il codice della medicina che stai modificando.
@@ -1392,6 +2558,21 @@ function mostraErrore(testo) {
   elementoErrore.textContent = testo;
   suonoErrore();
 }
+
+/* Come mostraErrore, ma il problema è in "Altri dettagli": lo apriamo, così vedi subito il campo. */
+function erroreNeiDettagli(testo) {
+  altriDettagli.open = true;
+  mostraErrore(testo);
+}
+
+/* "Elimina medicina" (dentro Modifica): si può sempre annullare con il pulsante dell'avviso. */
+pulsanteEliminaMedicina.addEventListener("click", function () {
+  const medicina = trovaMedicina(idInModifica);
+  if (medicina) {
+    eliminaMedicina(medicina); // chiude anche il modulo
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+});
 
 /* Crea un campo "ora" per ogni volta al giorno scelta nel menu. */
 function disegnaCampiOrario() {
@@ -1434,6 +2615,18 @@ function iniziaModifica(medicina) {
   campoNome.value = medicina.nome;
   campoDosaggio.value = medicina.dosaggio || "";
 
+  // Il tipo (pillole, gocce, iniezione): mostra o nasconde i campi del blister.
+  selezionaScelta("tipo", tipoDi(medicina));
+  aggiornaCampiTipo();
+
+  // I giorni: "Tutti i giorni" se non c'è una lista, altrimenti spuntiamo quelli della lista.
+  const haGiorni = Array.isArray(medicina.giorni);
+  casellaTuttiIGiorni.checked = !haGiorni;
+  for (const casella of caselleGiorni) {
+    casella.checked = haGiorni && medicina.giorni.includes(Number(casella.value));
+  }
+  aggiornaCampiGiorni();
+
   // Selezioniamo il colore, la forma e la dimensione giusti (se esistono tra le scelte).
   selezionaScelta("colore", medicina.colore);
   selezionaScelta("forma", medicina.forma || "tonda");
@@ -1447,8 +2640,30 @@ function iniziaModifica(medicina) {
     campiOrario[i].value = medicina.orari[i];
   }
 
-  // I dati del blister (le medicine della prima versione non li hanno: lasciamo i campi vuoti).
-  if (!eVecchiaVersione(medicina)) {
+  // Quante siringhe/boccette hai (le medicine create prima di questa versione non lo sanno: 1).
+  if (usaContenitore(medicina)) {
+    const quante = quantiContenitori(medicina);
+    campoQuanteSiringhe.value = quante;
+    campoQuanteBoccette.value = quante;
+  }
+
+  // I dati della siringa o della boccetta, se li avevi scritti.
+  if (haScorta(medicina)) {
+    const scorta = medicina.scorta;
+    if (tipoDi(medicina) === "iniezione") {
+      campoSiringaTotale.value = scorta.totale;
+      campoSiringaUnita.value = scorta.unita;
+      campoSiringaDose.value = scorta.dose;
+    } else {
+      campoBoccettaTotale.value = scorta.totale;
+      campoBoccettaUnita.value = scorta.unita;
+      campoGocciaQuantita.value = scorta.perGoccia;
+      campoGocceVolta.value = scorta.gocceVolta;
+    }
+  }
+
+  // I dati del blister (gocce, iniezioni e pillole della prima versione non li hanno: campi vuoti).
+  if (usaBlister(medicina)) {
     campoPillole.value = medicina.pilloleBlister;
     campoQuantiBlister.value = medicina.blisterRimasti;
     casellaPlacebo.checked = medicina.placebo > 0;
@@ -1466,6 +2681,8 @@ function iniziaModifica(medicina) {
   aggiornaTestiModulo();
   iconaPannello.innerHTML = ICONE.matita;
   pulsanteAnnulla.hidden = false;
+  pulsanteEliminaMedicina.hidden = false;
+  altriDettagli.open = true; // quando modifichi, ti mostriamo tutto
   pannelloAggiungi.classList.add("in-modifica");
   pannelloAggiungi.open = true;
   // Scorre la pagina fino al modulo, con un movimento morbido.
@@ -1486,11 +2703,15 @@ function terminaModifica() {
   idInModifica = null;
   form.reset();
   bloccoPlacebo.hidden = true;
+  aggiornaCampiTipo();   // dopo il reset il tipo torna "Pillole"...
+  aggiornaCampiGiorni(); // ...e "Tutti i giorni" torna spuntata
   disegnaCampiOrario();
   elementoErrore.textContent = "";
   aggiornaTestiModulo();
   iconaPannello.innerHTML = ICONE.piu;
   pulsanteAnnulla.hidden = true;
+  pulsanteEliminaMedicina.hidden = true;
+  altriDettagli.open = false;
   pannelloAggiungi.classList.remove("in-modifica");
 }
 
@@ -1520,20 +2741,46 @@ pulsanteAnnulla.addEventListener("click", function () {
   "dati" è un oggetto con gli stessi nomi usati per le medicine (nome, orari, pilloleBlister...).
 */
 function applicaModifiche(medicina, dati) {
-  const eraVecchia = eVecchiaVersione(medicina);
-
-  // Le cose semplici: basta sostituirle.
+  // Le cose che valgono per tutti i tipi: basta sostituirle.
+  medicina.tipo = dati.tipo;
+  medicina.giorni = dati.giorni;
   medicina.nome = dati.nome;
   medicina.dosaggio = dati.dosaggio;
   medicina.colore = dati.colore;
+  medicina.orari = dati.orari;
+  togliSpunteOrariVecchi(medicina);
+
+  // Siringa o boccetta.
+  if (dati.scorta) {
+    const vecchia = medicina.scorta;
+    // Stesso contenuto e stessa unità: teniamo quanto ne restava (senza superare il pieno).
+    // Altrimenti è come una siringa/boccetta nuova: piena.
+    if (vecchia && vecchia.totale === dati.scorta.totale && vecchia.unita === dati.scorta.unita) {
+      dati.scorta.rimasto = Math.min(vecchia.rimasto, dati.scorta.totale);
+    } else {
+      dati.scorta.rimasto = dati.scorta.totale;
+    }
+  }
+  medicina.scorta = dati.scorta;
+  if (dati.contenitori !== null) {
+    medicina.contenitori = dati.contenitori;
+  }
+
+  // Gocce, iniezioni e bustine non hanno blister: abbiamo finito.
+  // (Se prima era a pillole, i dati del blister restano da parte, nel caso tornasse a pillole.)
+  if (dati.tipo !== "pillole") {
+    return;
+  }
+
+  // Non ha ancora i dati del blister: è della prima versione, oppure prima era gocce/iniezione.
+  const eraVecchia = typeof medicina.pilloleBlister !== "number";
   medicina.forma = dati.forma;
   medicina.dimensione = dati.dimensione;
   medicina.colonne = dati.colonne;
-  medicina.orari = dati.orari;
   medicina.placebo = dati.placebo;
 
   if (eraVecchia) {
-    // Medicina della prima versione: le diamo il suo primo blister, pieno.
+    // Le diamo il suo primo blister, pieno.
     medicina.pilloleBlister = dati.pilloleBlister;
     medicina.blisterRimasti = dati.blisterRimasti;
     medicina.numeroBlister = 1;
@@ -1568,8 +2815,10 @@ function applicaModifiche(medicina, dati) {
     }
     medicina.blisterRimasti = dati.blisterRimasti;
   }
+}
 
-  // Togliamo le spunte degli orari che non esistono più.
+/* Dopo una modifica, toglie dallo storico le spunte degli orari che non esistono più. */
+function togliSpunteOrariVecchi(medicina) {
   for (const data in storico) {
     for (const codice in storico[data]) {
       if (codice.startsWith(medicina.id + "|")) {
@@ -1591,6 +2840,14 @@ form.addEventListener("submit", function (evento) {
   const nome = campoNome.value.trim();      // trim toglie gli spazi all'inizio e alla fine
   const dosaggio = campoDosaggio.value.trim();
   const colore = form.querySelector('input[name="colore"]:checked').value;
+  const tipo = tipoScelto();
+  // I giorni spuntati, come numeri (1 = lunedì ... 0 = domenica).
+  const giorniScelti = [];
+  for (const casella of caselleGiorni) {
+    if (casella.checked) {
+      giorniScelti.push(Number(casella.value));
+    }
+  }
   const forma = form.querySelector('input[name="forma"]:checked').value;
   const dimensione = form.querySelector('input[name="dimensione"]:checked').value;
   // Il campo delle righe può restare vuoto: in quel caso parseInt dà NaN ("non è un numero").
@@ -1600,7 +2857,8 @@ form.addEventListener("submit", function (evento) {
   for (const campo of contenitoreOrari.querySelectorAll("input")) {
     orari.push(campo.value);
   }
-  const pillole = parseInt(campoPillole.value, 10);
+  // Pillole in un blister: se lasci vuoto ne contiamo 28 (il blister più comune).
+  const pillole = campoPillole.value === "" ? 28 : parseInt(campoPillole.value, 10);
   const quantiBlister = parseInt(campoQuantiBlister.value, 10);
   const placebo = casellaPlacebo.checked ? parseInt(campoPlacebo.value, 10) : 0;
   // (condizione ? A : B) significa: "se la condizione è vera usa A, altrimenti B".
@@ -1620,45 +2878,103 @@ form.addEventListener("submit", function (evento) {
     mostraErrore(t("erroreOrarioDoppio"));
     return;
   }
-  if (isNaN(pillole) || pillole < 1 || pillole > 100) {
-    mostraErrore(t("errorePillole"));
+  // Se hai tolto "Tutti i giorni", devi sceglierne almeno uno.
+  if (!casellaTuttiIGiorni.checked && giorniScelti.length === 0) {
+    mostraErrore(t("erroreGiorni"));
     return;
   }
-  // Quando modifichi puoi scrivere anche 0 (scorta finita); quando aggiungi, almeno 1.
-  const minimoBlister = idInModifica !== null ? 0 : 1;
-  if (isNaN(quantiBlister) || quantiBlister < minimoBlister || quantiBlister > 99) {
-    mostraErrore(t("erroreBlister", { minimo: minimoBlister }));
-    return;
-  }
-  if (casellaPlacebo.checked && (isNaN(placebo) || placebo < 1 || placebo >= pillole)) {
-    mostraErrore(t("errorePlacebo"));
-    return;
+
+  let colonne = null;
+
+  // I controlli sul blister servono solo per le pillole.
+  if (tipo === "pillole") {
+    if (isNaN(pillole) || pillole < 1 || pillole > 100) {
+      erroreNeiDettagli(t("errorePillole"));
+      return;
+    }
+    // Quando modifichi puoi scrivere anche 0 (scorta finita); quando aggiungi, almeno 1.
+    const minimoBlister = idInModifica !== null ? 0 : 1;
+    if (isNaN(quantiBlister) || quantiBlister < minimoBlister || quantiBlister > 99) {
+      erroreNeiDettagli(t("erroreBlister", { minimo: minimoBlister }));
+      return;
+    }
+    if (casellaPlacebo.checked && (isNaN(placebo) || placebo < 1 || placebo >= pillole)) {
+      erroreNeiDettagli(t("errorePlacebo"));
+      return;
+    }
+
+    /*
+      Le righe (facoltative).
+      - Campo vuoto → colonne = null: la disposizione la decide l'app.
+      - Righe scelte → calcoliamo le pillole per riga dividendo e arrotondando in su
+        (Math.ceil arrotonda per eccesso: 28 pillole in 3 righe = 9,33 → 10 per riga).
+    */
+    if (righeScelte) {
+      if (isNaN(righe) || righe < 1 || righe > pillole) {
+        erroreNeiDettagli(t("erroreRighe", { massimo: pillole }));
+        return;
+      }
+      colonne = Math.ceil(pillole / righe);
+
+      // Controllo: a volte le righe vere vengono meno di quelle chieste.
+      // Esempio: 10 pillole in 6 righe → 2 per riga → in realtà bastano 5 righe.
+      const righeVere = Math.ceil(pillole / colonne);
+      if (righeVere !== righe) {
+        erroreNeiDettagli(t("erroreRigheImpossibili", { pillole: pillole, righe: righe, righeVere: righeVere }));
+        return;
+      }
+    }
   }
 
   /*
-    Le righe (facoltative).
-    - Campo vuoto → colonne = null: la disposizione la decide l'app.
-    - Righe scelte → calcoliamo le pillole per riga dividendo e arrotondando in su
-      (Math.ceil arrotonda per eccesso: 28 pillole in 3 righe = 9,33 → 10 per riga).
+    Siringa o boccetta (facoltative): se hai scritto il contenuto, servono anche le dosi.
+    Se il contenuto è vuoto, scorta resta null e la siringa/boccetta sarà sempre piena.
   */
-  let colonne = null;
-  if (righeScelte) {
-    if (isNaN(righe) || righe < 1 || righe > pillole) {
-      mostraErrore(t("erroreRighe", { massimo: pillole }));
-      return;
-    }
-    colonne = Math.ceil(pillole / righe);
-
-    // Controllo: a volte le righe vere vengono meno di quelle chieste.
-    // Esempio: 10 pillole in 6 righe → 2 per riga → in realtà bastano 5 righe.
-    const righeVere = Math.ceil(pillole / colonne);
-    if (righeVere !== righe) {
-      mostraErrore(t("erroreRigheImpossibili", { pillole: pillole, righe: righe, righeVere: righeVere }));
+  // Quante siringhe o boccette hai (compresa quella in uso): da 1 a 99.
+  let contenitori = null;
+  if (tipo === "iniezione" || tipo === "gocce") {
+    const campo = tipo === "gocce" ? campoQuanteBoccette : campoQuanteSiringhe;
+    contenitori = parseInt(campo.value, 10);
+    if (isNaN(contenitori) || contenitori < 1 || contenitori > 99) {
+      erroreNeiDettagli(t(tipo === "gocce" ? "erroreBoccette" : "erroreSiringhe"));
       return;
     }
   }
 
+  let scorta = null;
+  if (tipo === "iniezione" && campoSiringaTotale.value !== "") {
+    const totale = Number(campoSiringaTotale.value);
+    const dose = Number(campoSiringaDose.value);
+    if (!(totale > 0)) {
+      erroreNeiDettagli(t("erroreContenuto"));
+      return;
+    }
+    if (campoSiringaDose.value === "" || !(dose > 0) || dose > totale) {
+      erroreNeiDettagli(t("erroreDoseSiringa"));
+      return;
+    }
+    scorta = { totale: totale, unita: campoSiringaUnita.value, dose: dose };
+  }
+  if (tipo === "gocce" && campoBoccettaTotale.value !== "") {
+    const totale = Number(campoBoccettaTotale.value);
+    const perGoccia = Number(campoGocciaQuantita.value);
+    // Se non scrivi quante gocce, contiamo 1 goccia alla volta.
+    const gocceVolta = campoGocceVolta.value === "" ? 1 : parseInt(campoGocceVolta.value, 10);
+    if (!(totale > 0)) {
+      erroreNeiDettagli(t("erroreContenuto"));
+      return;
+    }
+    const dose = arrotonda(perGoccia * gocceVolta);
+    if (campoGocciaQuantita.value === "" || !(perGoccia > 0) || !(gocceVolta > 0) || dose > totale) {
+      erroreNeiDettagli(t("erroreGocce"));
+      return;
+    }
+    scorta = { totale: totale, unita: campoBoccettaUnita.value, dose: dose, perGoccia: perGoccia, gocceVolta: gocceVolta };
+  }
+
   orari.sort();
+  // "Tutti i giorni" (o tutti e 7 spuntati): salviamo null, come per le medicine vecchie.
+  const giorni = casellaTuttiIGiorni.checked || giorniScelti.length === 7 ? null : giorniScelti;
 
   // Se stiamo MODIFICANDO una medicina, aggiorniamo quella e ci fermiamo qui (return).
   if (idInModifica !== null) {
@@ -1666,6 +2982,10 @@ form.addEventListener("submit", function (evento) {
     if (medicina) {
       ricordaPerAnnulla(); // la "fotocopia" prima di cambiare la medicina
       applicaModifiche(medicina, {
+        tipo: tipo,
+        giorni: giorni,
+        scorta: scorta,
+        contenitori: contenitori,
         nome: nome,
         dosaggio: dosaggio,
         colore: colore,
@@ -1693,19 +3013,32 @@ form.addEventListener("submit", function (evento) {
   // Altrimenti: creiamo la nuova medicina.
   const nuovaMedicina = {
     id: String(Date.now()), // millisecondi dal 1970: un numero sempre diverso, perfetto come codice
+    tipo: tipo,
     nome: nome,
     dosaggio: dosaggio,
     colore: colore,
-    forma: forma,
-    dimensione: dimensione,
-    colonne: colonne,
     orari: orari,
-    pilloleBlister: pillole,
-    placebo: placebo,
-    blisterRimasti: quantiBlister,
-    numeroBlister: 1,
-    scoppiate: nuovoBlister(pillole)
+    giorni: giorni
   };
+  // Siringa o boccetta nuova: all'inizio è piena.
+  if (scorta) {
+    scorta.rimasto = scorta.totale;
+    nuovaMedicina.scorta = scorta;
+  }
+  if (contenitori !== null) {
+    nuovaMedicina.contenitori = contenitori; // quante siringhe/boccette hai
+  }
+  // Solo le pillole hanno forma, dimensione e blister.
+  if (tipo === "pillole") {
+    nuovaMedicina.forma = forma;
+    nuovaMedicina.dimensione = dimensione;
+    nuovaMedicina.colonne = colonne;
+    nuovaMedicina.pilloleBlister = pillole;
+    nuovaMedicina.placebo = placebo;
+    nuovaMedicina.blisterRimasti = quantiBlister;
+    nuovaMedicina.numeroBlister = 1;
+    nuovaMedicina.scoppiate = nuovoBlister(pillole);
+  }
   ricordaPerAnnulla(); // la "fotocopia" prima di aggiungere
   medicine.push(nuovaMedicina);
   salvaTutto();
@@ -1737,7 +3070,13 @@ function mostraVista(quale) {
     tabBlister.setAttribute("aria-current", "page");
     tabOggi.removeAttribute("aria-current");
   }
+  if (!eOggi) {
+    // Entri nella pagina Medicine: rimettiamo in cima quelle ancora da prendere.
+    ordineSchede = null;
+    mostraBlister();
+  }
   window.scrollTo(0, 0); // torniamo in cima alla pagina
+  aggiornaPulsanteFisso();
 
   if (eOggi) {
     // Tornando su "Oggi" rimettiamo il giorno scelto al centro della striscia.
@@ -1755,11 +3094,132 @@ tabBlister.addEventListener("click", function () {
   mostraVista("blister");
 });
 
-/* Il pulsante "Aggiungi medicina" della pagina Oggi: porta al modulo nella pagina Blister. */
-pulsanteVaiAdAggiungi.addEventListener("click", function () {
+/*
+  Apre il modulo per AGGIUNGERE una medicina (dalla pagina Oggi, dal pulsante "+" o dalla lista vuota).
+  Se stavi modificando un'altra medicina, quella modifica viene lasciata perdere.
+*/
+function apriModuloAggiungi() {
+  if (idInModifica !== null) {
+    terminaModifica();
+  }
   mostraVista("blister");
   pannelloAggiungi.open = true;
   pannelloAggiungi.scrollIntoView({ behavior: "smooth", block: "start" });
+  aggiornaPulsanteFisso();
+}
+
+pulsanteVaiAdAggiungi.addEventListener("click", apriModuloAggiungi);
+
+/*
+  Il pulsante rotondo "+" fisso in basso a destra.
+  Lo nascondiamo quando il modulo è già aperto nella pagina Medicine (lì non servirebbe).
+*/
+const pulsanteFisso = document.getElementById("pulsante-aggiungi-fisso");
+pulsanteFisso.addEventListener("click", function () {
+  suonoTic();
+  apriModuloAggiungi();
+});
+function aggiornaPulsanteFisso() {
+  pulsanteFisso.hidden = !vistaBlister.hidden && pannelloAggiungi.open;
+}
+// "toggle" scatta ogni volta che il <details> si apre o si chiude.
+pannelloAggiungi.addEventListener("toggle", aggiornaPulsanteFisso);
+
+
+/* ============================================================
+   I TUOI DATI: SALVA UNA COPIA / CARICA UNA COPIA
+   ============================================================
+   La copia è un piccolo file di testo in formato JSON con tutte le medicine e lo storico.
+   Nessun server: il file lo scarica il tuo telefono, e sei tu a tenerlo dove vuoi.
+*/
+const CODICE_COPIA = "le-mie-medicine"; // per riconoscere i NOSTRI file quando li ricarichi
+
+/* "Salva una copia": prepara il file e lo fa scaricare. */
+function esportaDati() {
+  const copia = {
+    app: CODICE_COPIA,
+    versione: 1,
+    salvataIl: new Date().toISOString(),
+    medicine: medicine,
+    storico: storico
+  };
+  // JSON.stringify(..., null, 2) scrive il testo "in bella", con gli a capo.
+  // Un Blob è un "file in memoria"; createObjectURL gli dà un indirizzo temporaneo.
+  const file = new Blob([JSON.stringify(copia, null, 2)], { type: "application/json" });
+  const indirizzo = URL.createObjectURL(file);
+  // Un link invisibile con l'attributo "download": cliccarlo scarica il file con quel nome.
+  const link = document.createElement("a");
+  link.href = indirizzo;
+  link.download = "medicine-copia-" + dataDiOggi() + ".json";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  // Dopo un attimo liberiamo l'indirizzo temporaneo.
+  setTimeout(function () {
+    URL.revokeObjectURL(indirizzo);
+  }, 1000);
+  suonoSalva();
+  mostraAvviso(t("copiaSalvata"), false);
+}
+
+/* Controlla che il contenuto del file sia davvero una nostra copia. */
+function eCopiaValida(dati) {
+  return dati !== null && typeof dati === "object" &&
+    dati.app === CODICE_COPIA &&
+    Array.isArray(dati.medicine) &&
+    dati.storico !== null && typeof dati.storico === "object";
+}
+
+/* Hai scelto un file: lo leggiamo, chiediamo conferma e sostituiamo i dati. */
+async function importaDati(file) {
+  let dati = null;
+  try {
+    // file.text() legge il contenuto del file (await: aspettiamo che finisca di leggerlo).
+    dati = JSON.parse(await file.text());
+  } catch (errore) {
+    dati = null; // non era un file JSON
+  }
+  if (!eCopiaValida(dati)) {
+    suonoErrore();
+    mostraAvviso(t("copiaNonValida"), false);
+    return;
+  }
+
+  const vuoi = await chiediConferma(
+    t("confermaImporta", { n: dati.medicine.length }),
+    t("caricaPulsante"),
+    t("annullaScelta")
+  );
+  if (!vuoi) {
+    return;
+  }
+
+  ricordaPerAnnulla(); // se ti sei sbagliata, "Annulla" rimette i dati di prima
+  medicine = dati.medicine;
+  storico = dati.storico;
+  if (idInModifica !== null) {
+    terminaModifica();
+    pannelloAggiungi.open = false;
+  }
+  ordineSchede = null;
+  salvaTutto();
+  aggiornaTutto();
+  suonoSalva();
+  mostraAvviso(t("copiaCaricata"), true);
+}
+
+const campoFileImporta = document.getElementById("file-importa");
+document.getElementById("esporta").addEventListener("click", esportaDati);
+// "Carica una copia" apre la scelta del file (il campo vero è nascosto).
+document.getElementById("importa").addEventListener("click", function () {
+  campoFileImporta.click();
+});
+campoFileImporta.addEventListener("change", function () {
+  const file = campoFileImporta.files[0];
+  campoFileImporta.value = ""; // così puoi scegliere di nuovo lo stesso file, se serve
+  if (file) {
+    importaDati(file);
+  }
 });
 
 /* Il pulsante "Annulla" dell'avviso in basso. */
@@ -1814,6 +3274,13 @@ function traduciPagina() {
     scritteVolte[i].textContent = t("ennesimaVolta", { n: i + 1 });
   }
 
+  // I nomi dei giorni sulle caselline ("Lun", "Mar"... / "Mon", "Tue"...).
+  // previousElementSibling è l'elemento subito prima: la casella con il numero del giorno.
+  for (const nomeGiorno of form.querySelectorAll(".nome-giorno-settimana")) {
+    nomeGiorno.textContent = nomeGiornoSettimana(Number(nomeGiorno.previousElementSibling.value));
+  }
+
+  aggiornaCampiTipo(); // anche l'esempio del dosaggio dipende dalla lingua
   aggiornaTestiModulo();
   scriviFumetto();
 
@@ -1848,9 +3315,19 @@ const fumetto = document.getElementById("fumetto");
 /* Il numero della frase mostrata nel fumetto (-1 = nessuna ancora: c'è scritto "Toccami!"). */
 let indiceFrase = -1;
 
+/*
+  Una frase "speciale" che vince sulle altre: "fraseFesta" (hai preso tutto) o "fraseRitardo"
+  (c'è una dose in ritardo). null = nessuna: si vede la frase normale (o "Toccami!").
+*/
+let fraseSpeciale = null;
+/* L'umore attuale della mascotte: "normale", "felice" o "preoccupata". */
+let umoreMascotte = null;
+
 /* Scrive nel fumetto la frase attuale, nella lingua scelta. */
 function scriviFumetto() {
-  if (indiceFrase === -1) {
+  if (fraseSpeciale !== null) {
+    fumetto.textContent = t(fraseSpeciale);
+  } else if (indiceFrase === -1) {
     fumetto.textContent = t("toccami");
   } else {
     fumetto.textContent = TESTI[lingua].frasi[indiceFrase];
@@ -1868,8 +3345,8 @@ function ripartiAnimazione(elemento, classe) {
   elemento.classList.add(classe);
 }
 
-/* Hai toccato la mascotte: una frase a caso (mai uguale a quella di prima), un saltello e un suono. */
-mascotte.addEventListener("click", function () {
+/* Hai toccato la mascotte o il fumetto: una frase a caso (mai uguale a quella di prima), un saltello e un suono. */
+function nuovaFrase() {
   const quanteFrasi = TESTI[lingua].frasi.length;
   let nuovo = indiceFrase;
   // Math.random() dà un numero a caso tra 0 e 1; moltiplicato e arrotondato in giù
@@ -1878,11 +3355,101 @@ mascotte.addEventListener("click", function () {
     nuovo = Math.floor(Math.random() * quanteFrasi);
   }
   indiceFrase = nuovo;
+  fraseSpeciale = null; // l'hai toccata: torna alle frasi divertenti
   scriviFumetto();
   ripartiAnimazione(mascotte, "salta");
   ripartiAnimazione(fumetto, "nuova-frase");
   suonoMascotte(fumetto.textContent); // la vocina "legge" la frase
-});
+}
+
+// La stessa cosa succede toccando la mascotte oppure il fumetto con la scritta.
+mascotte.addEventListener("click", nuovaFrase);
+fumetto.addEventListener("click", nuovaFrase);
+
+/*
+  La mascotte reagisce a come va la giornata:
+  - felice (bocca aperta) se oggi hai preso tutto;
+  - preoccupata (sopracciglia all'insù) se c'è una dose in ritardo;
+  - normale negli altri casi.
+  Quando l'umore CAMBIA, cambia anche la frase nel fumetto.
+*/
+function aggiornaMascotte() {
+  let umore = "normale";
+  if (giornataCompleta(dataDiOggi())) {
+    umore = "felice";
+  } else if (dosiInRitardoOggi().length > 0) {
+    umore = "preoccupata";
+  }
+  mascotte.classList.toggle("felice", umore === "felice");
+  mascotte.classList.toggle("preoccupata", umore === "preoccupata");
+
+  if (umore !== umoreMascotte) {
+    umoreMascotte = umore;
+    if (umore === "felice") {
+      fraseSpeciale = "fraseFesta";
+    } else if (umore === "preoccupata") {
+      fraseSpeciale = "fraseRitardo";
+    } else {
+      fraseSpeciale = null;
+    }
+    scriviFumetto();
+  }
+}
+
+/*
+  Se con l'ultima azione hai appena finito TUTTE le dosi di oggi (prima no, adesso sì): festa!
+  "eraCompleta" è com'era la giornata PRIMA dell'azione.
+*/
+function forseFesta(eraCompleta) {
+  if (!eraCompleta && giornataCompleta(dataDiOggi())) {
+    festeggia();
+  }
+}
+
+/* La festa: coriandoli, una musichetta e la mascotte che salta. */
+function festeggia() {
+  // Un attimo di pausa, così il suono dell'azione (pop, spunta...) finisce prima della musichetta.
+  setTimeout(function () {
+    suonoEvviva();
+    ripartiAnimazione(mascotte, "salta");
+    ripartiAnimazione(fumetto, "nuova-frase");
+    lanciaCoriandoli();
+  }, 350);
+}
+
+/*
+  I coriandoli: tanti pezzettini colorati che cadono dall'alto e poi spariscono.
+  Ognuno ha posizione, colore, ritardo e velocità a caso (Math.random) per sembrare naturale.
+  Se nelle impostazioni del telefono hai chiesto "meno movimento", non li lanciamo.
+*/
+const contenitoreCoriandoli = document.getElementById("coriandoli");
+const COLORI_CORIANDOLI = ["#9275BD", "#C4B5FD", "#F9A8D4", "#86EFAC", "#FDE047", "#FDBA74", "#93C5FD"];
+
+function lanciaCoriandoli() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+  contenitoreCoriandoli.innerHTML = "";
+  for (let i = 0; i < 40; i++) {
+    const pezzo = document.createElement("span");
+    pezzo.className = "coriandolo";
+    pezzo.style.left = Math.random() * 100 + "%";
+    pezzo.style.background = COLORI_CORIANDOLI[i % COLORI_CORIANDOLI.length];
+    pezzo.style.animationDelay = Math.random() * 0.4 + "s";
+    pezzo.style.animationDuration = 1.6 + Math.random() * 1.2 + "s";
+    // --giro: di quanti gradi ruota cadendo; --deriva: quanto si sposta di lato (usati dal CSS).
+    pezzo.style.setProperty("--giro", Math.round(Math.random() * 720 - 360) + "deg");
+    pezzo.style.setProperty("--deriva", Math.round(Math.random() * 120 - 60) + "px");
+    if (i % 3 === 0) {
+      pezzo.classList.add("tondo"); // qualche coriandolo tondo, gli altri rettangolini
+    }
+    contenitoreCoriandoli.appendChild(pezzo);
+  }
+  // Dopo 3,5 secondi li togliamo tutti.
+  setTimeout(function () {
+    contenitoreCoriandoli.innerHTML = "";
+  }, 3500);
+}
 
 
 /* ============================================================
@@ -2026,6 +3593,24 @@ function suonoFesta() {
   melodia("triangle", [523, 659, 784, 1047, 1319], 0.08, 0.18, 0.16);
 }
 
+/*
+  Hai preso tutto per oggi: una piccola fanfara "ta-da-da-DAAN!".
+  Due strati: le note principali (triangolo, morbide) e un "brillio" acuto sopra (sinusoide, piano).
+*/
+function suonoEvviva() {
+  const audio = prendiAudio();
+  if (!audio) return;
+  // ritardo, frequenza, durata: quattro note veloci e l'ultima lunga.
+  const note = [[0, 523, 0.12], [0.11, 659, 0.12], [0.22, 784, 0.12], [0.36, 1047, 0.45]];
+  for (const n of note) {
+    nota(audio, "triangle", n[1], n[1], n[0], n[2], 0.17);
+  }
+  // Il brillio: tre notine acute alla fine, che salgono.
+  nota(audio, "sine", 2093, 2093, 0.42, 0.12, 0.05);
+  nota(audio, "sine", 2637, 2637, 0.5, 0.12, 0.05);
+  nota(audio, "sine", 3136, 3136, 0.58, 0.2, 0.05);
+}
+
 /* Hai finito l'ultimo blister: un "oh-oh" gentile. */
 function suonoScortaFinita() {
   melodia("triangle", [523, 392], 0.13, 0.16, 0.15);
@@ -2048,6 +3633,56 @@ function suonoTic() {
   const audio = prendiAudio();
   if (!audio) return;
   nota(audio, "sine", 1300, 1100, 0, 0.035, 0.08);
+}
+
+/*
+  Un breve "soffio" (rumore filtrato), come l'aria o il liquido che esce dalla siringa.
+  Il rumore è una serie di numeri a caso: suonati di fila fanno "shhh".
+  Il filtro "passa-banda" ne tiene solo una fascia, così diventa un "psst" morbido.
+*/
+function soffio(audio, ritardo, durata, frequenza, volume) {
+  const campioni = Math.floor(audio.sampleRate * durata); // quanti "puntini" di suono servono
+  const buffer = audio.createBuffer(1, campioni, audio.sampleRate);
+  const dati = buffer.getChannelData(0);
+  for (let i = 0; i < campioni; i++) {
+    dati[i] = Math.random() * 2 - 1; // un numero a caso tra -1 e 1
+  }
+  const sorgente = audio.createBufferSource();
+  sorgente.buffer = buffer;
+  const filtro = audio.createBiquadFilter();
+  filtro.type = "bandpass";
+  filtro.frequency.value = frequenza;
+  filtro.Q.value = 0.8;
+  const regolaVolume = audio.createGain();
+  const partenza = audio.currentTime + ritardo;
+  regolaVolume.gain.setValueAtTime(0.0001, partenza);
+  regolaVolume.gain.exponentialRampToValueAtTime(volume, partenza + 0.03);
+  regolaVolume.gain.exponentialRampToValueAtTime(0.0001, partenza + durata);
+  sorgente.connect(filtro);
+  filtro.connect(regolaVolume);
+  regolaVolume.connect(audio.destination);
+  sorgente.start(partenza);
+  sorgente.stop(partenza + durata + 0.02);
+}
+
+/* La siringa: "clic" dello stantuffo, un "psst" morbido e un "ding" piccolino alla fine. */
+function suonoSiringa() {
+  const audio = prendiAudio();
+  if (!audio) return;
+  nota(audio, "sine", 900, 650, 0, 0.04, 0.12);
+  soffio(audio, 0.04, 0.25, 2200, 0.2);
+  nota(audio, "sine", 1320, 1320, 0.3, 0.12, 0.1);
+}
+
+/* Le gocce: un "plip" che sale, ripetuto (al massimo 3 volte). */
+function suonoGocce(quante) {
+  const audio = prendiAudio();
+  if (!audio) return;
+  const volte = Math.max(1, Math.min(3, quante || 1));
+  for (let i = 0; i < volte; i++) {
+    const x = 0.92 + Math.random() * 0.16; // ogni goccia un po' diversa
+    nota(audio, "sine", 520 * x, 1500 * x, i * 0.13, 0.07, 0.25);
+  }
 }
 
 /* ---------- La vocina della mascotte ---------- */
