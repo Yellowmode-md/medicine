@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<!-- Questa riga dice al browser: "questo è un documento HTML moderno". Va sempre per prima. -->
+<html lang="it">
+
+<head>
+  <!-- Codifica dei caratteri: serve per vedere bene lettere accentate ed emoji. -->
+  <meta charset="UTF-8">
+  <!-- Fondamentale per i telefoni: usa la larghezza vera dello schermo. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le mie medicine</title>
+  <!-- Collega il file della grafica. -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ===== INTESTAZIONE ===== -->
+  <header>
+    <!-- Saluto e data li scrive il JavaScript (in base all'ora e al giorno). -->
+    <p id="saluto" class="saluto"></p>
+    <h1>💊 Le mie medicine</h1>
+    <p id="data-oggi" class="data-oggi"></p>
+  </header>
+
+  <main>
+
+    <!--
+      ===== LA STRISCIA DEI GIORNI =====
+      <nav> indica un menu di navigazione. Dentro, il JavaScript crea un pulsante per ogni giorno
+      (7 giorni prima, oggi, 7 giorni dopo). Si scorre col dito a destra e a sinistra.
+    -->
+    <nav id="striscia-giorni" class="striscia-giorni" aria-label="Scegli il giorno"></nav>
+
+    <!-- ===== SEZIONE 1: le dosi del giorno scelto ===== -->
+    <section class="scheda">
+      <!-- Il titolo lo scrive il JavaScript: "Da prendere oggi", "Ieri", "Domani"... -->
+      <h2 id="titolo-giorno">🌸 Da prendere oggi</h2>
+
+      <!-- Il riepilogo ("2 di 5 prese") e una barra che si riempie man mano. -->
+      <p id="riepilogo" class="riepilogo"></p>
+      <!-- Due <div> uno dentro l'altro: quello esterno è il "binario", quello interno la parte piena. -->
+      <div id="barra" class="barra" aria-hidden="true">
+        <div id="barra-piena" class="barra-piena"></div>
+      </div>
+
+      <!-- Una piccola nota per i giorni passati e futuri (es. "Puoi ancora segnare..."). -->
+      <p id="nota-giorno" class="nota-giorno" hidden></p>
+
+      <!-- Le voci le crea il JavaScript: una per ogni dose (medicina + orario). -->
+      <ul id="lista-oggi" class="lista-oggi"></ul>
+
+      <p id="vuoto-oggi" class="messaggio-vuoto">
+        Non hai ancora medicine. Aggiungine una qui sotto! 👇
+      </p>
+    </section>
+
+    <!-- ===== SEZIONE 2: i blister ===== -->
+    <section>
+      <h2 class="titolo-sezione">✨ I miei blister</h2>
+      <p class="suggerimento">Tocca una pillola per staccarla. Tocca un buco vuoto per rimetterla.</p>
+
+      <!-- Qui il JavaScript disegna una "scheda" con il blister per ogni medicina. -->
+      <div id="lista-blister"></div>
+      <p id="vuoto-blister" class="messaggio-vuoto">Qui compariranno i tuoi blister.</p>
+    </section>
+
+    <!-- ===== SEZIONE 3: aggiungere una medicina ===== -->
+    <!--
+      <details> è un contenitore che si apre e si chiude toccando il suo titolo (<summary>).
+      Così il modulo non occupa spazio quando non serve.
+    -->
+    <details id="pannello-aggiungi" class="scheda pannello">
+      <!-- id="titolo-pannello": il JavaScript cambia questo testo quando stai modificando una medicina. -->
+      <summary id="titolo-pannello">➕ Aggiungi una medicina</summary>
+
+      <!--
+        novalidate = "non usare i controlli automatici del browser":
+        i controlli li fa il nostro JavaScript, con messaggi in italiano più chiari.
+      -->
+      <form id="form-medicina" novalidate>
+
+        <label for="nome">Nome della medicina</label>
+        <input id="nome" type="text" placeholder="Es. Pillola, Vitamina D…" autocomplete="off">
+
+        <label for="dosaggio">Dosaggio <span class="facoltativo">(facoltativo)</span></label>
+        <input id="dosaggio" type="text" placeholder="Es. 1 compressa da 500 mg" autocomplete="off">
+
+        <!--
+          <fieldset> raggruppa dei campi collegati; <legend> è il suo titolo.
+          I "radio" sono scelte in cui se ne può selezionare UNA sola (stesso name="colore").
+          Il valore (value) è il codice del colore.
+        -->
+        <fieldset class="scelta-colore">
+          <legend>Colore della pillola</legend>
+          <label class="colore"><input type="radio" name="colore" value="#f9a8d4" checked><span style="background:#f9a8d4"></span><span class="solo-lettori">Rosa</span></label>
+          <label class="colore"><input type="radio" name="colore" value="#c4b5fd"><span style="background:#c4b5fd"></span><span class="solo-lettori">Lilla</span></label>
+          <label class="colore"><input type="radio" name="colore" value="#93c5fd"><span style="background:#93c5fd"></span><span class="solo-lettori">Celeste</span></label>
+          <label class="colore"><input type="radio" name="colore" value="#86efac"><span style="background:#86efac"></span><span class="solo-lettori">Menta</span></label>
+          <label class="colore"><input type="radio" name="colore" value="#fdba74"><span style="background:#fdba74"></span><span class="solo-lettori">Pesca</span></label>
+          <label class="colore"><input type="radio" name="colore" value="#fde047"><span style="background:#fde047"></span><span class="solo-lettori">Giallo</span></label>
+        </fieldset>
+
+        <!--
+          Forma della pillola: tre "pulsanti a scelta" (radio con lo stesso name="forma").
+          Dentro ognuno c'è un'anteprima disegnata col CSS (class="anteprima ...").
+          "checked" indica la scelta già selezionata all'inizio (quella di default).
+        -->
+        <fieldset class="gruppo-chip">
+          <legend>Forma della pillola</legend>
+          <label class="chip"><input type="radio" name="forma" value="tonda" checked><span><i class="anteprima anteprima-tonda"></i>Tonda</span></label>
+          <label class="chip"><input type="radio" name="forma" value="ovale"><span><i class="anteprima anteprima-ovale"></i>Ovale</span></label>
+          <label class="chip"><input type="radio" name="forma" value="capsula"><span><i class="anteprima anteprima-capsula"></i>Capsula</span></label>
+        </fieldset>
+
+        <fieldset class="gruppo-chip">
+          <legend>Dimensione</legend>
+          <label class="chip"><input type="radio" name="dimensione" value="normale" checked><span>Normale</span></label>
+          <label class="chip"><input type="radio" name="dimensione" value="grande"><span>Grande</span></label>
+        </fieldset>
+
+        <!-- <select> è un menu a tendina; ogni <option> è una scelta. -->
+        <label for="volte">Quante volte al giorno la prendi?</label>
+        <select id="volte">
+          <option value="1" selected>1 volta</option>
+          <option value="2">2 volte</option>
+          <option value="3">3 volte</option>
+          <option value="4">4 volte</option>
+          <option value="5">5 volte</option>
+          <option value="6">6 volte</option>
+        </select>
+
+        <!-- Il JavaScript crea qui un campo "ora" per ogni volta scelta sopra. -->
+        <div id="contenitore-orari" class="contenitore-orari"></div>
+
+        <!-- Due campi numerici affiancati. inputmode="numeric" mostra la tastiera dei numeri sul telefono. -->
+        <div class="due-colonne">
+          <div>
+            <label for="pillole">Pillole in un blister</label>
+            <input id="pillole" type="number" inputmode="numeric" min="1" max="100" placeholder="Es. 28">
+          </div>
+          <div>
+            <label for="quanti-blister">Quanti blister hai?</label>
+            <input id="quanti-blister" type="number" inputmode="numeric" min="1" max="99" value="1">
+          </div>
+        </div>
+
+        <!-- Quante righe di pillole ha il blister (facoltativo): le pillole per riga le calcola l'app. -->
+        <label for="righe">Righe nel blister <span class="facoltativo">(facoltativo)</span></label>
+        <input id="righe" type="number" inputmode="numeric" min="1" placeholder="Automatico">
+        <p class="nota">Es. 4 righe: con 28 pillole fanno 7 per riga. Se lasci vuoto, decido io.</p>
+
+        <!-- Una casella da spuntare: se la spunti, compare la domanda sui placebo. -->
+        <label class="riga-casella">
+          <input id="ha-placebo" type="checkbox">
+          <span>Il blister ha pillole placebo (finte)</span>
+        </label>
+
+        <!-- "hidden" nasconde questo blocco finché la casella sopra non viene spuntata. -->
+        <div id="campo-placebo" hidden>
+          <label for="placebo">Quanti placebo ci sono nel blister?</label>
+          <input id="placebo" type="number" inputmode="numeric" min="1" value="7">
+          <p class="nota">I placebo sono le ultime pillole del blister.</p>
+        </div>
+
+        <!-- Spazio per i messaggi di errore. role="alert" li fa leggere subito ai lettori vocali. -->
+        <p id="errore" class="errore" role="alert"></p>
+
+        <button type="submit" id="pulsante-salva" class="pulsante-principale">Salva medicina 💖</button>
+
+        <!-- Visibile solo mentre modifichi una medicina: annulla senza salvare. -->
+        <button type="button" id="annulla-modifica" class="pulsante-annulla" hidden>Annulla modifica</button>
+      </form>
+    </details>
+
+  </main>
+
+  <!--
+    Il "fumetto" che compare in basso per qualche secondo (es. "Blister finito!").
+    role="status" fa sì che i lettori vocali lo annuncino.
+  -->
+  <div id="avviso" class="avviso" role="status"></div>
+
+  <!-- La logica: alla fine del body, così tutti gli elementi sopra esistono già. -->
+  <script src="app.js"></script>
+</body>
+</html>

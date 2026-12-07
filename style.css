@@ -1,0 +1,972 @@
+/*
+  ============================================================
+  STYLE.CSS — la grafica dell'app (versione "cute" 🌸)
+  ============================================================
+  Promemoria su come si legge una regola:
+
+    selettore { proprietà: valore; }
+
+    - body       → l'elemento <body>
+    - .scheda    → gli elementi con class="scheda"   (punto = classe)
+    - #avviso    → l'elemento con id="avviso"        (cancelletto = id)
+    - .a .b      → gli elementi .b che stanno DENTRO un elemento .a
+    - .a.b       → gli elementi che hanno ENTRAMBE le classi a e b
+*/
+
+
+/* ---------- 1. COLORI E MISURE (variabili) ---------- */
+:root {
+  --rosa: #f9a8d4;
+  --rosa-scuro: #db2777;     /* per pulsanti e testi importanti: abbastanza scuro da leggersi bene */
+  --lilla: #c4b5fd;
+  --menta: #86efac;
+  --verde-scuro: #15803d;
+  --sfondo: #fff5fa;         /* rosa chiarissimo */
+  --bianco: #ffffff;
+  --testo: #4a3557;          /* prugna scuro: più dolce del nero, ma leggibile */
+  --testo-tenue: #8b7a96;
+  --bordo: #f3dcea;
+  --raggio: 24px;            /* angoli belli tondi */
+}
+
+
+/* ---------- 2. BASE ---------- */
+
+* {
+  box-sizing: border-box;    /* larghezze che includono bordi e spazi interni: misure più intuitive */
+}
+
+body {
+  margin: 0;
+  background: var(--sfondo);
+  color: var(--testo);
+  /* Prima prova caratteri "arrotondati", poi quelli normali del sistema. */
+  font-family: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, Roboto, Arial, sans-serif;
+  font-size: 20px;           /* caratteri grandi */
+  line-height: 1.5;
+}
+
+/*
+  Nasconde un testo alla vista ma lo lascia ai lettori vocali.
+  Lo usiamo per i nomi dei colori (a schermo si vede solo il pallino).
+*/
+.solo-lettori {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+
+/* ---------- 3. INTESTAZIONE ---------- */
+
+header {
+  /* Una sfumatura dal rosa al lilla. 135deg = in diagonale. */
+  background: linear-gradient(135deg, var(--rosa), var(--lilla));
+  text-align: center;
+  padding: 28px 16px 40px;
+  /* Il bordo inferiore arrotondato fa sembrare l'intestazione una "nuvoletta". */
+  border-radius: 0 0 36px 36px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.7em;
+}
+
+.saluto,
+.data-oggi {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* La data comincia con la maiuscola ("Lunedì 7 dicembre"). */
+.data-oggi::first-letter {
+  text-transform: uppercase;
+}
+
+
+/* ---------- 4. STRUTTURA E SCHEDE ---------- */
+
+main {
+  max-width: 640px;          /* sul computer non si allarga troppo */
+  margin: -20px auto 0;      /* margine negativo: le schede "salgono" un po' sopra l'intestazione */
+  padding: 0 16px 120px;     /* spazio in fondo, così il fumetto non copre l'ultimo pulsante */
+}
+
+.scheda {
+  background: var(--bianco);
+  border-radius: var(--raggio);
+  padding: 22px;
+  margin-bottom: 24px;
+  box-shadow: 0 6px 20px rgba(219, 39, 119, 0.08);
+}
+
+h2 {
+  margin: 0 0 10px;
+  font-size: 1.3em;
+}
+
+.titolo-sezione {
+  margin: 8px 4px 2px;
+}
+
+.suggerimento {
+  margin: 0 4px 14px;
+  color: var(--testo-tenue);
+  font-size: 0.85em;
+}
+
+.messaggio-vuoto {
+  color: var(--testo-tenue);
+  font-style: italic;
+  margin: 8px 0 0;
+}
+
+
+/* ---------- 4b. LA STRISCIA DEI GIORNI ---------- */
+
+.striscia-giorni {
+  display: flex;               /* i giorni uno accanto all'altro */
+  gap: 8px;
+  overflow-x: auto;            /* se non ci stanno, si scorre in orizzontale */
+  scroll-snap-type: x mandatory;   /* scorrendo, si "aggancia" a un giorno */
+  /* Margini negativi + spazio interno: la striscia arriva fino ai bordi dello schermo. */
+  margin: 0 -16px 10px;
+  padding: 4px 16px 14px;
+  position: relative;          /* serve al JavaScript per calcolare dove centrare oggi */
+  scrollbar-width: none;       /* nasconde la barra di scorrimento (Firefox) */
+}
+.striscia-giorni::-webkit-scrollbar {
+  display: none;               /* nasconde la barra di scorrimento (Chrome, Safari) */
+}
+
+/* Ogni giorno è un pulsante a forma di pastiglia verticale. */
+.giorno {
+  flex: 0 0 auto;              /* non si allarga e non si stringe */
+  width: 64px;
+  min-height: 86px;
+  scroll-snap-align: center;
+  display: flex;
+  flex-direction: column;      /* i pezzi uno sotto l'altro */
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 0;
+  background: var(--bianco);
+  border: 2px solid var(--bordo);
+  border-radius: 22px;
+  color: var(--testo);
+  box-shadow: 0 4px 12px rgba(219, 39, 119, 0.08);
+  transition: transform 0.15s, background 0.15s;
+}
+
+.giorno-nome {
+  font-size: 0.7em;
+  font-weight: 700;
+  color: var(--testo-tenue);
+}
+.giorno-numero {
+  font-size: 1.3em;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+/* Il pallino sotto il numero: verde = tutto preso, arancione = mancava qualcosa. */
+.giorno-pallino {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.giorno-pallino.completo {
+  background: #22c55e;
+}
+.giorno-pallino.mancante {
+  background: #fb923c;
+}
+
+/* Oggi ha il bordo rosa, anche quando non è selezionato. */
+.giorno.oggi {
+  border-color: var(--rosa);
+}
+/* I giorni futuri hanno lo sfondo appena rosato. */
+.giorno.futuro {
+  background: #fdf8fb;
+}
+/* Il giorno scelto: tutto rosa, con le scritte bianche, e un po' sollevato. */
+.giorno.scelto {
+  background: var(--rosa-scuro);
+  border-color: var(--rosa-scuro);
+  color: var(--bianco);
+  transform: translateY(-3px);
+}
+.giorno.scelto .giorno-nome {
+  color: var(--bianco);
+}
+
+/* La nota sotto il riepilogo (per i giorni passati e futuri). */
+.nota-giorno {
+  margin: -6px 0 14px;
+  color: var(--testo-tenue);
+  font-size: 0.85em;
+}
+
+
+/* ---------- 5. RIEPILOGO E BARRA DI AVANZAMENTO ---------- */
+
+.riepilogo {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.barra {
+  height: 14px;
+  background: #fce7f3;
+  border-radius: 999px;      /* numero enorme = estremità completamente tonde */
+  overflow: hidden;          /* la parte piena non esce dai bordi arrotondati */
+  margin-bottom: 16px;
+}
+
+.barra-piena {
+  height: 100%;
+  width: 0%;                 /* la larghezza vera la imposta il JavaScript (es. 40%) */
+  background: linear-gradient(90deg, var(--rosa), var(--lilla));
+  border-radius: 999px;
+  transition: width 0.4s ease;   /* si riempie con un movimento morbido */
+}
+
+
+/* ---------- 6. LISTA DI OGGI ---------- */
+
+.lista-oggi {
+  list-style: none;          /* niente pallini neri */
+  margin: 0;
+  padding: 0;
+}
+
+/* Ogni dose è un grande pulsante che occupa tutta la riga. */
+.dose {
+  width: 100%;
+  display: flex;             /* i pezzi uno accanto all'altro */
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  background: var(--bianco);
+  border: 2px solid var(--bordo);
+  border-radius: 20px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  color: inherit;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+/*
+  Il cerchio da spuntare. --colore è il colore della medicina:
+  lo imposta il JavaScript su ogni riga.
+*/
+.spunta {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;            /* non si rimpicciolisce mai */
+  border-radius: 50%;
+  border: 3px solid var(--colore);
+  display: grid;
+  place-items: center;       /* centra il contenuto (la spunta) */
+  color: var(--testo);
+  font-weight: 800;
+  font-size: 1.1em;
+}
+
+.ora {
+  font-weight: 800;
+  font-size: 1.1em;
+  min-width: 3.2em;
+  font-variant-numeric: tabular-nums;   /* cifre tutte larghe uguali: le ore restano in colonna */
+}
+
+.dettagli {
+  flex: 1;                   /* occupa tutto lo spazio rimasto */
+  min-width: 0;              /* permette ai testi lunghi di andare a capo */
+}
+
+.nome {
+  display: block;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.sottotitolo {
+  display: block;
+  color: var(--testo-tenue);
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
+}
+
+/* L'etichetta "placebo". */
+.etichetta-placebo {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #f5efe6;
+  color: #7c6a55;
+  font-size: 0.75em;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+/* Quando la dose è presa: sfondo verdino, cerchio pieno con la spunta, nome barrato. */
+.dose.presa {
+  background: #f0fdf4;
+  border-color: var(--menta);
+}
+.dose.presa .spunta {
+  background: var(--colore);
+  animation: rimbalzo 0.35s ease;
+}
+.dose.presa .spunta::after {
+  content: "✓";              /* ::after aggiunge un contenuto "finto" dentro l'elemento */
+}
+.dose.presa .nome {
+  text-decoration: line-through;
+  color: var(--testo-tenue);
+}
+
+/*
+  Le dosi dei giorni futuri non si possono spuntare: il pulsante è "disabled"
+  (disattivato) e lo mostriamo tratteggiato e un po' sbiadito.
+*/
+.dose:disabled {
+  border-style: dashed;
+  opacity: 0.75;
+  cursor: default;
+}
+
+
+/* ---------- 7. LE SCHEDE DEI BLISTER ---------- */
+
+.scheda-blister {
+  background: var(--bianco);
+  border-radius: var(--raggio);
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 6px 20px rgba(219, 39, 119, 0.08);
+}
+
+.testa-blister {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/* Il pallino del colore della medicina. */
+.pallino {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--colore);
+  flex-shrink: 0;
+}
+
+.testa-blister h3 {
+  margin: 0;
+  font-size: 1.15em;
+  overflow-wrap: anywhere;
+}
+
+/* Il bollino "x3" con il numero di blister che hai. */
+.badge {
+  margin-left: auto;         /* "auto" a sinistra lo spinge tutto a destra */
+  background: var(--colore);
+  color: var(--testo);
+  font-weight: 800;
+  padding: 4px 14px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+
+/* ---------- 8. IL BLISTER 💊 ---------- */
+
+/*
+  Il foglio argentato. È una "griglia": il numero di colonne (--colonne)
+  lo sceglie il JavaScript in base a quante pillole ci sono.
+*/
+.blister {
+  display: grid;
+  grid-template-columns: repeat(var(--colonne), 1fr);
+  gap: 8px;
+  padding: 14px;
+  border-radius: 18px;
+  /* Più sfumature di grigio in diagonale danno l'effetto "alluminio lucido". */
+  background: linear-gradient(135deg, #f1f5f9 0%, #dfe5ec 35%, #f8fafc 55%, #cfd8e3 100%);
+  box-shadow: inset 0 1px 0 #ffffff, 0 4px 12px rgba(100, 116, 139, 0.25);
+  /*
+    --cella è la larghezza massima di ogni bolla. calc fa un calcolo:
+    colonne × cella (+ i bordi) = il blister non diventa enorme sul computer.
+  */
+  --cella: 58px;
+  max-width: calc(var(--colonne) * var(--cella) + 28px);
+  margin: 0 auto;
+  position: relative;
+}
+
+/*
+  Forme e dimensioni. Il JavaScript aggiunge al blister le classi
+  "forma-ovale" / "forma-capsula" e "grande". Le pillole allungate hanno bisogno di bolle più larghe.
+*/
+.blister.grande {
+  --cella: 80px;
+}
+.blister.forma-ovale,
+.blister.forma-capsula {
+  --cella: 84px;
+}
+.blister.grande.forma-ovale,
+.blister.grande.forma-capsula {
+  --cella: 112px;
+}
+
+/* aspect-ratio = larghezza / altezza: 1.6 significa "1,6 volte più larga che alta". */
+.blister.forma-ovale .alveolo {
+  aspect-ratio: 1.6;
+}
+.blister.forma-capsula .alveolo {
+  aspect-ratio: 2.1;
+  border-radius: 999px;       /* estremità tonde: forma a "pillola" */
+}
+
+/*
+  Pillole GRANDI: riempiono quasi tutta la bolla.
+  Così la differenza si vede su qualsiasi schermo, anche quando le bolle
+  non possono allargarsi (per esempio sul telefono).
+*/
+.blister.grande .pillola {
+  width: 86%;
+  height: 86%;
+}
+
+/* La capsula: allungata e di due colori (metà colore pieno, metà più chiaro). */
+.blister.forma-capsula .pillola {
+  width: 70%;
+  height: 44%;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 22% 30%, rgba(255, 255, 255, 0.9) 0 9%, transparent 11%),
+    /* color-mix mescola due colori: qui il colore della medicina con il bianco */
+    linear-gradient(90deg, var(--colore) 0 50%, color-mix(in srgb, var(--colore) 40%, white) 50% 100%);
+}
+/* Capsula grande (4 classi: vince sulle regole sopra, che ne hanno 3). */
+.blister.grande.forma-capsula .pillola {
+  width: 90%;
+  height: 68%;
+}
+.blister.forma-capsula .alveolo.placebo .pillola {
+  background:
+    radial-gradient(circle at 22% 30%, rgba(255, 255, 255, 0.9) 0 9%, transparent 11%),
+    #fbf3e6;
+}
+
+/*
+  Se hai altri blister di scorta, dietro a quello attuale si vedono
+  altri fogli impilati (sono ombre spostate in basso a destra).
+*/
+.blister.con-scorta {
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 4px 12px rgba(100, 116, 139, 0.25),
+    6px 6px 0 -1px #e2e8f0,
+    12px 12px 0 -2px #edf1f5;
+}
+
+/* Ogni "bolla" di plastica del blister è un pulsante. */
+.alveolo {
+  aspect-ratio: 1;           /* sempre quadrato (quindi il cerchio è perfetto) */
+  min-height: 0;
+  width: 100%;
+  border: none;
+  padding: 0;
+  border-radius: 50%;
+  /* Una luce in alto a sinistra fa sembrare la plastica bombata. */
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.35) 60%, rgba(148, 163, 184, 0.35));
+  box-shadow: 0 2px 4px rgba(100, 116, 139, 0.35), inset 0 -2px 4px rgba(100, 116, 139, 0.2);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  position: relative;        /* serve per posizionare il foglio strappato e l'onda */
+  transition: transform 0.15s;
+}
+
+/* :active = mentre il dito (o il mouse) sta premendo: la bolla si schiaccia un po'. */
+.alveolo:active {
+  transform: scale(0.9);
+}
+
+/*
+  La pillola dentro la bolla: un cerchio colorato con un riflesso bianco.
+  Le percentuali sono rispetto alla bolla: una pillola normale ne occupa poco più di metà.
+*/
+.pillola {
+  width: 58%;
+  height: 58%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.9) 0 14%, transparent 16%),
+    var(--colore);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+/* Le pillole placebo sono color panna, con un bordino tratteggiato. */
+.alveolo.placebo .pillola {
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.9) 0 14%, transparent 16%),
+    #fbf3e6;
+  border: 2px dashed #e4d3b8;
+}
+
+/* La bolla vuota: un buco scuro... */
+.alveolo.vuoto {
+  background: radial-gradient(#9aa8ba 0%, #cbd5e1 75%);   /* senza "circle" la sfumatura segue la forma (anche ovale) */
+  box-shadow: inset 0 3px 6px rgba(51, 65, 85, 0.45);
+}
+.alveolo.vuoto .pillola {
+  display: none;             /* la pillola non c'è più */
+}
+/* ...con un pezzetto di alluminio strappato. clip-path ritaglia una forma irregolare. */
+.alveolo.vuoto::before {
+  content: "";
+  position: absolute;
+  inset: 16%;
+  background: linear-gradient(135deg, #ffffff, #c3cdd9);
+  clip-path: polygon(0 0, 40% 12%, 58% 0, 100% 18%, 72% 36%, 88% 54%, 46% 42%, 18% 58%, 26% 26%);
+}
+
+/* ---------- 9. ANIMAZIONE "POP" ✨ ---------- */
+/*
+  Quando stacchi una pillola, il JavaScript aggiunge alla bolla la classe "scoppia".
+  Allora la pillola ricompare per un attimo e "vola via", mentre un'onda colorata si allarga.
+*/
+.alveolo.scoppia .pillola {
+  display: block;
+  position: absolute;
+  animation: vola-via 0.6s ease-out forwards;  /* forwards = resta com'è alla fine (invisibile) */
+}
+.alveolo.scoppia::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid var(--colore);
+  animation: onda 0.5s ease-out forwards;
+}
+.alveolo.scoppia {
+  animation: rimbalzo 0.35s ease;
+}
+
+/*
+  @keyframes descrive un'animazione passo per passo:
+  0% è l'inizio, 100% la fine; il browser riempie i passaggi intermedi.
+*/
+@keyframes vola-via {
+  0%   { transform: scale(1); opacity: 1; }
+  30%  { transform: translateY(-6px) scale(1.3); opacity: 1; }
+  100% { transform: translateY(-46px) scale(0.3) rotate(40deg); opacity: 0; }
+}
+
+@keyframes onda {
+  from { transform: scale(0.6); opacity: 1; }
+  to   { transform: scale(1.7); opacity: 0; }
+}
+
+@keyframes rimbalzo {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/*
+  Chi ha attivato "riduci movimento" nelle impostazioni del telefono
+  non vede le animazioni (possono dare fastidio ad alcune persone).
+*/
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Quando la scorta è finita, al posto del blister c'è questo riquadro. */
+.blister-finito {
+  text-align: center;
+  padding: 26px 16px;
+  border: 3px dashed var(--bordo);
+  border-radius: 18px;
+  color: var(--testo-tenue);
+  font-weight: 600;
+}
+
+.info-blister {
+  margin: 14px 0 0;
+  color: var(--testo-tenue);
+  font-size: 0.85em;
+  text-align: center;
+}
+
+/* Il promemoria per comprare nuovi blister. */
+.avviso-scorta {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  background: #fff7ed;
+  border-radius: 14px;
+  color: #9a3412;
+  font-weight: 700;
+  font-size: 0.9em;
+  text-align: center;
+}
+
+.azioni-blister {
+  display: flex;
+  flex-wrap: wrap;           /* sul telefono, se non ci stanno, vanno a capo */
+  gap: 10px;
+  margin-top: 16px;
+}
+/*
+  flex: 1 1 9em → ogni pulsante vorrebbe essere largo almeno 9em:
+  se non ci stanno affiancati (telefono), si mettono uno sotto l'altro a tutta larghezza.
+*/
+.azioni-blister button {
+  flex: 1 1 9em;
+}
+
+
+/* ---------- 10. IL MODULO ---------- */
+
+/* Il titolo del pannello richiudibile. */
+.pannello summary {
+  font-size: 1.2em;
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;          /* toglie il triangolino standard */
+  color: var(--rosa-scuro);
+}
+.pannello summary::-webkit-details-marker {
+  display: none;             /* lo stesso, per Safari */
+}
+.pannello[open] summary {
+  margin-bottom: 8px;
+}
+
+label,
+legend {
+  display: block;
+  font-weight: 700;
+  margin: 16px 0 6px;
+  padding: 0;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="time"],
+select {
+  width: 100%;
+  font-size: 1em;            /* sotto i 16px l'iPhone fa uno zoom fastidioso */
+  font-family: inherit;
+  padding: 12px 14px;
+  border: 2px solid var(--bordo);
+  border-radius: 14px;
+  background: var(--bianco);
+  color: var(--testo);
+}
+
+/* Quando un campo è selezionato, il bordo diventa rosa. */
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--rosa);
+  box-shadow: 0 0 0 4px #fce7f3;
+}
+
+/* La scelta del colore: pallini grandi; quello scelto ha un anello attorno. */
+.scelta-colore {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.scelta-colore legend {
+  width: 100%;
+}
+.colore {
+  margin: 0;
+  cursor: pointer;
+}
+.colore input {
+  position: absolute;        /* nascondiamo il pallino standard del browser... */
+  opacity: 0;
+}
+.colore span:first-of-type {  /* ...e mostriamo il nostro */
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 4px solid var(--bianco);
+  box-shadow: 0 0 0 2px var(--bordo);
+  transition: transform 0.15s;
+}
+/* :checked = la scelta selezionata. Il "+" indica l'elemento subito dopo. */
+.colore input:checked + span {
+  box-shadow: 0 0 0 3px var(--testo);
+  transform: scale(1.1);
+}
+.colore input:focus-visible + span {
+  outline: 3px solid var(--rosa-scuro);
+  outline-offset: 3px;
+}
+
+/* La scritta "(facoltativo)" accanto alle etichette, più leggera. */
+.facoltativo {
+  font-weight: 400;
+  color: var(--testo-tenue);
+  font-size: 0.85em;
+}
+
+/* Gruppi di scelte a "pulsantini" (forma e dimensione). */
+.gruppo-chip {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.gruppo-chip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gruppo-chip legend {
+  width: 100%;
+}
+.chip {
+  margin: 0;
+  cursor: pointer;
+}
+.chip input {
+  position: absolute;          /* nascondiamo il pallino standard... */
+  opacity: 0;
+}
+.chip span {                   /* ...e mostriamo un pulsantino arrotondato */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 2px solid var(--bordo);
+  border-radius: 999px;
+  font-weight: 600;
+  background: var(--bianco);
+  transition: background 0.15s, border-color 0.15s;
+}
+/* La scelta selezionata diventa rosa. */
+.chip input:checked + span {
+  background: #fdf2f8;
+  border-color: var(--rosa-scuro);
+  color: var(--rosa-scuro);
+}
+.chip input:focus-visible + span {
+  outline: 3px solid var(--rosa-scuro);
+  outline-offset: 2px;
+}
+
+/* Le mini-pillole disegnate dentro i pulsantini della forma. */
+.anteprima {
+  display: inline-block;
+  height: 18px;
+  background: var(--rosa);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+}
+.anteprima-tonda {
+  width: 18px;
+  border-radius: 50%;
+}
+.anteprima-ovale {
+  width: 28px;
+  border-radius: 50%;
+}
+.anteprima-capsula {
+  width: 34px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--rosa) 0 50%, #fce7f3 50%);
+}
+
+/* Le righe con gli orari: etichetta a sinistra, campo ora a destra. */
+.riga-orario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0 0;
+  font-weight: 600;
+}
+.riga-orario span {
+  min-width: 5em;
+}
+
+.due-colonne {
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* due colonne larghe uguali */
+  gap: 12px;
+  align-items: end;                 /* se un'etichetta va a capo, i campi restano allineati in basso */
+}
+
+/* La casella "ha placebo": grande e allineata al testo. */
+.riga-casella {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+.riga-casella input {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  accent-color: var(--rosa-scuro);
+}
+
+.nota {
+  margin: 6px 0 0;
+  color: var(--testo-tenue);
+  font-size: 0.85em;
+}
+
+.errore {
+  color: #be123c;
+  font-weight: 700;
+  min-height: 1.5em;         /* riserva lo spazio: la pagina non "salta" */
+  margin: 12px 0 8px;
+}
+
+
+/* ---------- 11. PULSANTI ---------- */
+
+button {
+  font-family: inherit;
+  font-size: 1em;
+  min-height: 48px;          /* misura comoda per il dito */
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.pulsante-principale {
+  width: 100%;
+  background: var(--rosa-scuro);
+  color: var(--bianco);
+  border: none;
+  font-weight: 800;
+  padding: 14px;
+  box-shadow: 0 4px 0 #9d174d;   /* un'ombra "piatta" sotto: sembra un pulsante in rilievo */
+}
+.pulsante-principale:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #9d174d;   /* premendolo "scende" */
+}
+
+.pulsante-secondario {
+  background: #fdf2f8;
+  color: var(--rosa-scuro);
+  border: 2px solid var(--rosa);
+  font-weight: 700;
+  padding: 0 14px;
+}
+
+/* Il pulsante tondo con la matita, in alto a destra su ogni blister. */
+.pulsante-icona {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--bordo);
+  background: #fdf2f8;
+  font-size: 1.1em;
+  display: grid;
+  place-items: center;
+  transition: transform 0.15s, background 0.15s;
+}
+.pulsante-icona:hover {
+  background: #fce7f3;
+  transform: rotate(-12deg);   /* la matita si inclina un po', come se stesse per scrivere */
+}
+
+/* "Annulla modifica": un pulsante semplice sotto "Salva". */
+.pulsante-annulla {
+  width: 100%;
+  margin-top: 12px;
+  background: var(--bianco);
+  color: var(--testo-tenue);
+  border: 2px solid var(--bordo);
+  font-weight: 700;
+}
+
+/* Mentre modifichi una medicina, il modulo ha un bordo lilla. */
+.pannello.in-modifica {
+  box-shadow: 0 0 0 3px var(--lilla), 0 6px 20px rgba(219, 39, 119, 0.08);
+}
+
+.pulsante-elimina {
+  background: var(--bianco);
+  color: #be123c;
+  border: 2px solid #fecdd3;
+  font-weight: 700;
+  padding: 0 14px;
+}
+
+
+/* ---------- 12. IL FUMETTO DI AVVISO ---------- */
+
+.avviso {
+  position: fixed;           /* resta fermo sullo schermo anche scorrendo */
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 150%);   /* all'inizio è nascosto sotto il bordo dello schermo */
+  width: max-content;
+  max-width: calc(100% - 32px);
+  background: var(--testo);
+  color: var(--bianco);
+  padding: 14px 22px;
+  border-radius: 20px;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(74, 53, 87, 0.35);
+  transition: transform 0.35s ease;
+  z-index: 10;               /* sta sopra a tutto il resto */
+}
+.avviso.visibile {
+  transform: translate(-50%, 0);      /* sale e si vede */
+}
+
+
+/* ---------- 13. TELEFONI ---------- */
+/* Regole valide solo se lo schermo è largo al massimo 420px. */
+@media (max-width: 420px) {
+  body {
+    font-size: 18px;
+  }
+  main {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .scheda,
+  .scheda-blister {
+    padding: 16px;
+  }
+  .blister {
+    gap: 6px;
+    padding: 10px;
+  }
+}
