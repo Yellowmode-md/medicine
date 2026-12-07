@@ -105,6 +105,32 @@ body {
   font-size: 1em;
 }
 
+/* L'interruttore della lingua: una "pastiglia" lilla con dentro IT e EN. */
+.cambia-lingua {
+  margin-left: auto;         /* lo spinge tutto a destra */
+  display: flex;
+  padding: 3px;
+  background: var(--lilla);
+  border-radius: 999px;
+}
+.pulsante-lingua {
+  min-height: 30px;
+  padding: 0 11px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--lavanda-scuro);
+  font-size: 0.75em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+/* La lingua attiva: sfondo bianco, come un interruttore "acceso". */
+.pulsante-lingua[aria-pressed="true"] {
+  background: var(--bianco);
+  color: var(--prugna);
+  box-shadow: 0 1px 4px rgba(41, 35, 61, 0.15);
+}
+
 
 /* ---------- 4. STRUTTURA ---------- */
 
@@ -854,7 +880,8 @@ select:focus {
   position: absolute;
   opacity: 0;
 }
-.chip span {
+/* ">" = solo lo span "figlio diretto" del chip (non quelli più interni, come il testo tradotto). */
+.chip > span {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1079,6 +1106,106 @@ button {
   padding: 0 14px;
   font-weight: 700;
   flex-shrink: 0;
+}
+
+
+/* ---------- 13 bis. LA MASCOTTE ---------- */
+
+.mascotte-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 4px 0;
+}
+
+/* Il pulsante della mascotte: senza bordo né sfondo, si vede solo il disegno. */
+.mascotte {
+  flex-shrink: 0;
+  width: 92px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  min-height: 0;
+  -webkit-tap-highlight-color: transparent; /* niente riquadro grigio al tocco sul telefono */
+}
+.mascotte-disegno {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;         /* il braccino che saluta può uscire un po' dal disegno */
+}
+.mascotte:focus-visible {
+  outline: 3px solid var(--lavanda);
+  outline-offset: 4px;
+  border-radius: 20px;
+}
+
+/* Il fumetto: una nuvoletta bianca con la "codina" che punta verso la mascotte. */
+.fumetto {
+  position: relative;
+  flex: 1;
+  margin: 0 0 24px 10px;
+  padding: 12px 16px;
+  background: var(--bianco);
+  border: 1px solid var(--bordo);
+  border-radius: 18px;
+  color: var(--prugna);
+  font-size: 0.9em;
+  font-weight: 600;
+  line-height: 1.35;
+  box-shadow: 0 4px 16px rgba(41, 35, 61, 0.05);
+}
+/* La codina: un quadratino bianco ruotato di 45° che spunta dal lato sinistro. */
+.fumetto::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  bottom: 18px;
+  width: 12px;
+  height: 12px;
+  background: var(--bianco);
+  border-left: 1px solid var(--bordo);
+  border-bottom: 1px solid var(--bordo);
+  transform: rotate(45deg);
+}
+
+/* Gli occhi sbattono ogni 4 secondi. transform-origin = il punto attorno a cui si "schiacciano". */
+.occhi {
+  transform-origin: 50px 40px;
+  animation: sbatti 4s infinite;
+}
+/* Il braccino saluta: ruota avanti e indietro attorno alla spalla. */
+.braccio-saluto {
+  transform-origin: 25px 66px;
+  animation: saluta 2.4s ease-in-out infinite;
+}
+/* Quando la tocchi, la mascotte fa un saltello. */
+.mascotte.salta .mascotte-disegno {
+  animation: saltello 0.5s ease;
+}
+/* E il fumetto "spunta" con la frase nuova. */
+.fumetto.nuova-frase {
+  animation: spunta 0.3s ease;
+}
+
+@keyframes sbatti {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%           { transform: scaleY(0.1); }
+}
+@keyframes saluta {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(-18deg); }
+}
+@keyframes saltello {
+  0%   { transform: translateY(0) rotate(0); }
+  30%  { transform: translateY(-14px) rotate(-6deg); }
+  60%  { transform: translateY(0) rotate(4deg); }
+  80%  { transform: translateY(-4px) rotate(0); }
+  100% { transform: translateY(0); }
+}
+@keyframes spunta {
+  from { transform: scale(0.92); opacity: 0.4; }
+  to   { transform: scale(1); opacity: 1; }
 }
 
 

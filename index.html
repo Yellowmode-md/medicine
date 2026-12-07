@@ -17,7 +17,17 @@
 
 <body>
 
-  <!-- ===== BARRA IN ALTO: logo e nome dell'app (uguale in tutte e due le schede) ===== -->
+  <!--
+    ===== COME FUNZIONA LA TRADUZIONE =====
+    Molti elementi hanno degli attributi speciali che il JavaScript usa per tradurli:
+      - data-testo="chiave"       → il testo dell'elemento
+      - data-segnaposto="chiave"  → il testo grigio dentro un campo vuoto (placeholder)
+      - data-etichetta="chiave"   → la descrizione letta dai lettori vocali (aria-label)
+    La "chiave" è il nome della frase nel dizionario che si trova in cima ad app.js.
+    I testi scritti qui sotto sono quelli italiani, mostrati prima che il JavaScript parta.
+  -->
+
+  <!-- ===== BARRA IN ALTO: logo, nome dell'app e interruttore della lingua ===== -->
   <header class="barra-alta">
     <!-- Il logo: una piccola capsula disegnata in SVG (un'immagine fatta di forme scritte come testo). -->
     <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
@@ -26,13 +36,22 @@
         <path d="M0 -6.5 H6.5 A6.5 6.5 0 0 1 6.5 6.5 H0 Z" fill="#9275BD"/>
       </g>
     </svg>
-    <span class="nome-app">Le mie medicine</span>
+    <span class="nome-app" data-testo="nomeApp">Le mie medicine</span>
+
+    <!--
+      L'interruttore della lingua: due pulsantini, IT e EN.
+      aria-pressed="true" indica (anche ai lettori vocali) quale lingua è attiva.
+    -->
+    <div class="cambia-lingua" role="group" aria-label="Lingua" data-etichetta="lingua">
+      <button type="button" id="lingua-it" class="pulsante-lingua" lang="it" aria-pressed="true">IT</button>
+      <button type="button" id="lingua-en" class="pulsante-lingua" lang="en" aria-pressed="false">EN</button>
+    </div>
   </header>
 
   <main>
 
     <!-- =====================================================
-         SCHEDA "OGGI": saluto, giorni, dosi
+         SCHEDA "OGGI": saluto, giorni, dosi, mascotte
          ===================================================== -->
     <section id="vista-oggi" class="vista">
 
@@ -42,7 +61,7 @@
           <!-- Saluto e data li scrive il JavaScript (in base all'ora e al giorno). -->
           <h1 id="saluto" class="saluto"></h1>
           <p id="data-oggi" class="data-oggi"></p>
-          <p class="motto">I tuoi farmaci, un giorno alla volta.</p>
+          <p class="motto" data-testo="motto">I tuoi farmaci, un giorno alla volta.</p>
         </div>
 
         <!--
@@ -80,7 +99,7 @@
         La striscia dei giorni: il JavaScript crea un pulsante per ogni giorno
         (7 giorni prima, oggi, 7 giorni dopo). Se ne vedono 7 alla volta; si scorre col dito.
       -->
-      <nav id="striscia-giorni" class="striscia-giorni" aria-label="Scegli il giorno"></nav>
+      <nav id="striscia-giorni" class="striscia-giorni" aria-label="Scegli il giorno" data-etichetta="scegliGiorno"></nav>
 
       <!-- La scheda con le dosi del giorno scelto. -->
       <section class="scheda">
@@ -109,9 +128,52 @@
         <!-- Messaggio quando non ci sono dosi, con un pulsante per andare ad aggiungere una medicina. -->
         <div id="vuoto-oggi" class="vuoto">
           <p id="testo-vuoto-oggi">Non hai ancora medicine.</p>
-          <button type="button" id="vai-ad-aggiungi" class="pulsante-leggero">Aggiungi medicina</button>
+          <button type="button" id="vai-ad-aggiungi" class="pulsante-leggero" data-testo="aggiungiMedicina">Aggiungi medicina</button>
         </div>
       </section>
+
+      <!--
+        ===== LA MASCOTTE =====
+        Una capsula con la faccina. Toccandola dice una frase "motivazionale" a caso.
+        È un <button>, così si può usare anche con la tastiera e i lettori vocali.
+        Il fumetto ha aria-live="polite": quando cambia frase, i lettori vocali la leggono.
+      -->
+      <div class="mascotte-box">
+        <button type="button" id="mascotte" class="mascotte" aria-label="Tocca la mascotte per una frase motivazionale" data-etichetta="toccaMascotte">
+          <svg class="mascotte-disegno" viewBox="0 0 100 120" aria-hidden="true" focusable="false">
+            <!-- L'ombra per terra. -->
+            <ellipse cx="50" cy="114" rx="26" ry="4" fill="#29233D" opacity="0.08"/>
+            <!-- I piedini. -->
+            <ellipse cx="40" cy="108" rx="7" ry="4" fill="#6B5499"/>
+            <ellipse cx="60" cy="108" rx="7" ry="4" fill="#6B5499"/>
+            <!-- Le braccine: quella sinistra saluta (si muove con un'animazione nel CSS). -->
+            <path class="braccio-saluto" d="M25 66 Q12 60 11 47" fill="none" stroke="#6B5499" stroke-width="4" stroke-linecap="round"/>
+            <path d="M75 66 Q88 70 89 81" fill="none" stroke="#6B5499" stroke-width="4" stroke-linecap="round"/>
+            <!-- Il corpo: una capsula in piedi. Sopra lilla chiaro, sotto lavanda. -->
+            <rect x="24" y="10" width="52" height="96" rx="26" fill="#EEE8F7"/>
+            <!-- La metà di sotto: dritta in alto, arrotondata in basso (A = arco). -->
+            <path d="M24 58 H76 V80 A26 26 0 0 1 24 80 Z" fill="#9275BD"/>
+            <!-- Il contorno della capsula. -->
+            <rect x="24" y="10" width="52" height="96" rx="26" fill="none" stroke="#9275BD" stroke-width="2.5"/>
+            <!-- Il riflesso di luce. -->
+            <rect x="32" y="20" width="7" height="22" rx="3.5" fill="#ffffff" opacity="0.85"/>
+            <!-- Gli occhi (con un puntino bianco di luce): sbattono con un'animazione nel CSS. -->
+            <g class="occhi">
+              <circle cx="41" cy="40" r="3.8" fill="#29233D"/>
+              <circle cx="59" cy="40" r="3.8" fill="#29233D"/>
+              <circle cx="42.3" cy="38.7" r="1.2" fill="#ffffff"/>
+              <circle cx="60.3" cy="38.7" r="1.2" fill="#ffffff"/>
+            </g>
+            <!-- Le guance rosa. -->
+            <ellipse cx="34.5" cy="48" rx="4.5" ry="2.8" fill="#F4A6C0" opacity="0.75"/>
+            <ellipse cx="65.5" cy="48" rx="4.5" ry="2.8" fill="#F4A6C0" opacity="0.75"/>
+            <!-- Il sorriso. -->
+            <path d="M45 47 Q50 52 55 47" fill="none" stroke="#29233D" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <!-- Il fumetto con la frase: il testo lo scrive il JavaScript. -->
+        <p id="fumetto" class="fumetto" aria-live="polite">Toccami!</p>
+      </div>
     </section>
 
     <!-- =====================================================
@@ -119,12 +181,12 @@
          "hidden" = all'inizio è nascosta; la mostra il menu in basso.
          ===================================================== -->
     <section id="vista-blister" class="vista" hidden>
-      <h1 class="titolo-vista">I miei blister</h1>
-      <p class="suggerimento">Tocca una pillola per staccarla. Tocca un buco vuoto per rimetterla.</p>
+      <h1 class="titolo-vista" data-testo="mieiBlister">I miei blister</h1>
+      <p class="suggerimento" data-testo="suggerimentoBlister">Tocca una pillola per staccarla. Tocca un buco vuoto per rimetterla.</p>
 
       <!-- Qui il JavaScript disegna una scheda con il blister per ogni medicina. -->
       <div id="lista-blister"></div>
-      <p id="vuoto-blister" class="messaggio-vuoto">Qui compariranno i tuoi blister.</p>
+      <p id="vuoto-blister" class="messaggio-vuoto" data-testo="vuotoBlister">Qui compariranno i tuoi blister.</p>
 
       <!--
         Il modulo per aggiungere (o modificare) una medicina.
@@ -133,44 +195,45 @@
       <details id="pannello-aggiungi" class="scheda pannello">
         <summary>
           <span id="icona-pannello" class="icona"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          <!-- Il titolo lo scrive il JavaScript: "Aggiungi medicina" oppure "Modifica: ...". -->
           <span id="titolo-pannello">Aggiungi medicina</span>
         </summary>
 
-        <!-- novalidate: i controlli li fa il nostro JavaScript, con messaggi in italiano più chiari. -->
+        <!-- novalidate: i controlli li fa il nostro JavaScript, con messaggi più chiari. -->
         <form id="form-medicina" novalidate>
 
-          <label for="nome">Nome della medicina</label>
-          <input id="nome" type="text" placeholder="Es. Pillola, Vitamina D…" autocomplete="off">
+          <label for="nome" data-testo="nomeMedicina">Nome della medicina</label>
+          <input id="nome" type="text" placeholder="Es. Pillola, Vitamina D…" data-segnaposto="esempioNome" autocomplete="off">
 
-          <label for="dosaggio">Dosaggio <span class="facoltativo">(facoltativo)</span></label>
-          <input id="dosaggio" type="text" placeholder="Es. 1 compressa da 500 mg" autocomplete="off">
+          <label for="dosaggio"><span data-testo="dosaggio">Dosaggio</span> <span class="facoltativo" data-testo="facoltativo">(facoltativo)</span></label>
+          <input id="dosaggio" type="text" placeholder="Es. 1 compressa da 500 mg" data-segnaposto="esempioDosaggio" autocomplete="off">
 
           <!-- I "radio" sono scelte in cui se ne può selezionare UNA sola (stesso name). -->
           <fieldset class="scelta-colore">
-            <legend>Colore della pillola</legend>
-            <label class="colore"><input type="radio" name="colore" value="#f9a8d4" checked><span style="background:#f9a8d4"></span><span class="solo-lettori">Rosa</span></label>
-            <label class="colore"><input type="radio" name="colore" value="#c4b5fd"><span style="background:#c4b5fd"></span><span class="solo-lettori">Lilla</span></label>
-            <label class="colore"><input type="radio" name="colore" value="#93c5fd"><span style="background:#93c5fd"></span><span class="solo-lettori">Celeste</span></label>
-            <label class="colore"><input type="radio" name="colore" value="#86efac"><span style="background:#86efac"></span><span class="solo-lettori">Menta</span></label>
-            <label class="colore"><input type="radio" name="colore" value="#fdba74"><span style="background:#fdba74"></span><span class="solo-lettori">Pesca</span></label>
-            <label class="colore"><input type="radio" name="colore" value="#fde047"><span style="background:#fde047"></span><span class="solo-lettori">Giallo</span></label>
+            <legend data-testo="colorePillola">Colore della pillola</legend>
+            <label class="colore"><input type="radio" name="colore" value="#f9a8d4" checked><span style="background:#f9a8d4"></span><span class="solo-lettori" data-testo="rosa">Rosa</span></label>
+            <label class="colore"><input type="radio" name="colore" value="#c4b5fd"><span style="background:#c4b5fd"></span><span class="solo-lettori" data-testo="lilla">Lilla</span></label>
+            <label class="colore"><input type="radio" name="colore" value="#93c5fd"><span style="background:#93c5fd"></span><span class="solo-lettori" data-testo="celeste">Celeste</span></label>
+            <label class="colore"><input type="radio" name="colore" value="#86efac"><span style="background:#86efac"></span><span class="solo-lettori" data-testo="menta">Menta</span></label>
+            <label class="colore"><input type="radio" name="colore" value="#fdba74"><span style="background:#fdba74"></span><span class="solo-lettori" data-testo="pesca">Pesca</span></label>
+            <label class="colore"><input type="radio" name="colore" value="#fde047"><span style="background:#fde047"></span><span class="solo-lettori" data-testo="giallo">Giallo</span></label>
           </fieldset>
 
           <fieldset class="gruppo-chip">
-            <legend>Forma della pillola</legend>
-            <label class="chip"><input type="radio" name="forma" value="tonda" checked><span><i class="anteprima anteprima-tonda"></i>Tonda</span></label>
-            <label class="chip"><input type="radio" name="forma" value="ovale"><span><i class="anteprima anteprima-ovale"></i>Ovale</span></label>
-            <label class="chip"><input type="radio" name="forma" value="capsula"><span><i class="anteprima anteprima-capsula"></i>Capsula</span></label>
+            <legend data-testo="formaPillola">Forma della pillola</legend>
+            <label class="chip"><input type="radio" name="forma" value="tonda" checked><span><i class="anteprima anteprima-tonda"></i><span data-testo="tonda">Tonda</span></span></label>
+            <label class="chip"><input type="radio" name="forma" value="ovale"><span><i class="anteprima anteprima-ovale"></i><span data-testo="ovale">Ovale</span></span></label>
+            <label class="chip"><input type="radio" name="forma" value="capsula"><span><i class="anteprima anteprima-capsula"></i><span data-testo="capsula">Capsula</span></span></label>
           </fieldset>
 
           <fieldset class="gruppo-chip">
-            <legend>Dimensione</legend>
-            <label class="chip"><input type="radio" name="dimensione" value="normale" checked><span>Normale</span></label>
-            <label class="chip"><input type="radio" name="dimensione" value="grande"><span>Grande</span></label>
+            <legend data-testo="dimensione">Dimensione</legend>
+            <label class="chip"><input type="radio" name="dimensione" value="normale" checked><span data-testo="normale">Normale</span></label>
+            <label class="chip"><input type="radio" name="dimensione" value="grande"><span data-testo="grande">Grande</span></label>
           </fieldset>
 
-          <!-- <select> è un menu a tendina; ogni <option> è una scelta. -->
-          <label for="volte">Quante volte al giorno la prendi?</label>
+          <!-- <select> è un menu a tendina; ogni <option> è una scelta (i testi li traduce il JavaScript). -->
+          <label for="volte" data-testo="quanteVolte">Quante volte al giorno la prendi?</label>
           <select id="volte">
             <option value="1" selected>1 volta</option>
             <option value="2">2 volte</option>
@@ -186,35 +249,36 @@
           <!-- inputmode="numeric" mostra la tastiera dei numeri sul telefono. -->
           <div class="due-colonne">
             <div>
-              <label for="pillole">Pillole in un blister</label>
-              <input id="pillole" type="number" inputmode="numeric" min="1" max="100" placeholder="Es. 28">
+              <label for="pillole" data-testo="pilloleBlister">Pillole in un blister</label>
+              <input id="pillole" type="number" inputmode="numeric" min="1" max="100" placeholder="Es. 28" data-segnaposto="esempioPillole">
             </div>
             <div>
-              <label for="quanti-blister">Quanti blister hai?</label>
+              <label for="quanti-blister" data-testo="quantiBlister">Quanti blister hai?</label>
               <input id="quanti-blister" type="number" inputmode="numeric" min="1" max="99" value="1">
             </div>
           </div>
 
-          <label for="righe">Righe nel blister <span class="facoltativo">(facoltativo)</span></label>
-          <input id="righe" type="number" inputmode="numeric" min="1" placeholder="Automatico">
-          <p class="nota">Es. 4 righe: con 28 pillole fanno 7 per riga. Se lasci vuoto, decido io.</p>
+          <label for="righe"><span data-testo="righeBlister">Righe nel blister</span> <span class="facoltativo" data-testo="facoltativo">(facoltativo)</span></label>
+          <input id="righe" type="number" inputmode="numeric" min="1" placeholder="Automatico" data-segnaposto="automatico">
+          <p class="nota" data-testo="notaRighe">Es. 4 righe: con 28 pillole fanno 7 per riga. Se lasci vuoto, decido io.</p>
 
           <label class="riga-casella">
             <input id="ha-placebo" type="checkbox">
-            <span>Il blister ha pillole placebo (finte)</span>
+            <span data-testo="haPlacebo">Il blister ha pillole placebo (finte)</span>
           </label>
 
           <div id="campo-placebo" hidden>
-            <label for="placebo">Quanti placebo ci sono nel blister?</label>
+            <label for="placebo" data-testo="quantiPlacebo">Quanti placebo ci sono nel blister?</label>
             <input id="placebo" type="number" inputmode="numeric" min="1" value="7">
-            <p class="nota">I placebo sono le ultime pillole del blister.</p>
+            <p class="nota" data-testo="notaPlacebo">I placebo sono le ultime pillole del blister.</p>
           </div>
 
           <!-- Spazio per i messaggi di errore. role="alert" li fa leggere subito ai lettori vocali. -->
           <p id="errore" class="errore" role="alert"></p>
 
+          <!-- Il testo di questo pulsante lo scrive il JavaScript: "Salva medicina" o "Salva modifiche". -->
           <button type="submit" id="pulsante-salva" class="pulsante-principale">Salva medicina</button>
-          <button type="button" id="annulla-modifica" class="pulsante-annulla" hidden>Annulla modifica</button>
+          <button type="button" id="annulla-modifica" class="pulsante-annulla" hidden data-testo="annullaModifica">Annulla modifica</button>
         </form>
       </details>
     </section>
@@ -225,19 +289,19 @@
        MENU IN BASSO: due schede, "Oggi" e "Blister"
        aria-current="page" indica ai lettori vocali qual è la scheda attiva.
        ===================================================== -->
-  <nav class="menu-basso" aria-label="Menu principale">
+  <nav class="menu-basso" aria-label="Menu principale" data-etichetta="menuPrincipale">
     <div class="menu-contenuto">
       <button type="button" id="tab-oggi" class="tab attivo" aria-current="page">
         <span class="icona-tab">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>
         </span>
-        Oggi
+        <span data-testo="tabOggi">Oggi</span>
       </button>
       <button type="button" id="tab-blister" class="tab">
         <span class="icona-tab">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
         </span>
-        Blister
+        <span data-testo="tabBlister">Blister</span>
       </button>
     </div>
   </nav>
@@ -248,7 +312,7 @@
   -->
   <div id="avviso" class="avviso" role="status">
     <span id="testo-avviso"></span>
-    <button type="button" id="annulla-azione" class="pulsante-annulla-azione" hidden>Annulla</button>
+    <button type="button" id="annulla-azione" class="pulsante-annulla-azione" hidden data-testo="annulla">Annulla</button>
   </div>
 
   <!-- La logica: alla fine del body, così tutti gli elementi sopra esistono già. -->
