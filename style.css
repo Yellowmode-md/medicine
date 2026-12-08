@@ -36,8 +36,72 @@
   --bordo: #E8E3EE;
   --grigio-chip: #F1EEE8;    /* sfondo delle "pastiglie" con l'orario */
   --rosso: #B4234A;          /* per "Elimina" */
+  --rosso-chiaro: #FBEAEE;
+  --rosso-bordo: #F1C9D3;
+
+  /* Le tinte pesca per le cose "da guardare": ritardi, scorte in esaurimento, la serie di giorni. */
+  --pesca: #E39B6B;
+  --pesca-chiaro: #FFF4EC;
+  --pesca-medio: #FDE3CF;
+  --pesca-bordo: #F5C9A6;
+  --pesca-testo: #8A4B1F;
+
+  --salvia-bordo: #C8E0D2;
+  --pallino-grigio: #D9D4E0;               /* i pallini dei giorni con dosi in programma */
+  --velo-presa: rgba(238, 232, 247, 0.6);  /* lo sfondo delle schede già prese oggi */
+  --ora-presa: rgba(255, 255, 255, 0.6);   /* la pastiglia dell'orario nelle dosi prese */
+  --su-colore: #ffffff;      /* le scritte SOPRA un colore pieno (pulsanti lavanda, etichette...) */
+  --avviso-sfondo: var(--prugna);          /* lo sfondo dell'avviso in basso */
+
   --raggio: 20px;            /* angoli arrotondati delle schede */
   --altezza-menu: 72px;      /* altezza del menu in basso */
+
+  /* Dice al browser che la pagina è chiara: anche i suoi elementi (orologio, menu...) saranno chiari. */
+  color-scheme: light;
+}
+
+/*
+  ---------- 1 bis. IL TEMA SCURO ----------
+  Quando su <html> c'è data-tema="scuro" (lo mette il JavaScript), cambiamo i valori delle variabili:
+  tutto il resto del CSS usa le variabili, quindi si "ricolora" da solo.
+  L'idea: sfondo prugna molto scuro, schede un po' più chiare, testi color lilla chiarissimo,
+  e i colori della palette un po' più luminosi, perché sul buio si leggano bene.
+*/
+:root[data-tema="scuro"] {
+  --avorio: #16131D;         /* lo sfondo della pagina */
+  --bianco: #221E2B;         /* lo sfondo delle schede */
+  --testo: #EEEAF6;
+  --testo-tenue: #A8A1B9;
+  --bordo: #363042;
+  --lilla: #362E4A;
+  --lavanda: #A68FD9;
+  --lavanda-scuro: #BBA6EE;  /* sul buio il "lavanda scuro" diventa più chiaro, per risaltare */
+  --salvia: #1F3A2C;
+  --salvia-scuro: #79C39B;
+  --salvia-bordo: #2D4F3D;
+  --grigio-chip: #2D2838;
+  --rosso: #F08AA5;
+  --rosso-chiaro: #3A2029;
+  --rosso-bordo: #5A2E3C;
+  --pesca: #E8A577;
+  --pesca-chiaro: #33241B;
+  --pesca-medio: #4A3222;
+  --pesca-bordo: #6B4630;
+  --pesca-testo: #F2C29F;
+  --pallino-grigio: #4A4358;
+  --velo-presa: rgba(54, 46, 74, 0.45);
+  --ora-presa: rgba(255, 255, 255, 0.08);
+  --su-colore: #1B1724;      /* sui colori pieni (ora chiari) le scritte diventano scure */
+  --avviso-sfondo: #EEEAF6;  /* l'avviso in basso diventa chiaro: risalta sul buio */
+  color-scheme: dark;
+}
+/* Il cambio di tema è morbido: sfondi e colori sfumano in un attimo invece di "scattare". */
+body,
+.scheda,
+.scheda-blister,
+.dose,
+.menu-basso {
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 }
 
 
@@ -136,8 +200,53 @@ body {
 /* La lingua attiva: sfondo bianco, come un interruttore "acceso". */
 .pulsante-lingua[aria-pressed="true"] {
   background: var(--bianco);
-  color: var(--prugna);
+  color: var(--testo);
   box-shadow: 0 1px 4px rgba(41, 35, 61, 0.15);
+}
+
+
+/* Il pulsante del tema (luna / sole): un cerchietto lilla accanto alla lingua. */
+.pulsante-tema {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  min-height: 0;             /* togliamo i 48px dei pulsanti normali: qui basta un cerchietto */
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--lilla);
+  color: var(--lavanda-scuro);
+  -webkit-tap-highlight-color: transparent;
+}
+.pulsante-tema svg {
+  grid-area: 1 / 1;          /* le due icone stanno una sopra l'altra, nello stesso posto */
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.4s ease, opacity 0.3s ease;
+}
+/* Tema chiaro: si vede la luna; il sole è nascosto (ruotato e trasparente). */
+.icona-sole {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+/* Tema scuro: il contrario. Il cambio è una piccola rotazione. */
+:root[data-tema="scuro"] .icona-luna {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.5);
+}
+:root[data-tema="scuro"] .icona-sole {
+  opacity: 1;
+  transform: none;
+}
+.pulsante-tema:active {
+  transform: scale(0.9);
 }
 
 
@@ -198,14 +307,16 @@ h1, h2, h3 {
   color: var(--testo-tenue);
   font-size: 0.85em;
 }
-/* La serie di giorni ("🔥 5 giorni di fila"): una pastiglia color pesca chiaro. */
+/* La serie di giorni (fiammella + "5 giorni di fila"): una pastiglia color pesca chiaro. */
 .serie {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   margin: 10px 0 0;
   padding: 3px 12px;
   border-radius: 999px;
-  background: #FDEBDD;
-  color: #8A4B1F;
+  background: var(--pesca-medio);
+  color: var(--pesca-testo);
   font-size: 0.85em;
   font-weight: 700;
 }
@@ -272,13 +383,13 @@ h1, h2, h3 {
   border-radius: 50%;
 }
 .giorno-pallino.previsto {
-  background: #D9D4E0;
+  background: var(--pallino-grigio);
 }
 .giorno-pallino.completo {
   background: var(--salvia-scuro);
 }
 .giorno-pallino.mancante {
-  background: #E39B6B;
+  background: var(--pesca);
 }
 
 /* Oggi ha il bordo lavanda, anche quando non è selezionato. */
@@ -289,13 +400,13 @@ h1, h2, h3 {
 .giorno.scelto {
   background: var(--lavanda-scuro);
   border-color: var(--lavanda-scuro);
-  color: var(--bianco);
+  color: var(--su-colore);
 }
 .giorno.scelto .giorno-nome {
-  color: var(--bianco);
+  color: var(--su-colore);
 }
 .giorno.scelto .giorno-pallino {
-  background: var(--bianco);
+  background: var(--su-colore);
 }
 
 
@@ -439,13 +550,13 @@ h1, h2, h3 {
   border: 2px solid var(--lavanda);
   display: grid;
   place-items: center;
-  color: var(--bianco);
+  color: var(--su-colore);
 }
 
 /* Dose presa: riga color salvia e cerchio pieno con la spunta. */
 .dose.presa {
   background: var(--salvia);
-  border-color: #C8E0D2;
+  border-color: var(--salvia-bordo);
 }
 .dose.presa .spunta {
   background: var(--salvia-scuro);
@@ -457,28 +568,28 @@ h1, h2, h3 {
   font-weight: 700;
 }
 .dose.presa .ora {
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--ora-presa);
 }
 
 /* Dose in ritardo: riga color pesca, cerchio arancione e l'etichetta "in ritardo". */
 .dose.in-ritardo {
-  background: #FFF4EC;
-  border-color: #F5C9A6;
+  background: var(--pesca-chiaro);
+  border-color: var(--pesca-bordo);
 }
 .dose.in-ritardo .spunta {
-  border-color: #E39B6B;
+  border-color: var(--pesca);
 }
 .dose.in-ritardo .ora {
-  background: #FDE3CF;
-  color: #8A4B1F;
+  background: var(--pesca-medio);
+  color: var(--pesca-testo);
 }
 .etichetta-ritardo {
   display: inline-block;
   margin-left: 6px;
   padding: 0 8px;
   border-radius: 999px;
-  background: #E39B6B;
-  color: var(--bianco);
+  background: var(--pesca-medio);   /* pesca chiaro con scritta pesca scura: si legge meglio */
+  color: var(--pesca-testo);
   font-size: 0.72em;
   font-weight: 700;
   vertical-align: middle;
@@ -494,17 +605,35 @@ h1, h2, h3 {
   font-size: 0.9em;
   font-weight: 700;
 }
-.prossima-dose::before {
-  content: "🕗";
-}
-
-/* I titoletti dei momenti della giornata (☀️ Mattina, 🌤️ Pomeriggio, 🌙 Sera). */
+/* I titoletti dei momenti della giornata (sole = Mattina, sole e nuvola = Pomeriggio, luna = Sera). */
 .titolo-momento {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   margin: 14px 0 6px 4px;
   color: var(--testo-tenue);
   font-size: 0.8em;
   font-weight: 700;
   letter-spacing: 0.02em;
+}
+/*
+  Le piccole icone "a linea" (orologio, momenti del giorno, fiammella): tutte uguali nello stile,
+  disegnate solo con il contorno (stroke) e colorate con i colori della palette.
+*/
+.prossima-dose svg,
+.titolo-momento svg,
+.serie svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.titolo-momento svg {
+  color: var(--lavanda);     /* le icone dei momenti sono lavanda, il testo resta grigio */
 }
 .titolo-momento:first-child {
   margin-top: 0;
@@ -802,9 +931,9 @@ h1, h2, h3 {
 .avviso-scorta {
   margin: 12px 0 0;
   padding: 10px 14px;
-  background: #FBF1E8;
+  background: var(--pesca-chiaro);
   border-radius: 12px;
-  color: #8A4B1F;
+  color: var(--pesca-testo);
   font-weight: 600;
   font-size: 0.85em;
   text-align: center;
@@ -847,7 +976,7 @@ h1, h2, h3 {
   color: var(--rosso);
 }
 .azione-elimina:hover {
-  background: #FBEAEE;
+  background: var(--rosso-chiaro);
 }
 
 
@@ -946,7 +1075,7 @@ select:focus {
 }
 /* :checked = la scelta selezionata. Il "+" indica l'elemento subito dopo. */
 .colore input:checked + span {
-  box-shadow: 0 0 0 2px var(--prugna);
+  box-shadow: 0 0 0 2px var(--testo);
   transform: scale(1.08);
 }
 .colore input:focus-visible + span {
@@ -1103,7 +1232,7 @@ button {
 .pulsante-principale {
   width: 100%;
   background: var(--lavanda-scuro);
-  color: var(--bianco);
+  color: var(--su-colore);
   border: none;
   font-weight: 700;
   padding: 14px;
@@ -1180,8 +1309,8 @@ button {
   height: 52px;
   border-radius: 50%;
   /* Il colore scelto per la medicina, schiarito con il bianco. */
-  background: color-mix(in srgb, var(--colore) 35%, white);
-  color: var(--prugna);
+  background: color-mix(in srgb, var(--colore) 35%, var(--bianco)); /* nel tema scuro si mescola col buio */
+  color: var(--testo);
 }
 .cerchio-tipo svg {
   width: 28px;
@@ -1279,7 +1408,7 @@ button {
 .pulsante-nuova.evidenzia {
   background: var(--lavanda-scuro);
   border-color: var(--lavanda-scuro);
-  color: var(--bianco);
+  color: var(--su-colore);
 }
 
 /* I liquidi e le gocce hanno il colore scelto per la medicina. */
@@ -1397,7 +1526,7 @@ button {
 /* Da prendere: lavanda pieno con scritta bianca, così salta all'occhio. */
 .stato-da-prendere {
   background: var(--lavanda-scuro);
-  color: var(--bianco);
+  color: var(--su-colore);
 }
 /* Presa: cerchietto verde salvia con la spunta. */
 .stato-presa {
@@ -1425,7 +1554,7 @@ button {
   rgba(238, 232, 247, 0.6) è il nostro lilla (#EEE8F7) con il 60% di opacità.
 */
 .scheda-blister.presa-oggi {
-  background: rgba(238, 232, 247, 0.6);
+  background: var(--velo-presa);
   border-color: transparent;
   box-shadow: none;
   transition: background 0.4s;
@@ -1499,8 +1628,8 @@ button {
   gap: 14px;
   width: max-content;
   max-width: calc(100% - 32px);
-  background: var(--prugna);
-  color: var(--bianco);
+  background: var(--avviso-sfondo);
+  color: var(--su-colore);
   padding: 8px 8px 8px 18px;
   border-radius: 16px;
   font-weight: 600;
@@ -1570,7 +1699,7 @@ button {
   background: var(--bianco);
   border: 1px solid var(--bordo);
   border-radius: 18px;
-  color: var(--prugna);
+  color: var(--testo);
   font-size: 0.9em;
   font-weight: 600;
   line-height: 1.35;
@@ -1781,7 +1910,7 @@ button {
   border: none;
   border-radius: 50%;
   background: var(--lavanda-scuro);
-  color: var(--bianco);
+  color: var(--su-colore);
   box-shadow: 0 8px 20px rgba(107, 84, 153, 0.4);
   z-index: 6;
   transition: transform 0.3s ease;
@@ -1840,11 +1969,11 @@ button {
   margin-top: 10px;
   background: transparent;
   color: var(--rosso);
-  border: 1px solid #F1C9D3;
+  border: 1px solid var(--rosso-bordo);
   font-weight: 600;
 }
 .pulsante-elimina:hover {
-  background: #FBEAEE;
+  background: var(--rosso-chiaro);
 }
 
 

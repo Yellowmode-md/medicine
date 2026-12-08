@@ -103,7 +103,7 @@ const TESTI = {
     facoltativo: "(facoltativo)",
     esempioDosaggio: "Es. 1 compressa da 500 mg",
     colorePillola: "Colore",
-    rosa: "Rosa", lilla: "Lilla", celeste: "Celeste", menta: "Menta", pesca: "Pesca", giallo: "Giallo",
+    rosa: "Rosa", lilla: "Lilla", celeste: "Celeste", menta: "Menta", pesca: "Pesca", giallo: "Giallo", corallo: "Corallo",
     formaPillola: "Forma della pillola",
     tonda: "Tonda", ovale: "Ovale", capsula: "Capsula",
     dimensione: "Dimensione",
@@ -218,13 +218,18 @@ const TESTI = {
     // --- Oggi: ritardi, prossima dose, momenti del giorno, serie ---
     inRitardo: "in ritardo",
     prossimaDose: "Prossima dose alle {ora}",
-    mattina: "☀️ Mattina",
-    pomeriggio: "🌤️ Pomeriggio",
-    sera: "🌙 Sera",
-    serieGiorni: "🔥 {n} giorni di fila",
+    mattina: "Mattina",
+    pomeriggio: "Pomeriggio",
+    sera: "Sera",
+    serieGiorni: "{n} giorni di fila",
     serieTitolo: "Giorni di fila in cui hai preso tutto",
-    fraseFesta: "Brava! Tutto fatto per oggi 🎉",
-    fraseRitardo: "Psst… c'è una dose in ritardo 👀",
+    fraseFesta: "Brava! Tutto fatto per oggi!",
+    fraseFestaRecupero: "Brava! Giornata recuperata!",
+    fraseRitardo: "Psst… c'è una dose in ritardo!",
+
+    // --- Tema chiaro / scuro ---
+    temaScuro: "Passa al tema scuro",
+    temaChiaro: "Passa al tema chiaro",
 
     // --- Modulo semplificato ---
     altriDettagli: "Altri dettagli",
@@ -336,7 +341,7 @@ const TESTI = {
     facoltativo: "(optional)",
     esempioDosaggio: "E.g. 1 tablet of 500 mg",
     colorePillola: "Colour",
-    rosa: "Pink", lilla: "Lilac", celeste: "Sky blue", menta: "Mint", pesca: "Peach", giallo: "Yellow",
+    rosa: "Pink", lilla: "Lilac", celeste: "Sky blue", menta: "Mint", pesca: "Peach", giallo: "Yellow", corallo: "Coral",
     formaPillola: "Pill shape",
     tonda: "Round", ovale: "Oval", capsula: "Capsule",
     dimensione: "Size",
@@ -451,13 +456,18 @@ const TESTI = {
     // --- Today: late doses, next dose, times of day, streak ---
     inRitardo: "late",
     prossimaDose: "Next dose at {ora}",
-    mattina: "☀️ Morning",
-    pomeriggio: "🌤️ Afternoon",
-    sera: "🌙 Evening",
-    serieGiorni: "🔥 {n} days in a row",
+    mattina: "Morning",
+    pomeriggio: "Afternoon",
+    sera: "Evening",
+    serieGiorni: "{n} days in a row",
     serieTitolo: "Days in a row you took everything",
-    fraseFesta: "Well done! All done for today 🎉",
-    fraseRitardo: "Psst… a dose is running late 👀",
+    fraseFesta: "Well done! All done for today!",
+    fraseFestaRecupero: "Well done! Day caught up!",
+    fraseRitardo: "Psst… a dose is running late!",
+
+    // --- Light / dark theme ---
+    temaScuro: "Switch to dark theme",
+    temaChiaro: "Switch to light theme",
 
     // --- Simpler form ---
     altriDettagli: "More details",
@@ -1221,7 +1231,7 @@ document.addEventListener("keydown", function (evento) {
   stacca la prossima pillola del blister.
 */
 function prendiDose(medicina, orario, data) {
-  const eraCompleta = giornataCompleta(dataDiOggi()); // per la festa (vale solo per oggi)
+  const eraCompleta = giornataCompleta(data); // per la festa (anche se stai sistemando un giorno passato)
   ricordaPerAnnulla(); // la "fotocopia" per poter annullare
   registraDose(medicina, orario, data);
   salvaTutto();
@@ -1229,7 +1239,7 @@ function prendiDose(medicina, orario, data) {
   suonoSpunta();
   aggiornaTutto();
   mostraAvviso(t("segnataPresa", { nome: medicina.nome }), true);
-  forseFesta(eraCompleta);
+  forseFesta(eraCompleta, data);
   controllaBlisterFinito(medicina);
   controllaScortaFinita(medicina);
 }
@@ -1276,7 +1286,7 @@ function segnaTutteLePrese() {
     return;
   }
 
-  const eraCompleta = giornataCompleta(dataDiOggi());
+  const eraCompleta = giornataCompleta(data);
   ricordaPerAnnulla(); // una sola "fotocopia": Annulla toglie tutte le spunte insieme
   for (const dose of daSegnare) {
     registraDose(dose.medicina, dose.orario, data);
@@ -1292,7 +1302,7 @@ function segnaTutteLePrese() {
   } else {
     mostraAvviso(t("segnateTutte", { n: daSegnare.length }), true);
   }
-  forseFesta(eraCompleta);
+  forseFesta(eraCompleta, data);
   // Qualche blister potrebbe essere appena finito.
   for (const medicina of medicine) {
     controllaBlisterFinito(medicina);
@@ -1659,6 +1669,12 @@ const ICONE = {
   iniezione: '<svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><rect x="9" y="6" width="6" height="10" rx="1.2"/><path d="M12 16v5.5M9.5 3h5M12 3v3M9 9h2.5M9 12h2.5"/></g></svg>',
   // La bustina: un sacchetto con i bordi seghettati sopra e sotto, e due righe di "scritta".
   bustina: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l1.5-1.5L9 5l1.5-1.5L12 5l1.5-1.5L15 5l1.5-1.5L18 5v14l-1.5 1.5L15 19l-1.5 1.5L12 19l-1.5 1.5L9 19l-1.5 1.5L6 19z"/><path d="M9 10h6M9 13.5h4"/></svg>',
+  // I momenti della giornata (pagina Oggi): sole, sole con nuvoletta, luna.
+  mattina: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>',
+  pomeriggio: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 9.5a4 4 0 0 1 7.4-1.3M12 2.5v1.8M4.6 5.1l1.3 1.3M19.4 5.1l-1.3 1.3M2.5 11.5h1.8"/><path d="M8 20h9a3.5 3.5 0 0 0 .4-7 5 5 0 0 0-9.6 1.3A2.9 2.9 0 0 0 8 20z"/></svg>',
+  sera: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg>',
+  // La fiammella della serie di giorni.
+  fiamma: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5c-3.9 0-6.5-2.7-6.5-6.2 0-3.8 3-5.6 3.6-9.3 2.3 1.3 3.5 3.4 3.6 5.6 1-.6 1.7-1.7 1.9-3 2 1.6 3.9 4.1 3.9 6.7 0 3.5-2.6 6.2-6.5 6.2z"/><path d="M12 21.5c-1.6 0-2.7-1.1-2.7-2.6 0-1.7 1.4-2.5 2.7-4.1 1.3 1.6 2.7 2.4 2.7 4.1 0 1.5-1.1 2.6-2.7 2.6z"/></svg>',
   // Due frecce in cerchio: "apri una nuova" siringa/boccetta.
   ricarica: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 0 1-12.2 4.7"/><path d="M5 12a7 7 0 0 1 12.2-4.7"/><path d="M17.5 3.5v4h-4"/><path d="M6.5 20.5v-4h4"/></svg>',
   // Le icone dello stato di oggi (pagina Medicine): orologio = da prendere, spunta = presa, luna = oggi no.
@@ -1736,7 +1752,11 @@ function mostraIntestazione() {
   // La serie di giorni: la mostriamo da 2 giorni in su (1 giorno "di fila" non è ancora una serie).
   const serie = serieDiGiorni();
   elementoSerie.hidden = serie < 2;
-  elementoSerie.textContent = t("serieGiorni", { n: serie });
+  // La fiammella (icona nostra) e il testo accanto.
+  elementoSerie.innerHTML = ICONE.fiamma;
+  const testoSerie = document.createElement("span");
+  testoSerie.textContent = t("serieGiorni", { n: serie });
+  elementoSerie.appendChild(testoSerie);
   elementoSerie.title = t("serieTitolo");
 }
 
@@ -1862,7 +1882,11 @@ function mostraListaGiorno() {
     if (momentiDiversi > 1 && momento !== ultimoMomento) {
       const titoletto = document.createElement("li");
       titoletto.className = "titolo-momento";
-      titoletto.textContent = t(momento);
+      // L'icona del momento (disegnata da noi: innerHTML va bene) e, accanto, il nome.
+      titoletto.innerHTML = ICONE[momento];
+      const nomeMomento = document.createElement("span");
+      nomeMomento.textContent = t(momento);
+      titoletto.appendChild(nomeMomento);
       listaOggi.appendChild(titoletto);
       ultimoMomento = momento;
     }
@@ -1993,7 +2017,11 @@ function mostraListaGiorno() {
   // "Prossima dose alle 20:00": solo oggi, se c'è ancora una dose in arrivo.
   elementoProssima.hidden = prossima === null;
   if (prossima !== null) {
-    elementoProssima.textContent = t("prossimaDose", { ora: prossima });
+    // L'orologino (lo stesso delle etichette della pagina Medicine) e il testo.
+    elementoProssima.innerHTML = ICONE.orologio;
+    const testoProssima = document.createElement("span");
+    testoProssima.textContent = t("prossimaDose", { ora: prossima });
+    elementoProssima.appendChild(testoProssima);
   }
 
   // Math.round arrotonda; la barra si riempie in proporzione (es. 2 su 5 = 40%).
@@ -3283,6 +3311,7 @@ function traduciPagina() {
   aggiornaCampiTipo(); // anche l'esempio del dosaggio dipende dalla lingua
   aggiornaTestiModulo();
   scriviFumetto();
+  aggiornaPulsanteTema(); // la descrizione del pulsante luna/sole
 
   // Evidenziamo il pulsantino della lingua attiva.
   pulsanteLinguaIt.setAttribute("aria-pressed", lingua === "it" ? "true" : "false");
@@ -3300,6 +3329,44 @@ function cambiaLingua(nuovaLingua) {
 
 pulsanteLinguaIt.addEventListener("click", function () {
   cambiaLingua("it");
+});
+
+
+/* ============================================================
+   TEMA CHIARO / SCURO
+   ============================================================
+   Il tema è scritto come attributo su <html>: data-tema="scuro" (oppure niente = chiaro).
+   Il CSS, quando lo vede, cambia i colori delle variabili. La scelta la ricordiamo nel browser.
+   (Il tema iniziale lo sceglie già il piccolo script in cima a index.html, prima che la pagina compaia.)
+*/
+const CHIAVE_TEMA = "medicine-tema";
+const pulsanteTema = document.getElementById("cambia-tema");
+// Il colore della barra del telefono (quella con l'ora e la batteria) per ogni tema.
+const COLORE_BARRA = { chiaro: "#F8F6F1", scuro: "#16131D" };
+
+function temaAttuale() {
+  return document.documentElement.dataset.tema === "scuro" ? "scuro" : "chiaro";
+}
+
+/* Aggiorna la descrizione del pulsante e il colore della barra del telefono. */
+function aggiornaPulsanteTema() {
+  const scuro = temaAttuale() === "scuro";
+  // Nel tema chiaro il pulsante porta allo scuro, e viceversa.
+  pulsanteTema.setAttribute("aria-label", t(scuro ? "temaChiaro" : "temaScuro"));
+  pulsanteTema.title = pulsanteTema.getAttribute("aria-label");
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", scuro ? COLORE_BARRA.scuro : COLORE_BARRA.chiaro);
+}
+
+pulsanteTema.addEventListener("click", function () {
+  const nuovo = temaAttuale() === "scuro" ? "chiaro" : "scuro";
+  if (nuovo === "scuro") {
+    document.documentElement.dataset.tema = "scuro";
+  } else {
+    delete document.documentElement.dataset.tema; // niente attributo = tema chiaro
+  }
+  localStorage.setItem(CHIAVE_TEMA, nuovo);
+  suonoTic();
+  aggiornaPulsanteTema();
 });
 pulsanteLinguaEn.addEventListener("click", function () {
   cambiaLingua("en");
@@ -3397,17 +3464,26 @@ function aggiornaMascotte() {
 }
 
 /*
-  Se con l'ultima azione hai appena finito TUTTE le dosi di oggi (prima no, adesso sì): festa!
-  "eraCompleta" è com'era la giornata PRIMA dell'azione.
+  Se con l'ultima azione hai appena finito TUTTE le dosi di un giorno (prima no, adesso sì): festa!
+  - eraCompleta: com'era quel giorno PRIMA dell'azione;
+  - data: il giorno che hai appena sistemato (se non lo diciamo, è oggi).
+  Vale anche per i giorni passati: se recuperi le dosi dimenticate di ieri, festa anche lì.
 */
-function forseFesta(eraCompleta) {
-  if (!eraCompleta && giornataCompleta(dataDiOggi())) {
-    festeggia();
+function forseFesta(eraCompleta, data) {
+  const giorno = data || dataDiOggi();
+  if (!eraCompleta && giornataCompleta(giorno)) {
+    festeggia(giorno);
   }
 }
 
 /* La festa: coriandoli, una musichetta e la mascotte che salta. */
-function festeggia() {
+function festeggia(giorno) {
+  // Per un giorno passato la mascotte dice una frase sua ("Giornata recuperata!"),
+  // perché "Tutto fatto per oggi" non sarebbe vero.
+  if (giorno !== dataDiOggi()) {
+    fraseSpeciale = "fraseFestaRecupero";
+    scriviFumetto();
+  }
   // Un attimo di pausa, così il suono dell'azione (pop, spunta...) finisce prima della musichetta.
   setTimeout(function () {
     suonoEvviva();
@@ -3423,7 +3499,7 @@ function festeggia() {
   Se nelle impostazioni del telefono hai chiesto "meno movimento", non li lanciamo.
 */
 const contenitoreCoriandoli = document.getElementById("coriandoli");
-const COLORI_CORIANDOLI = ["#9275BD", "#C4B5FD", "#F9A8D4", "#86EFAC", "#FDE047", "#FDBA74", "#93C5FD"];
+const COLORI_CORIANDOLI = ["#9275BD", "#C4B5FD", "#F9A8D4", "#86EFAC", "#FDE047", "#FDBA74", "#93C5FD", "#FCA5A5"];
 
 function lanciaCoriandoli() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

@@ -30,6 +30,23 @@
 
   <!-- Collega il file della grafica. -->
   <link rel="stylesheet" href="style.css">
+
+  <!--
+    Il tema (chiaro o scuro) lo scegliamo SUBITO, prima che la pagina compaia:
+    così, se usi il tema scuro, non vedi un "lampo" bianco all'apertura.
+    - Se avevi già scelto un tema, usiamo quello (è salvato nel browser).
+    - Altrimenti seguiamo l'impostazione del telefono (prefers-color-scheme).
+    try/catch: se il browser non lascia leggere i dati salvati, semplicemente restiamo sul chiaro.
+  -->
+  <script>
+    try {
+      var temaSalvato = localStorage.getItem("medicine-tema");
+      var telefonoScuro = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (temaSalvato === "scuro" || (temaSalvato === null && telefonoScuro)) {
+        document.documentElement.dataset.tema = "scuro";
+      }
+    } catch (errore) {}
+  </script>
 </head>
 
 <body>
@@ -63,6 +80,15 @@
       <button type="button" id="lingua-it" class="pulsante-lingua" lang="it" aria-pressed="true">IT</button>
       <button type="button" id="lingua-en" class="pulsante-lingua" lang="en" aria-pressed="false">EN</button>
     </div>
+
+    <!--
+      Il pulsante del tema: nel tema chiaro mostra la LUNA (toccala per passare allo scuro),
+      nel tema scuro mostra il SOLE (toccalo per tornare al chiaro). Il CSS sceglie quale icona mostrare.
+    -->
+    <button type="button" id="cambia-tema" class="pulsante-tema" aria-label="Passa al tema scuro">
+      <svg class="icona-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></svg>
+      <svg class="icona-sole" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+    </button>
   </header>
 
   <main>
@@ -328,6 +354,8 @@
               <label class="colore"><input type="radio" name="colore" value="#86efac"><span style="background:#86efac"></span><span class="solo-lettori" data-testo="menta">Menta</span></label>
               <label class="colore"><input type="radio" name="colore" value="#fdba74"><span style="background:#fdba74"></span><span class="solo-lettori" data-testo="pesca">Pesca</span></label>
               <label class="colore"><input type="radio" name="colore" value="#fde047"><span style="background:#fde047"></span><span class="solo-lettori" data-testo="giallo">Giallo</span></label>
+              <!-- Il colore nuovo: corallo, un rosso-rosato morbido. -->
+              <label class="colore"><input type="radio" name="colore" value="#fca5a5"><span style="background:#fca5a5"></span><span class="solo-lettori" data-testo="corallo">Corallo</span></label>
             </fieldset>
 
             <!-- "solo-pillole": questi campi si vedono solo se il tipo è "Pillole". -->
