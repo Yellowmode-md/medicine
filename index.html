@@ -26,9 +26,16 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Medicine">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="theme-color" content="#F8F6F1">
+  <meta name="theme-color" content="#FFFFFF">
 
-  <!-- Collega il file della grafica. -->
+  <!--
+    La grafica, in due file:
+    1. playful-pop.css → il design system Playful Pop (colori, caratteri, segni a mano, retini),
+       lo stesso di tutte le tue app;
+    2. style.css → le regole SOLO di questa app (blister, siringhe, mascotte...).
+    L'ordine conta: style.css viene dopo, così può cambiare quello che serve.
+  -->
+  <link rel="stylesheet" href="playful-pop.css">
   <link rel="stylesheet" href="style.css">
 
   <!--
@@ -52,6 +59,35 @@
 <body>
 
   <!--
+    ===== GLI "INGREDIENTI" DEI DISEGNI (stile Playful Pop) =====
+    Un SVG invisibile che contiene solo due strumenti, usati da tutti i disegni della pagina:
+    - il filtro "grana": aggiunge tanti puntini scuri SOLO dentro le forme (come una stampa su carta);
+      si usa con filter="url(#grana)";
+    - il motivo "retino": puntini regolari, come nei fumetti, per le ombre;
+      si usa come colore di riempimento: fill="url(#retino)".
+  -->
+  <svg class="solo-lettori" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="grana">
+        <!-- 1. Un "rumore" casuale, finissimo. -->
+        <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="5" result="rumore"/>
+        <!-- 2. Lo trasformiamo in puntini scuri e radi (solo i punti più "forti" restano). -->
+        <feColorMatrix in="rumore" type="matrix" values="0 0 0 0 0.09  0 0 0 0 0.08  0 0 0 0 0.15  1.7 0 0 0 -0.9" result="puntini"/>
+        <!-- 3. Teniamo i puntini solo dove c'è il disegno (non sullo sfondo trasparente). -->
+        <feComposite in="puntini" in2="SourceGraphic" operator="in" result="puntini-dentro"/>
+        <!-- 4. Disegno + puntini, uno sopra l'altro. -->
+        <feMerge>
+          <feMergeNode in="SourceGraphic"/>
+          <feMergeNode in="puntini-dentro"/>
+        </feMerge>
+      </filter>
+      <pattern id="retino" width="5" height="5" patternUnits="userSpaceOnUse">
+        <circle cx="2.5" cy="2.5" r="1.15" fill="#171426"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <!--
     ===== COME FUNZIONA LA TRADUZIONE =====
     Molti elementi hanno degli attributi speciali che il JavaScript usa per tradurli:
       - data-testo="chiave"       → il testo dell'elemento
@@ -60,6 +96,85 @@
     La "chiave" è il nome della frase nel dizionario che si trova in cima ad app.js.
     I testi scritti qui sotto sono quelli italiani, mostrati prima che il JavaScript parta.
   -->
+
+  <!--
+    ===== IL CIELO DIETRO IL SALUTO (solo nella pagina "Oggi") =====
+    Uno sfondo sfumato con la grana di Playful Pop, che sta DIETRO la barra in alto, il saluto e i giorni.
+    data-momento (mattina / pomeriggio / sera) lo cambia il JavaScript, insieme alla scritta del saluto:
+    - mattina: cielo pesca e il sole che sorge dietro le nuvole;
+    - pomeriggio: cielo rosa e il sole alto;
+    - sera: cielo lilla, la luna e le stelline.
+    aria-hidden="true": è solo decorazione.
+  -->
+  <div id="cielo" class="cielo" data-momento="mattina" aria-hidden="true">
+    <svg class="disegno-cielo" viewBox="0 0 200 140" focusable="false">
+
+      <!-- MATTINA: il sole che sorge, con i raggi solo sopra, e le nuvole davanti. -->
+      <g class="cielo-scena cielo-mattina">
+        <g filter="url(#grana)">
+          <circle cx="122" cy="84" r="34" fill="#FFC83D"/>
+          <path d="M88 84 A34 34 0 0 0 156 84 Z" fill="url(#retino)" opacity="0.3"/>
+        </g>
+        <!-- I raggi: la stessa lineetta, ruotata attorno al centro del sole. -->
+        <g transform="translate(122 84)" stroke="#FFB21E" stroke-width="5" stroke-linecap="round">
+          <path d="M0 -44 V-58" transform="rotate(-75)"/>
+          <path d="M0 -44 V-58" transform="rotate(-45)"/>
+          <path d="M0 -44 V-60" transform="rotate(-15)"/>
+          <path d="M0 -44 V-60" transform="rotate(15)"/>
+          <path d="M0 -44 V-58" transform="rotate(45)"/>
+          <path d="M0 -44 V-58" transform="rotate(75)"/>
+        </g>
+        <g class="nuvola">
+          <circle cx="62" cy="112" r="16"/><circle cx="88" cy="100" r="22"/><circle cx="118" cy="108" r="18"/>
+          <circle cx="146" cy="100" r="20"/><circle cx="176" cy="110" r="16"/>
+          <rect x="46" y="110" width="150" height="20" rx="10"/>
+        </g>
+      </g>
+
+      <!-- POMERIGGIO: il sole alto con i raggi tutto intorno e due nuvolette. -->
+      <g class="cielo-scena cielo-pomeriggio">
+        <g filter="url(#grana)">
+          <circle cx="156" cy="44" r="23" fill="#FFC83D"/>
+          <path d="M133 44 A23 23 0 0 0 179 44 Z" fill="url(#retino)" opacity="0.3"/>
+        </g>
+        <g transform="translate(156 44)" stroke="#FFB21E" stroke-width="4.5" stroke-linecap="round">
+          <path d="M0 -30 V-39"/>
+          <path d="M0 -30 V-39" transform="rotate(45)"/>
+          <path d="M0 -30 V-39" transform="rotate(90)"/>
+          <path d="M0 -30 V-39" transform="rotate(135)"/>
+          <path d="M0 -30 V-39" transform="rotate(180)"/>
+          <path d="M0 -30 V-39" transform="rotate(225)"/>
+          <path d="M0 -30 V-39" transform="rotate(270)"/>
+          <path d="M0 -30 V-39" transform="rotate(315)"/>
+        </g>
+        <g class="nuvola">
+          <circle cx="66" cy="104" r="13"/><circle cx="86" cy="96" r="17"/><circle cx="106" cy="104" r="12"/>
+          <rect x="54" y="102" width="64" height="15" rx="7.5"/>
+          <circle cx="160" cy="106" r="11"/><circle cx="178" cy="100" r="14"/><circle cx="194" cy="108" r="10"/>
+          <rect x="150" y="106" width="52" height="12" rx="6"/>
+        </g>
+      </g>
+
+      <!-- SERA: la luna a falce, le stelline e le nuvole basse. -->
+      <g class="cielo-scena cielo-sera">
+        <g filter="url(#grana)">
+          <path d="M138 26 A32 32 0 1 0 166 72 A25 25 0 1 1 138 26 Z" fill="#FFE08A"/>
+          <path d="M112 70 A32 32 0 0 0 166 72 A25 25 0 0 1 140 80 Z" fill="url(#retino)" opacity="0.3"/>
+        </g>
+        <g fill="#FFE08A">
+          <path d="M70 22 Q71.6 28.4 78 30 Q71.6 31.6 70 38 Q68.4 31.6 62 30 Q68.4 28.4 70 22 Z"/>
+          <path d="M184 22 Q185 25 188 26 Q185 27 184 30 Q183 27 180 26 Q183 25 184 22 Z"/>
+          <path d="M96 56 Q97 59 100 60 Q97 61 96 64 Q95 61 92 60 Q95 59 96 56 Z"/>
+          <circle cx="44" cy="60" r="1.8"/><circle cx="190" cy="62" r="1.6"/><circle cx="112" cy="18" r="1.6"/>
+        </g>
+        <g class="nuvola">
+          <circle cx="70" cy="116" r="14"/><circle cx="96" cy="106" r="20"/><circle cx="126" cy="114" r="15"/>
+          <circle cx="160" cy="110" r="18"/><circle cx="186" cy="116" r="14"/>
+          <rect x="56" y="114" width="146" height="18" rx="9"/>
+        </g>
+      </g>
+    </svg>
+  </div>
 
   <!-- ===== BARRA IN ALTO: logo, nome dell'app e interruttore della lingua ===== -->
   <header class="barra-alta">
@@ -98,46 +213,16 @@
          ===================================================== -->
     <section id="vista-oggi" class="vista">
 
-      <!-- Il saluto con l'illustrazione a destra. -->
+      <!-- Il saluto (il cielo con il sole o la luna sta dietro: è il primo elemento della pagina). -->
       <div class="saluto-box">
         <div class="saluto-testi">
           <!-- Saluto e data li scrive il JavaScript (in base all'ora e al giorno). -->
           <h1 id="saluto" class="saluto"></h1>
           <p id="data-oggi" class="data-oggi"></p>
-          <p class="motto" data-testo="motto">I tuoi farmaci, un giorno alla volta.</p>
           <!-- La "serie": quanti giorni di fila hai preso tutto (es. "🔥 5 giorni di fila"). -->
           <p id="serie" class="serie" hidden></p>
         </div>
 
-        <!--
-          L'illustrazione: una capsula lilla, una compressa bianca, un rametto e una stellina.
-          viewBox="0 0 140 110" è il "foglio" su cui disegniamo (140 di larghezza, 110 di altezza).
-          <g transform="translate(x y) rotate(gradi)"> sposta e ruota un gruppo di forme.
-          aria-hidden="true": è solo decorazione, i lettori vocali la saltano.
-        -->
-        <svg class="illustrazione" viewBox="0 0 140 110" aria-hidden="true" focusable="false">
-          <!-- Il rametto: un gambo curvo (path) e alcune foglie (ellissi ruotate). -->
-          <path d="M106 106 C108 80 112 54 124 22" fill="none" stroke="#8FA474" stroke-width="2" stroke-linecap="round"/>
-          <ellipse cx="128" cy="30" rx="4.5" ry="10" transform="rotate(40 128 30)" fill="#A9B98A"/>
-          <ellipse cx="111" cy="40" rx="4.5" ry="10" transform="rotate(-40 111 40)" fill="#8FA474"/>
-          <ellipse cx="123" cy="54" rx="4.5" ry="10" transform="rotate(45 123 54)" fill="#A9B98A"/>
-          <ellipse cx="104" cy="64" rx="4.5" ry="10" transform="rotate(-45 104 64)" fill="#8FA474"/>
-          <ellipse cx="119" cy="78" rx="4.5" ry="10" transform="rotate(45 119 78)" fill="#A9B98A"/>
-
-          <!-- La capsula lilla: rettangolo arrotondato chiaro + metà destra più scura + riflesso. -->
-          <g transform="translate(62 54) rotate(-30)">
-            <rect x="-42" y="-19" width="84" height="38" rx="19" fill="#D6C8F2"/>
-            <path d="M0 -19 H23 A19 19 0 0 1 23 19 H0 Z" fill="#A58FD8"/>
-            <rect x="-32" y="-10" width="20" height="6" rx="3" fill="#ffffff" opacity="0.7"/>
-          </g>
-
-          <!-- La compressa bianca, con la sua righina in mezzo. -->
-          <circle cx="86" cy="84" r="15" fill="#FBFAF7" stroke="#E4DED2" stroke-width="1.5"/>
-          <path d="M77 84 H95" stroke="#E4DED2" stroke-width="1.5" stroke-linecap="round"/>
-
-          <!-- La stellina a quattro punte. -->
-          <path d="M28 10 Q29.6 17.4 37 19 Q29.6 20.6 28 28 Q26.4 20.6 19 19 Q26.4 17.4 28 10 Z" fill="#D8C79A"/>
-        </svg>
       </div>
 
       <!--
@@ -148,6 +233,12 @@
 
       <!-- La scheda con le dosi del giorno scelto. -->
       <section class="scheda">
+        <!--
+          La testa della scheda: titolo (con l'ultima parola sottolineata a mano), riepilogo e barra.
+          Volutamente semplice: la cosa importante è la LISTA delle dosi sotto.
+          Una stellina "disegnata" sta sul bordo della scheda, un po' storta (segno di Playful Pop).
+        -->
+        <div id="banner-oggi" class="banner-oggi">
         <div class="testa-scheda">
           <!-- Icona dell'orologio. -->
           <span class="icona icona-cerchio">
@@ -163,6 +254,9 @@
         <div id="barra" class="barra" aria-hidden="true">
           <div id="barra-piena" class="barra-piena"></div>
         </div>
+        </div>
+        <!-- La stellina sta DOPO la testa: così il CSS può farla diventare gialla quando la testa è "completa". -->
+        <span class="pp-segno pp-segno--stella stella-scheda" aria-hidden="true"></span>
 
         <!-- Una piccola nota (es. "Puoi ancora segnarle", "Hai preso tutto!"). -->
         <p id="nota-giorno" class="nota-giorno" hidden></p>
@@ -188,51 +282,92 @@
 
       <!--
         ===== LA MASCOTTE =====
-        Una capsula con la faccina. Toccandola dice una frase "motivazionale" a caso.
+        Due strati, uno sopra l'altro:
+        1) lo SFONDO (disegno SVG) che cambia con l'ora, grazie a data-momento sul pulsante
+           (lo sceglie il JavaScript): mattina, pomeriggio, sera e notte (dalle 22 alle 5);
+        2) la MASCOTTE (immagine img/mascotte.webp) con sopra i dettagli dell'umore:
+           - "felice" (hai preso tutto): un sorriso e due stelline;
+           - "preoccupata" = triste (hai dimenticato una dose): sopracciglia tristi,
+             bocca all'ingiù e una lacrimuccia.
+        Toccandola rimbalza e dice una frase a caso nel fumetto (è l'unica animazione).
         È un <button>, così si può usare anche con la tastiera e i lettori vocali.
         Il fumetto ha aria-live="polite": quando cambia frase, i lettori vocali la leggono.
-        Ha tre "umori": normale, felice (hai preso tutto) e preoccupata (c'è una dose in ritardo).
-        Il CSS mostra la bocca giusta in base alla classe "felice" o "preoccupata" del pulsante.
       -->
       <div class="mascotte-box">
-        <button type="button" id="mascotte" class="mascotte" aria-label="Tocca la mascotte per una frase motivazionale" data-etichetta="toccaMascotte">
-          <svg class="mascotte-disegno" viewBox="0 0 100 120" aria-hidden="true" focusable="false">
-            <!-- L'ombra per terra. -->
-            <ellipse cx="50" cy="114" rx="26" ry="4" fill="#29233D" opacity="0.08"/>
-            <!-- I piedini. -->
-            <ellipse cx="40" cy="108" rx="7" ry="4" fill="#6B5499"/>
-            <ellipse cx="60" cy="108" rx="7" ry="4" fill="#6B5499"/>
-            <!-- Le braccine: quella sinistra saluta (si muove con un'animazione nel CSS). -->
-            <path class="braccio-saluto" d="M25 66 Q12 60 11 47" fill="none" stroke="#6B5499" stroke-width="4" stroke-linecap="round"/>
-            <path d="M75 66 Q88 70 89 81" fill="none" stroke="#6B5499" stroke-width="4" stroke-linecap="round"/>
-            <!-- Il corpo: una capsula in piedi. Sopra lilla chiaro, sotto lavanda. -->
-            <rect x="24" y="10" width="52" height="96" rx="26" fill="#EEE8F7"/>
-            <!-- La metà di sotto: dritta in alto, arrotondata in basso (A = arco). -->
-            <path d="M24 58 H76 V80 A26 26 0 0 1 24 80 Z" fill="#9275BD"/>
-            <!-- Il contorno della capsula. -->
-            <rect x="24" y="10" width="52" height="96" rx="26" fill="none" stroke="#9275BD" stroke-width="2.5"/>
-            <!-- Il riflesso di luce. -->
-            <rect x="32" y="20" width="7" height="22" rx="3.5" fill="#ffffff" opacity="0.85"/>
-            <!-- Le sopracciglia "preoccupate" (si vedono solo quando c'è una dose in ritardo). -->
-            <g class="sopracciglia" fill="none" stroke="#29233D" stroke-width="2" stroke-linecap="round">
-              <path d="M36 33 L45 30"/>
-              <path d="M55 30 L64 33"/>
+        <button type="button" id="mascotte" class="mascotte" data-momento="mattina" aria-label="Tocca la mascotte per una frase motivazionale" data-etichetta="toccaMascotte">
+
+          <!-- 1) LO SFONDO. viewBox 200×170 = il foglio. Forme piatte con la grana (filter="url(#grana)"). -->
+          <svg class="mascotte-sfondo" viewBox="0 0 200 170" aria-hidden="true" focusable="false">
+            <!-- MATTINA: macchia gialla, nuvola bianca e il sole. -->
+            <g class="sf sf-mattina">
+              <path d="M14 92 C8 50 42 30 82 28 C126 26 186 40 188 92 C190 140 150 164 98 164 C46 164 18 134 14 92 Z" fill="#FBE6A2" filter="url(#grana)"/>
+              <!-- L'ombra per terra, ferma (quando la mascotte salta, lei resta giù). -->
+              <ellipse cx="93" cy="162.8" rx="40" ry="2.4" fill="#E2B8E0"/>
+              <g fill="#FFFFFF"><circle cx="34" cy="58" r="10"/><circle cx="48" cy="50" r="13"/><circle cx="62" cy="58" r="9"/><rect x="25" y="57" width="45" height="11" rx="5.5"/></g>
+              <g class="sole-gira">
+                <circle cx="160" cy="32" r="15" fill="#FFD23F" filter="url(#grana)"/>
+                <g transform="translate(160 32)" stroke="#FFD23F" stroke-width="4" stroke-linecap="round">
+                  <path d="M0 -21 V-28"/><path d="M0 -21 V-28" transform="rotate(45)"/><path d="M0 -21 V-28" transform="rotate(90)"/><path d="M0 -21 V-28" transform="rotate(135)"/>
+                  <path d="M0 -21 V-28" transform="rotate(180)"/><path d="M0 -21 V-28" transform="rotate(225)"/><path d="M0 -21 V-28" transform="rotate(270)"/><path d="M0 -21 V-28" transform="rotate(315)"/>
+                </g>
+              </g>
             </g>
-            <!-- Gli occhi (con un puntino bianco di luce): sbattono con un'animazione nel CSS. -->
-            <g class="occhi">
-              <circle cx="41" cy="40" r="3.8" fill="#29233D"/>
-              <circle cx="59" cy="40" r="3.8" fill="#29233D"/>
-              <circle cx="42.3" cy="38.7" r="1.2" fill="#ffffff"/>
-              <circle cx="60.3" cy="38.7" r="1.2" fill="#ffffff"/>
+            <!-- POMERIGGIO: macchia rosa, raggi gialli e una nuvoletta. -->
+            <g class="sf sf-pomeriggio">
+              <path d="M16 84 C10 44 50 24 96 26 C140 28 188 50 186 100 C184 144 146 164 98 164 C50 164 22 128 16 84 Z" fill="#F9B6C4" filter="url(#grana)"/>
+              <!-- L'ombra per terra, ferma (quando la mascotte salta, lei resta giù). -->
+              <ellipse cx="93" cy="162.8" rx="40" ry="2.4" fill="#E39AC0"/>
+              <g class="raggi-pulsano" stroke="#FFD23F" stroke-width="5" stroke-linecap="round"><path d="M160 30 L157 14"/><path d="M170 38 L182 26"/><path d="M175 50 L191 47"/></g>
+              <g fill="#FFFFFF"><circle cx="30" cy="54" r="8"/><circle cx="42" cy="48" r="10"/><circle cx="53" cy="55" r="7"/><rect x="22" y="53" width="38" height="9" rx="4.5"/></g>
             </g>
-            <!-- Le guance rosa. -->
-            <ellipse cx="34.5" cy="48" rx="4.5" ry="2.8" fill="#F4A6C0" opacity="0.75"/>
-            <ellipse cx="65.5" cy="48" rx="4.5" ry="2.8" fill="#F4A6C0" opacity="0.75"/>
-            <!-- Le tre bocche: sorriso (normale), bocca aperta contenta (felice), bocca storta (preoccupata). -->
-            <path class="bocca-normale" d="M45 47 Q50 52 55 47" fill="none" stroke="#29233D" stroke-width="2.2" stroke-linecap="round"/>
-            <path class="bocca-felice" d="M44 46 Q50 56 56 46 Z" fill="#29233D" stroke="#29233D" stroke-width="1.5" stroke-linejoin="round"/>
-            <path class="bocca-preoccupata" d="M45.5 50.5 Q50 46.5 54.5 50.5" fill="none" stroke="#29233D" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- SERA: macchia lilla, la città in lontananza e la lampada accesa. -->
+            <g class="sf sf-sera">
+              <path d="M12 90 C8 48 44 28 88 28 C132 28 188 40 188 94 C188 142 148 164 98 164 C46 164 16 132 12 90 Z" fill="#C3A6F2" filter="url(#grana)"/>
+              <!-- L'ombra per terra, ferma (quando la mascotte salta, lei resta giù). -->
+              <ellipse cx="93" cy="162.8" rx="40" ry="2.4" fill="#9C7CDF"/>
+              <g fill="#A889E6"><rect x="20" y="96" width="16" height="56"/><rect x="36" y="110" width="13" height="42"/><rect x="150" y="90" width="15" height="62"/><path d="M165 152 V100 L172 88 L179 100 V152 Z"/></g>
+              <g fill="#D9C8F7"><rect x="24" y="102" width="3" height="5"/><rect x="30" y="102" width="3" height="5"/><rect x="154" y="97" width="3" height="5"/><rect x="159" y="97" width="3" height="5"/><rect x="171" y="106" width="3" height="5"/></g>
+              <path class="luce-lampada" d="M150 34 L176 34 L196 96 L130 96 Z" fill="#FFE27A" opacity="0.35"/>
+              <path d="M163 0 V18" stroke="#2B1F4E" stroke-width="2.5"/>
+              <path d="M148 35 Q163 12 178 35 Z" fill="#3B2A6B"/>
+              <circle cx="163" cy="36" r="5.5" fill="#FFE27A"/>
+            </g>
+            <!-- NOTTE: macchia viola scuro, la luna e le stelline. -->
+            <g class="sf sf-notte">
+              <path d="M12 90 C8 46 46 24 96 24 C144 24 188 44 188 96 C188 142 148 164 98 164 C46 164 16 132 12 90 Z" fill="#5B3AA6" filter="url(#grana)"/>
+              <!-- L'ombra per terra, ferma (quando la mascotte salta, lei resta giù). -->
+              <ellipse cx="93" cy="162.8" rx="40" ry="2.4" fill="#432A85"/>
+              <path d="M158 14 A22 22 0 1 0 182 44 A17 17 0 1 1 158 14 Z" fill="#FFD23F" filter="url(#grana)"/>
+              <g fill="#FFD23F">
+                <path class="brilla b1" d="M34 40 Q36 48 44 50 Q36 52 34 60 Q32 52 24 50 Q32 48 34 40 Z"/>
+                <path class="brilla b2" d="M170 80 Q171.5 85 177 86.5 Q171.5 88 170 93 Q168.5 88 163 86.5 Q168.5 85 170 80 Z"/>
+                <path class="brilla b3" d="M60 22 Q61 26 65 27 Q61 28 60 32 Q59 28 55 27 Q59 26 60 22 Z"/>
+              </g>
+            </g>
           </svg>
+
+          <!-- 2) LA MASCOTTE con i dettagli dell'umore: quando la tocchi rimbalzano tutti insieme. -->
+          <span class="mascotte-figura">
+            <img class="mascotte-img" src="img/mascotte.webp" alt="" width="383" height="370">
+            <!-- viewBox 383×370 = le misure dell'immagine: così i dettagli cadono al punto giusto sulla faccia. -->
+            <svg class="mascotte-umore" viewBox="0 0 383 370" aria-hidden="true" focusable="false">
+              <!-- FELICE: un sorriso e due stelline intorno alla testa. -->
+              <g class="umore-felice">
+                <path d="M164 136 Q182 156 200 136" fill="none" stroke="#2B1F4E" stroke-width="6" stroke-linecap="round"/>
+                <path class="brilla b1" d="M40 30 Q44 46 60 50 Q44 54 40 70 Q36 54 20 50 Q36 46 40 30 Z" fill="#FFD23F"/>
+                <path class="brilla b2" d="M300 20 Q303 31 314 34 Q303 37 300 48 Q297 37 286 34 Q297 31 300 20 Z" fill="#FFD23F"/>
+              </g>
+              <!-- TRISTE: sopracciglia all'insù verso il centro, bocca all'ingiù e una lacrimuccia. -->
+              <g class="umore-triste">
+                <g fill="none" stroke="#2B1F4E" stroke-width="6" stroke-linecap="round">
+                  <path d="M112 62 L148 50"/>
+                  <path d="M196 44 L232 54"/>
+                  <path d="M166 150 Q182 136 198 150"/>
+                </g>
+                <path class="lacrima" d="M128 128 C122 140 120 146 128 150 C136 146 134 140 128 128 Z" fill="#7FC8F8" stroke="#2B1F4E" stroke-width="2.5" stroke-linejoin="round"/>
+              </g>
+            </svg>
+          </span>
         </button>
         <!-- Il fumetto con la frase: il testo lo scrive il JavaScript. -->
         <p id="fumetto" class="fumetto" aria-live="polite">Toccami!</p>
@@ -244,7 +379,8 @@
          "hidden" = all'inizio è nascosta; la mostra il menu in basso.
          ===================================================== -->
     <section id="vista-blister" class="vista" hidden>
-      <h1 class="titolo-vista" data-testo="mieiBlister">Le mie medicine</h1>
+      <!-- pp-sottolinea: la sottolineatura "a mano" di Playful Pop, sotto il titolo. -->
+      <h1 class="titolo-vista pp-sottolinea" data-testo="mieiBlister">Le mie medicine</h1>
       <!-- Il suggerimento sui blister: il JavaScript lo mostra solo finché non hai mai staccato una pillola. -->
       <p id="suggerimento-blister" class="suggerimento" data-testo="suggerimentoBlister" hidden>Tocca una pillola per staccarla. Tocca un buco vuoto per rimetterla.</p>
 
@@ -327,7 +463,6 @@
               <label class="chip"><input type="checkbox" name="giorni" value="6"><span class="nome-giorno-settimana">Sab</span></label>
               <label class="chip"><input type="checkbox" name="giorni" value="0"><span class="nome-giorno-settimana">Dom</span></label>
             </fieldset>
-            <p class="nota" data-testo="notaGiorni">Tocca i giorni in cui la prendi.</p>
           </div>
 
           <!--
@@ -360,18 +495,26 @@
 
             <!-- "solo-pillole": questi campi si vedono solo se il tipo è "Pillole". -->
             <div class="solo-pillole">
-              <fieldset class="gruppo-chip">
-                <legend data-testo="formaPillola">Forma della pillola</legend>
-                <label class="chip"><input type="radio" name="forma" value="tonda" checked><span><i class="anteprima anteprima-tonda"></i><span data-testo="tonda">Tonda</span></span></label>
-                <label class="chip"><input type="radio" name="forma" value="ovale"><span><i class="anteprima anteprima-ovale"></i><span data-testo="ovale">Ovale</span></span></label>
-                <label class="chip"><input type="radio" name="forma" value="capsula"><span><i class="anteprima anteprima-capsula"></i><span data-testo="capsula">Capsula</span></span></label>
-              </fieldset>
+              <!--
+                Forma e dimensione: solo DISEGNI, senza scritte (la pillola si riconosce a colpo d'occhio).
+                Il nome resta nascosto in "solo-lettori": lo sentono i lettori vocali.
+                Le due scelte stanno affiancate sulla stessa riga ("riga-scelte").
+              -->
+              <div class="riga-scelte">
+                <fieldset class="gruppo-chip chip-disegni">
+                  <legend data-testo="formaPillola">Forma della pillola</legend>
+                  <label class="chip"><input type="radio" name="forma" value="tonda" checked><span><i class="anteprima anteprima-tonda"></i><span class="solo-lettori" data-testo="tonda">Tonda</span></span></label>
+                  <label class="chip"><input type="radio" name="forma" value="ovale"><span><i class="anteprima anteprima-ovale"></i><span class="solo-lettori" data-testo="ovale">Ovale</span></span></label>
+                  <label class="chip"><input type="radio" name="forma" value="capsula"><span><i class="anteprima anteprima-capsula"></i><span class="solo-lettori" data-testo="capsula">Capsula</span></span></label>
+                </fieldset>
 
-              <fieldset class="gruppo-chip">
-                <legend data-testo="dimensione">Dimensione</legend>
-                <label class="chip"><input type="radio" name="dimensione" value="normale" checked><span data-testo="normale">Normale</span></label>
-                <label class="chip"><input type="radio" name="dimensione" value="grande"><span data-testo="grande">Grande</span></label>
-              </fieldset>
+                <fieldset class="gruppo-chip chip-disegni">
+                  <legend data-testo="dimensione">Dimensione</legend>
+                  <!-- Un pallino piccolo e uno grande. -->
+                  <label class="chip"><input type="radio" name="dimensione" value="normale" checked><span><i class="anteprima anteprima-tonda anteprima-piccola"></i><span class="solo-lettori" data-testo="normale">Normale</span></span></label>
+                  <label class="chip"><input type="radio" name="dimensione" value="grande"><span><i class="anteprima anteprima-tonda anteprima-grande"></i><span class="solo-lettori" data-testo="grande">Grande</span></span></label>
+                </fieldset>
+              </div>
 
               <!-- inputmode="numeric" mostra la tastiera dei numeri sul telefono. -->
               <div class="due-colonne">
@@ -384,11 +527,11 @@
                   <input id="quanti-blister" type="number" inputmode="numeric" min="1" max="99" value="1">
                 </div>
               </div>
-              <p class="nota" data-testo="notaPilloleVuoto">Se lasci vuoto il numero di pillole, ne conto 28.</p>
+              <!-- (Niente nota: il "28" grigio dentro il campo fa già capire che, se lo lasci vuoto, sono 28.) -->
 
               <label for="righe" data-testo="righeBlister">Righe nel blister</label>
+              <!-- Anche qui basta il grigio "Automatico": se lo lasci vuoto, decide l'app. -->
               <input id="righe" type="number" inputmode="numeric" min="1" placeholder="Automatico" data-segnaposto="automatico">
-              <p class="nota" data-testo="notaRighe">Es. 4 righe: con 28 pillole fanno 7 per riga. Se lasci vuoto, decido io.</p>
 
               <label class="riga-casella">
                 <input id="ha-placebo" type="checkbox">
@@ -427,6 +570,13 @@
               <label for="siringa-dose" data-testo="doseIniezione">Dose di ogni iniezione</label>
               <input id="siringa-dose" type="number" inputmode="decimal" step="any" min="0" placeholder="Es. 0.5">
               <p class="nota" data-testo="notaScorta">Facoltativo: se lasci vuoto, la vedrai sempre piena.</p>
+            </div>
+
+            <!-- Solo per le BUSTINE: quante ne hai nella scatola (facoltativo). -->
+            <div class="solo-bustina" hidden>
+              <label for="quante-bustine" data-testo="quanteBustine">Quante bustine hai?</label>
+              <input id="quante-bustine" type="number" inputmode="numeric" min="0" max="999" placeholder="Es. 20">
+              <p class="nota" data-testo="notaBustine">Facoltativo: se lo scrivi, ogni dose presa ne toglie una.</p>
             </div>
 
             <!-- Solo per le GOCCE: quante boccette hai, quanto contiene la boccetta, quanto c'è in una goccia, quante gocce ogni volta. -->

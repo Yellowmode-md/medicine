@@ -14,86 +14,66 @@
 */
 
 
-/* ---------- 1. COLORI E MISURE (variabili) ---------- */
+/*
+  ---------- 1. COLORI E MISURE (variabili) ----------
+  I colori ora vengono dal design system PLAYFUL POP (il file playful-pop.css).
+  Qui teniamo i nomi "vecchi" che usa tutto questo file (--lavanda, --avorio...),
+  ma ognuno punta al colore giusto di Playful Pop. Così:
+  - cambia la grafica di tutta l'app senza riscrivere centinaia di regole;
+  - il tema scuro arriva già pronto da Playful Pop (i suoi colori cambiano da soli).
+*/
 :root {
-  /* La palette */
-  --prugna: #29233D;
-  --lavanda: #9275BD;
-  --lilla: #EEE8F7;
-  --avorio: #F8F6F1;
-  --salvia: #DCEDE3;
+  /* I colori principali → Playful Pop */
+  --prugna: var(--pp-ink);
+  --lavanda: var(--pp-viola);
+  --lavanda-scuro: var(--pp-colore-primario);   /* il viola dei pulsanti e delle cose scelte */
+  --lilla: var(--pp-lilla-tenue);
+  --avorio: var(--pp-grigio-tenue);             /* i riquadri tenui DENTRO le schede (lo sfondo pagina ora è bianco) */
+  --bianco: var(--pp-superficie);               /* le schede */
+  --testo: var(--pp-testo);
+  --testo-tenue: var(--pp-testo-tenue);
+  --bordo: var(--pp-bordo);
+  --grigio-chip: var(--pp-grigio-tenue);        /* le "pastiglie" con l'orario */
 
-  /*
-    Due varianti più scure, ricavate dalla palette: servono quando c'è testo bianco
-    sopra il colore (o un'icona piccola), perché si legga bene.
-  */
-  --lavanda-scuro: #6B5499;
-  --salvia-scuro: #4F8A6B;
+  /* "Presa" e "fatto" → il turchese di Playful Pop (prima era salvia) */
+  --salvia: var(--pp-turchese-tenue);
+  --salvia-scuro: var(--pp-successo);
+  --salvia-bordo: #A9E2DA;
 
-  --bianco: #ffffff;
-  --testo: var(--prugna);
-  --testo-tenue: #6E6880;    /* grigio-prugna per le scritte secondarie */
-  --bordo: #E8E3EE;
-  --grigio-chip: #F1EEE8;    /* sfondo delle "pastiglie" con l'orario */
-  --rosso: #B4234A;          /* per "Elimina" */
-  --rosso-chiaro: #FBEAEE;
-  --rosso-bordo: #F1C9D3;
+  /* "Elimina" e gli errori → il rosso di Playful Pop */
+  --rosso: var(--pp-errore);
+  --rosso-chiaro: var(--pp-errore-tenue);
+  --rosso-bordo: #F6C2CB;
 
-  /* Le tinte pesca per le cose "da guardare": ritardi, scorte in esaurimento, la serie di giorni. */
-  --pesca: #E39B6B;
-  --pesca-chiaro: #FFF4EC;
-  --pesca-medio: #FDE3CF;
-  --pesca-bordo: #F5C9A6;
-  --pesca-testo: #8A4B1F;
+  /* Le cose "da guardare" (ritardi, scorte, serie di giorni) → corallo e pesca di Playful Pop */
+  --pesca: var(--pp-corallo);
+  --pesca-chiaro: #FFF2EC;
+  --pesca-medio: var(--pp-pesca);
+  --pesca-bordo: #FFC6AF;
+  --pesca-testo: var(--pp-attenzione);
 
-  --salvia-bordo: #C8E0D2;
-  --pallino-grigio: #D9D4E0;               /* i pallini dei giorni con dosi in programma */
-  --velo-presa: rgba(238, 232, 247, 0.6);  /* lo sfondo delle schede già prese oggi */
-  --ora-presa: rgba(255, 255, 255, 0.6);   /* la pastiglia dell'orario nelle dosi prese */
-  --su-colore: #ffffff;      /* le scritte SOPRA un colore pieno (pulsanti lavanda, etichette...) */
-  --avviso-sfondo: var(--prugna);          /* lo sfondo dell'avviso in basso */
+  --pallino-grigio: #D9D4E0;                    /* i pallini dei giorni con dosi in programma */
+  --velo-presa: rgba(233, 223, 252, 0.55);      /* lo sfondo delle schede già prese oggi */
+  --ora-presa: rgba(255, 255, 255, 0.6);        /* la pastiglia dell'orario nelle dosi prese */
+  --su-colore: var(--pp-su-primario);           /* le scritte SOPRA un colore pieno */
+  --avviso-sfondo: var(--pp-testo);             /* l'avviso in basso: scuro nel chiaro, chiaro nello scuro */
 
-  --raggio: 20px;            /* angoli arrotondati delle schede */
-  --altezza-menu: 72px;      /* altezza del menu in basso */
-
-  /* Dice al browser che la pagina è chiara: anche i suoi elementi (orologio, menu...) saranno chiari. */
-  color-scheme: light;
+  --raggio: var(--pp-raggio-l);                 /* angoli arrotondati delle schede (22px) */
+  --altezza-menu: 72px;                         /* altezza del menu in basso */
 }
 
 /*
   ---------- 1 bis. IL TEMA SCURO ----------
-  Quando su <html> c'è data-tema="scuro" (lo mette il JavaScript), cambiamo i valori delle variabili:
-  tutto il resto del CSS usa le variabili, quindi si "ricolora" da solo.
-  L'idea: sfondo prugna molto scuro, schede un po' più chiare, testi color lilla chiarissimo,
-  e i colori della palette un po' più luminosi, perché sul buio si leggano bene.
+  Quasi tutto lo fa già Playful Pop. Qui restano solo i colori che sono SOLO di questa app.
 */
 :root[data-tema="scuro"] {
-  --avorio: #16131D;         /* lo sfondo della pagina */
-  --bianco: #221E2B;         /* lo sfondo delle schede */
-  --testo: #EEEAF6;
-  --testo-tenue: #A8A1B9;
-  --bordo: #363042;
-  --lilla: #362E4A;
-  --lavanda: #A68FD9;
-  --lavanda-scuro: #BBA6EE;  /* sul buio il "lavanda scuro" diventa più chiaro, per risaltare */
-  --salvia: #1F3A2C;
-  --salvia-scuro: #79C39B;
-  --salvia-bordo: #2D4F3D;
-  --grigio-chip: #2D2838;
-  --rosso: #F08AA5;
-  --rosso-chiaro: #3A2029;
-  --rosso-bordo: #5A2E3C;
-  --pesca: #E8A577;
-  --pesca-chiaro: #33241B;
-  --pesca-medio: #4A3222;
-  --pesca-bordo: #6B4630;
-  --pesca-testo: #F2C29F;
-  --pallino-grigio: #4A4358;
-  --velo-presa: rgba(54, 46, 74, 0.45);
-  --ora-presa: rgba(255, 255, 255, 0.08);
-  --su-colore: #1B1724;      /* sui colori pieni (ora chiari) le scritte diventano scure */
-  --avviso-sfondo: #EEEAF6;  /* l'avviso in basso diventa chiaro: risalta sul buio */
-  color-scheme: dark;
+  --salvia-bordo: #1F6A62;
+  --rosso-bordo: #7A3045;
+  --pesca-chiaro: #33182A;                  /* le dosi in ritardo: corallo-rosa scuro, non marrone */
+  --pesca-bordo: #8C3F55;
+  --pallino-grigio: #6E6588;                 /* i pallini dei giorni: ora si vedono (3,1 sulla card) */
+  --velo-presa: rgba(56, 46, 99, 0.55);
+  --ora-presa: rgba(255, 255, 255, 0.1);
 }
 /* Il cambio di tema è morbido: sfondi e colori sfumano in un attimo invece di "scattare". */
 body,
@@ -113,9 +93,9 @@ body,
 
 body {
   margin: 0;
-  background: var(--avorio);
+  background: var(--pp-sfondo);   /* lo sfondo bianco di Playful Pop (scuro nel tema scuro) */
   color: var(--testo);
-  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-family: var(--pp-font);    /* i caratteri gratuiti di Playful Pop */
   font-size: 18px;
   line-height: 1.45;
 }
@@ -302,11 +282,6 @@ h1, h2, h3 {
 .data-oggi::first-letter {
   text-transform: uppercase;
 }
-.motto {
-  margin: 8px 0 0;
-  color: var(--testo-tenue);
-  font-size: 0.85em;
-}
 /* La serie di giorni (fiammella + "5 giorni di fila"): una pastiglia color pesca chiaro. */
 .serie {
   display: inline-flex;
@@ -320,11 +295,23 @@ h1, h2, h3 {
   font-size: 0.85em;
   font-weight: 700;
 }
-.illustrazione {
-  width: 130px;
-  height: auto;
-  flex-shrink: 0;
+/*
+  Nel tema scuro le linee nere che stanno sullo SFONDO (braccia, gambe, raggi, note, "z")
+  non si vedrebbero: diventano chiare. I contorni sopra le forme chiare restano scuri.
+*/
+:root[data-tema="scuro"] .tratto {
+  stroke: var(--pp-testo);
 }
+:root[data-tema="scuro"] .tratto-pieno {
+  fill: var(--pp-testo);
+}
+
+/* Le scarpette delle mascotte: scure di giorno, chiare nel tema scuro (sul buio non si vedrebbero). */
+:root[data-tema="scuro"] .scarpa {
+  fill: var(--pp-testo);
+}
+
+
 
 
 /* ---------- 6. LA STRISCIA DEI GIORNI ---------- */
@@ -563,10 +550,6 @@ h1, h2, h3 {
   border-color: var(--salvia-scuro);
   animation: rimbalzo 0.35s ease;
 }
-.dose.presa .spunta::after {
-  content: "✓";              /* ::after aggiunge un contenuto "finto" dentro l'elemento */
-  font-weight: 700;
-}
 .dose.presa .ora {
   background: var(--ora-presa);
 }
@@ -664,6 +647,12 @@ h1, h2, h3 {
   letter-spacing: -0.02em;
   margin: 12px 0 4px;
 }
+/* Con la sottolineatura a mano il titolo è largo quanto il testo (non tutta la riga),
+   così la linea gialla sta solo sotto le parole. */
+.titolo-vista.pp-sottolinea {
+  display: inline-block;
+  margin-bottom: 14px;
+}
 .suggerimento {
   margin: 0 0 16px;
   color: var(--testo-tenue);
@@ -718,15 +707,37 @@ h1, h2, h3 {
   Il foglio argentato. È una "griglia": il numero di colonne (--colonne)
   lo sceglie il JavaScript.
 */
+/*
+  I colori delle ILLUSTRAZIONI (blister, siringa, boccetta, mascotte), in stile Playful Pop:
+  forme piatte e colori accesi, contorno scuro "Ink" sul foglio, grana e ombre a retino.
+  Nel tema scuro gli oggetti restano chiari (sono "disegni"), cambia solo l'ombra netta.
+*/
+:root {
+  --contorno: var(--pp-ink);                 /* il contorno dei disegni */
+  --ombra-disegno: var(--pp-ink);            /* l'ombra netta, spostata, dei disegni */
+  --foglio: #E6DFFB;                         /* il foglio del blister: lilla acceso ma chiaro */
+  --foglio-retro: #CFC2F5;                   /* i fogli di scorta dietro */
+  --bolla: #FFFFFF;                          /* la bolla di plastica (piena: bianca, ben visibile) */
+  --bordo-bolla: #D3C7F3;                    /* il bordino lilla della bolla (non nero: più leggero) */
+  --buco: #BDB2D6;                           /* la bolla vuota */
+}
+:root[data-tema="scuro"] {
+  --foglio: #DED5FA;
+  --foglio-retro: #B3A2EE;
+  --ombra-disegno: #6E4FD8;                  /* sul buio l'ombra nera non si vedrebbe: diventa viola */
+}
+
 .blister {
   display: grid;
   grid-template-columns: repeat(var(--colonne), 1fr);
   gap: 8px;
   padding: 14px;
   border-radius: 18px;
-  /* Più sfumature di grigio in diagonale danno l'effetto "alluminio lucido". */
-  background: linear-gradient(135deg, #f1f5f9 0%, #dfe5ec 35%, #f8fafc 55%, #cfd8e3 100%);
-  box-shadow: inset 0 1px 0 #ffffff, 0 4px 12px rgba(100, 116, 139, 0.25);
+  /* Il foglio: lilla chiaro piatto, contorno Ink e ombra netta (come un adesivo).
+     La grana la mettiamo solo sulle pillole: sul foglio intero era troppo "rumorosa". */
+  background-color: var(--foglio);
+  border: 2.5px solid var(--contorno);
+  box-shadow: 4px 4px 0 var(--ombra-disegno);
   /* --cella = larghezza massima di ogni bolla: il blister non diventa enorme sul computer. */
   --cella: 58px;
   max-width: calc(var(--colonne) * var(--cella) + 28px);
@@ -757,12 +768,25 @@ h1, h2, h3 {
 }
 
 /* Se hai blister di scorta, dietro si vedono altri fogli impilati (ombre spostate). */
+/* Ogni foglio dietro ha il suo contorno: un'ombra piena (-2.5px = un po' più piccola)
+   sopra un'ombra Ink della misura giusta fa sembrare un secondo foglio disegnato. */
 .blister.con-scorta {
   box-shadow:
-    inset 0 1px 0 #ffffff,
-    0 4px 12px rgba(100, 116, 139, 0.25),
-    6px 6px 0 -1px #e2e8f0,
-    12px 12px 0 -2px #edf1f5;
+    7px 7px 0 -2.5px var(--foglio-retro),
+    7px 7px 0 0 var(--contorno),
+    11px 11px 0 0 var(--ombra-disegno);
+}
+/* L'ombra a retino sul foglio: puntini nell'angolo in basso a destra, che sfumano. */
+.blister::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--pp-img-retino);
+  background-size: 7px 7px;
+  -webkit-mask-image: linear-gradient(315deg, black 0%, transparent 45%);
+  mask-image: linear-gradient(315deg, black 0%, transparent 45%);
+  pointer-events: none;
 }
 
 /*
@@ -775,14 +799,15 @@ h1, h2, h3 {
   right: -10px;
   bottom: -10px;
   z-index: 1;
-  background: var(--bianco);
-  color: var(--lavanda-scuro);
-  border: 2px solid var(--lilla);
+  /* Un bollino "adesivo", come il blister: contorno Ink e ombra netta. */
+  background: var(--pp-sole);
+  color: var(--pp-ink);
+  border: 2px solid var(--contorno);
   font-weight: 800;
   font-size: 0.85em;
   padding: 2px 10px;
   border-radius: 999px;
-  box-shadow: 0 2px 6px rgba(41, 35, 61, 0.15);
+  box-shadow: 2px 2px 0 var(--ombra-disegno);
   pointer-events: none;      /* non "ruba" i tocchi alle pillole vicine */
 }
 
@@ -794,13 +819,14 @@ h1, h2, h3 {
   border: none;
   padding: 0;
   border-radius: 50%;
-  /* Una luce in alto a sinistra fa sembrare la plastica bombata. */
-  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.35) 60%, rgba(148, 163, 184, 0.35));
-  box-shadow: 0 2px 4px rgba(100, 116, 139, 0.35), inset 0 -2px 4px rgba(100, 116, 139, 0.2);
+  /* La bolla di plastica: bianca, con un bordino lilla (il nero la rendeva "grigia" e pesante). */
+  background: var(--bolla);
+  border: 2px solid var(--bordo-bolla);
   display: grid;
   place-items: center;
   cursor: pointer;
   position: relative;
+  z-index: 1;                /* sopra l'ombra a retino del foglio */
   transition: transform 0.15s;
 }
 .alveolo:active {
@@ -808,14 +834,74 @@ h1, h2, h3 {
 }
 
 /* La pillola dentro la bolla: le percentuali sono rispetto alla bolla. */
+/*
+  La pillola, in stile illustrazione: colore piatto, contorno Ink, grana,
+  un riflesso bianco e un'ombra a RETINO sulla metà in basso a destra.
+  Gli strati di background-image si leggono dall'alto: il primo sta sopra.
+*/
+/*
+  IL COLORE "VIVO": i colori scelti per le medicine sono pastello (es. rosa chiaro).
+  Nel blister li rendiamo più saturi e accesi, così le pillole si leggono subito.
+  oklch(from ...) prende il colore e ne cambia luminosità (l) e intensità (c, qui ×1.8).
+  @supports: lo usiamo solo se il browser lo conosce; altrimenti resta il colore normale.
+*/
+.blister {
+  --vivo: var(--colore);
+}
+@supports (color: oklch(from red l c h)) {
+  .blister {
+    --vivo: oklch(from var(--colore) calc(l - 0.03) calc(c * 1.35) h);
+  }
+}
 .pillola {
-  width: 58%;
-  height: 58%;
+  position: relative;
+  width: 68%;
+  height: 68%;
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.9) 0 14%, transparent 16%),
-    var(--colore);
-  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.15);
+  /* Il contorno: lo stesso colore, molto più scuro (non nero: resta allegro). */
+  border: 2px solid color-mix(in srgb, var(--vivo) 50%, #6A1048);
+  background-color: var(--vivo);
+  /* Il riflesso: un pallino bianco in alto a sinistra. */
+  background-image: radial-gradient(circle at 32% 28%, #FFFFFF 0 13%, transparent 15%);
+  overflow: hidden;          /* i puntini restano dentro la pillola */
+}
+/*
+  Le MACCHIOLINE (effetto retino/grunge), come in una stampa: puntini irregolari
+  dello stesso colore della pillola, più scuro, solo nella parte in basso a destra.
+  Trucco: lo strato ha il colore scuro pieno, e due "maschere" decidono dove si vede:
+  1) una macchia di rumore (i puntini irregolari);
+  2) una sfumatura che lo lascia vedere solo in basso a destra.
+  mask-composite: intersect = si vede solo dove TUTTE E DUE le maschere lo permettono.
+*/
+.pillola::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--vivo) 50%, #5A1240);
+  --macchie: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -4.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  -webkit-mask-image: var(--macchie), linear-gradient(315deg, black 0%, black 20%, transparent 56%);
+  mask-image: var(--macchie), linear-gradient(315deg, black 0%, black 20%, transparent 56%);
+  -webkit-mask-size: 44px 44px, 100% 100%;
+  mask-size: 44px 44px, 100% 100%;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  opacity: 0.9;
+}
+/* Il riflesso deve stare SOPRA le macchioline: lo ridisegniamo in un secondo strato. */
+.pillola::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(circle at 32% 28%, #FFFFFF 0 15%, transparent 17%);
+}
+.blister.forma-capsula .pillola::before {
+  background: radial-gradient(circle at 22% 30%, #FFFFFF 0 9%, transparent 11%);
+}
+/* Nei placebo le macchioline sono color crema scuro, appena accennate. */
+.alveolo.placebo .pillola::after {
+  background: #C9B27A;
+  opacity: 0.55;
 }
 /* Pillole grandi: riempiono quasi tutta la bolla. */
 .blister.grande .pillola {
@@ -824,12 +910,13 @@ h1, h2, h3 {
 }
 /* La capsula: allungata e di due colori. color-mix mescola il colore della medicina con il bianco. */
 .blister.forma-capsula .pillola {
-  width: 70%;
-  height: 44%;
+  width: 78%;
+  height: 52%;
   border-radius: 999px;
-  background:
-    radial-gradient(circle at 22% 30%, rgba(255, 255, 255, 0.9) 0 9%, transparent 11%),
-    linear-gradient(90deg, var(--colore) 0 50%, color-mix(in srgb, var(--colore) 40%, white) 50% 100%);
+  /* Due metà: il colore vivo e la sua versione chiara, separate da una righina scura. */
+  background-image:
+    radial-gradient(circle at 22% 30%, #FFFFFF 0 9%, transparent 11%),
+    linear-gradient(90deg, var(--vivo) 0 49%, color-mix(in srgb, var(--vivo) 55%, #2A0B2E) 49% 51%, color-mix(in srgb, var(--vivo) 45%, white) 51% 100%);
 }
 .blister.grande.forma-capsula .pillola {
   width: 90%;
@@ -837,33 +924,40 @@ h1, h2, h3 {
 }
 
 /* Le pillole placebo sono color panna, con un bordino tratteggiato. */
+/* Le pillole placebo: color panna, con il contorno tratteggiato (sono "finte"). */
 .alveolo.placebo .pillola {
-  background:
-    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.9) 0 14%, transparent 16%),
-    #fbf3e6;
-  border: 2px dashed #e4d3b8;
+  background-color: #FBF1D3;
+  background-image: radial-gradient(circle at 32% 28%, #FFFFFF 0 13%, transparent 15%);
+  border: 1.8px dashed var(--contorno);
 }
 .blister.forma-capsula .alveolo.placebo .pillola {
-  background:
-    radial-gradient(circle at 22% 30%, rgba(255, 255, 255, 0.9) 0 9%, transparent 11%),
-    #fbf3e6;
+  background-image: radial-gradient(circle at 22% 30%, #FFFFFF 0 9%, transparent 11%);
 }
 
-/* La bolla vuota: un buco scuro... */
+/*
+  La bolla VUOTA (pillola già presa): deve distinguersi a colpo d'occhio da quella piena.
+  Piena = bolla bianca, contorno pieno e pillola colorata. Vuota = niente bolla:
+  si vede il foglio, solo un contorno tratteggiato chiaro e un pezzetto di alluminio strappato.
+*/
 .alveolo.vuoto {
-  background: radial-gradient(#9aa8ba 0%, #cbd5e1 75%);
-  box-shadow: inset 0 3px 6px rgba(51, 65, 85, 0.45);
+  background: transparent;
+  border: 2px dashed rgba(23, 20, 38, 0.32);
 }
 .alveolo.vuoto .pillola {
   display: none;
 }
-/* ...con un pezzetto di alluminio strappato (clip-path ritaglia una forma irregolare). */
+/* Una stellina bianca al centro: "fatto!" (clip-path ritaglia la forma della stella). */
 .alveolo.vuoto::before {
   content: "";
   position: absolute;
-  inset: 16%;
-  background: linear-gradient(135deg, #ffffff, #c3cdd9);
-  clip-path: polygon(0 0, 40% 12%, 58% 0, 100% 18%, 72% 36%, 88% 54%, 46% 42%, 18% 58%, 26% 26%);
+  /* Sempre quadrata e al centro, anche nelle bolle allungate delle capsule. */
+  top: 50%;
+  left: 50%;
+  height: 46%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: #FFFFFF;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
 }
 
 /* L'animazione "pop": la pillola vola via e un'onda colorata si allarga. */
@@ -927,56 +1021,59 @@ h1, h2, h3 {
   text-align: center;
 }
 
-/* Il promemoria per comprare nuovi blister. */
-.avviso-scorta {
-  margin: 12px 0 0;
-  padding: 10px 14px;
+/* L'etichetta "Ultimo blister" / "Ultima siringa": piccola, color pesca. */
+.etichetta-ultimo {
+  padding: 3px 10px;
   background: var(--pesca-chiaro);
-  border-radius: 12px;
+  border-radius: 999px;
   color: var(--pesca-testo);
-  font-weight: 600;
-  font-size: 0.85em;
-  text-align: center;
+  font-weight: 700;
+  font-size: 0.78em;
+  white-space: nowrap;
 }
 
-/* La barra delle azioni in fondo alla scheda: una riga sottile sopra e tre pulsanti leggeri. */
-.azioni-blister {
+/* Un pulsante tondo con solo l'icona (la matita in alto a destra nella scheda). */
+.pulsante-icona {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--avorio);
+  color: var(--testo-tenue);
+}
+.pulsante-icona:hover {
+  background: var(--lilla);
+  color: var(--lavanda-scuro);
+}
+.pulsante-icona svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* La matita sta in alto a destra nella scheda. */
+.modifica-scheda {
+  align-self: flex-start;
+}
+
+/* Sotto il nome della medicina: l'etichetta di oggi e, accanto, dosaggio/giorni. */
+.riga-stato {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin-top: 16px;
-  padding-top: 12px;
-  border-top: 1px solid var(--bordo);
+  gap: 4px 8px;
+  margin-top: 4px;
 }
-/* Ogni azione è un pulsante grande e comodo (almeno 48px di altezza), su fondo lilla chiaro. */
-.azione {
-  flex: 1 1 auto;            /* le azioni si dividono lo spazio della riga (in base a quanto sono lunghe) */
-  white-space: nowrap;       /* il testo resta su una riga sola */
-  justify-content: center;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--avorio);
-  border: none;
-  padding: 0 12px;
-  color: var(--testo);
-  font-size: 0.9em;
-  font-weight: 600;
-  border-radius: 14px;
-}
-.azione:hover {
-  background: var(--lilla);
-}
-.azione .icona svg {
-  width: 18px;
-  height: 18px;
-}
-.azione-elimina {
-  color: var(--rosso);
-}
-.azione-elimina:hover {
-  background: var(--rosso-chiaro);
+.riga-stato .etichetta-oggi {
+  margin-left: 0;            /* qui non la spingiamo a destra: sta sotto il nome */
 }
 
 
@@ -1045,13 +1142,14 @@ select:focus {
 }
 
 /* La scelta del colore della pillola: pallini grandi, quello scelto ha un anello. */
+/* I 7 colori in una griglia di 7 colonne uguali: stanno sempre su una riga sola, anche sui telefoni stretti. */
 .scelta-colore {
   border: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
 }
 .scelta-colore legend {
   width: 100%;
@@ -1066,8 +1164,10 @@ select:focus {
 }
 .colore span:first-of-type {  /* ...e mostriamo il nostro */
   display: block;
-  width: 42px;
-  height: 42px;
+  width: 100%;               /* largo quanto la sua colonna (vedi la griglia qui sotto)... */
+  max-width: 42px;           /* ...ma non più di 42px */
+  aspect-ratio: 1;           /* sempre un cerchio: alto quanto è largo */
+  margin: 0 auto;
   border-radius: 50%;
   border: 4px solid var(--bianco);
   box-shadow: 0 0 0 1px var(--bordo);
@@ -1117,10 +1217,15 @@ select:focus {
   background: var(--bianco);
   transition: background 0.15s, border-color 0.15s;
 }
+/* La scelta selezionata: piena di viola, come le chip di Playful Pop. */
 .chip input:checked + span {
-  background: var(--lilla);
+  background: var(--lavanda-scuro);
   border-color: var(--lavanda-scuro);
-  color: var(--lavanda-scuro);
+  color: var(--su-colore);
+}
+/* Le mini-pillole disegnate dentro una chip scelta diventano del colore della scritta (si vedono sul viola). */
+.chip input:checked + span .anteprima {
+  background: var(--su-colore);
 }
 .chip input:focus-visible + span {
   outline: 3px solid var(--lavanda);
@@ -1171,6 +1276,30 @@ select:focus {
   border-radius: 999px;
   background: linear-gradient(90deg, var(--lavanda) 0 50%, #D6C8F2 50%);
 }
+/* I due pallini della dimensione: piccolo e grande. */
+.anteprima-piccola {
+  width: 12px;
+  height: 12px;
+}
+.anteprima-grande {
+  width: 22px;
+  height: 22px;
+}
+
+/*
+  Forma e dimensione sono affiancate sulla stessa riga; se lo schermo è stretto, la dimensione va sotto.
+  Ogni scelta è un pulsantino con solo il disegno, centrato.
+*/
+.riga-scelte {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 20px;
+}
+.chip-disegni .chip > span {
+  justify-content: center;
+  min-width: 52px;
+  padding: 0 12px;
+}
 
 /* Le righe con gli orari: etichetta a sinistra, campo ora a destra. */
 .riga-orario {
@@ -1218,6 +1347,54 @@ select:focus {
   margin: 12px 0 8px;
 }
 
+/*
+  Un campo sbagliato: bordo rosso, sfondo rosato e un piccolo "scossone" per farsi notare.
+  Vale per i campi da scrivere, i menu e il gruppo dei giorni.
+*/
+input.campo-errato,
+select.campo-errato {
+  border-color: var(--rosso);
+  background: var(--rosso-chiaro);
+  box-shadow: 0 0 0 3px var(--rosso-bordo);
+  animation: scuoti 0.35s ease-in-out;
+}
+.gruppo-giorni.campo-errato .chip > span {
+  border-color: var(--rosso);
+  background: var(--rosso-chiaro);
+}
+.gruppo-giorni.campo-errato {
+  animation: scuoti 0.35s ease-in-out;
+}
+/* Il messaggio scritto proprio sotto il campo sbagliato, con un pallino "!" davanti. */
+.errore-campo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
+  color: var(--rosso);
+  font-size: 0.85em;
+  font-weight: 600;
+}
+.errore-campo::before {
+  content: "!";
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--rosso);
+  color: var(--su-colore);
+  font-size: 0.8em;
+  font-weight: 800;
+}
+/* Lo "scossone": il campo si muove a destra e a sinistra, come a dire "no". */
+@keyframes scuoti {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
 
 /* ---------- 11. PULSANTI ---------- */
 
@@ -1225,7 +1402,7 @@ button {
   font-family: inherit;
   font-size: 1em;
   min-height: 48px;          /* misura comoda per il dito */
-  border-radius: 14px;
+  border-radius: var(--pp-raggio-m);   /* gli angoli dei pulsanti di Playful Pop (16px) */
   cursor: pointer;
 }
 
@@ -1339,7 +1516,8 @@ button {
   margin-top: 4px;
   padding: 18px 12px;
   min-height: 0;
-  background: var(--avorio);
+  /* Sfondo semplice: lilla tenue con una sfumatura leggerissima verso il lavanda (in alto a sinistra → in basso a destra). */
+  background: linear-gradient(160deg, var(--pp-lilla-tenue) 0%, color-mix(in srgb, var(--pp-lilla-tenue) 75%, var(--pp-lavanda-tenue)) 100%);
   border: none;
   border-radius: 16px;
   -webkit-tap-highlight-color: transparent;
@@ -1370,7 +1548,7 @@ button {
   position: relative;
 }
 
-/* La riga sotto la siringa/boccetta: "Restano ... " e il pulsantino "↻ Nuova siringa". */
+/* La riga sotto il blister o la siringa/boccetta: "Restano ...", "Ultimo", "↻ Nuova", "+ Blister". */
 .riga-info {
   display: flex;
   flex-wrap: wrap;           /* se non c'è spazio, il pulsantino va a capo */
@@ -1386,7 +1564,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  min-height: 0;
+  min-height: 36px;          /* abbastanza alto per il dito, ma non ingombrante */
   padding: 4px 12px;
   border: 1.5px solid var(--lilla);
   border-radius: 999px;
@@ -1671,18 +1849,12 @@ button {
 /* Il pulsante della mascotte: senza bordo né sfondo, si vede solo il disegno. */
 .mascotte {
   flex-shrink: 0;
-  width: 92px;
+  width: 150px;
   padding: 0;
   border: none;
   background: transparent;
   min-height: 0;
   -webkit-tap-highlight-color: transparent; /* niente riquadro grigio al tocco sul telefono */
-}
-.mascotte-disegno {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;         /* il braccino che saluta può uscire un po' dal disegno */
 }
 .mascotte:focus-visible {
   outline: 3px solid var(--lavanda);
@@ -1696,14 +1868,16 @@ button {
   flex: 1;
   margin: 0 0 24px 10px;
   padding: 12px 16px;
+  /* Stile "fumetto" di Playful Pop: bordo scuro e ombra netta, come nei fumetti. */
+  --bordo-fumetto: var(--pp-ink);
   background: var(--bianco);
-  border: 1px solid var(--bordo);
-  border-radius: 18px;
+  border: 2.5px solid var(--bordo-fumetto);
+  border-radius: var(--pp-raggio-l);
   color: var(--testo);
   font-size: 0.9em;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.35;
-  box-shadow: 0 4px 16px rgba(41, 35, 61, 0.05);
+  box-shadow: 4px 4px 0 var(--bordo-fumetto);
   /* Anche il fumetto si può toccare: il cursore diventa la "manina" e niente riquadro grigio al tocco. */
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -1713,76 +1887,104 @@ button {
 .fumetto::before {
   content: "";
   position: absolute;
-  left: -7px;
+  left: -9px;
   bottom: 18px;
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   background: var(--bianco);
-  border-left: 1px solid var(--bordo);
-  border-bottom: 1px solid var(--bordo);
+  border-left: 2.5px solid var(--bordo-fumetto);
+  border-bottom: 2.5px solid var(--bordo-fumetto);
   transform: rotate(45deg);
 }
+/* Nel tema scuro il bordo nero non si vedrebbe: diventa viola. */
+:root[data-tema="scuro"] .fumetto {
+  --bordo-fumetto: var(--pp-viola);
+}
 
-/* Gli occhi sbattono ogni 4 secondi. transform-origin = il punto attorno a cui si "schiacciano". */
-.occhi {
-  transform-origin: 50px 40px;
-  animation: sbatti 4s infinite;
+/*
+  I DUE STRATI: lo sfondo (SVG) riempie il pulsante; la mascotte sta sopra,
+  appoggiata in basso al centro (position: absolute rispetto al pulsante).
+*/
+.mascotte {
+  position: relative;
 }
-/* Il braccino saluta: ruota avanti e indietro attorno alla spalla. */
-.braccio-saluto {
-  transform-origin: 25px 66px;
-  animation: saluta 2.4s ease-in-out infinite;
+.mascotte-sfondo {
+  display: block;
+  width: 100%;
+  height: auto;
 }
-/* Quando la tocchi, la mascotte fa un saltello. */
-.mascotte.salta .mascotte-disegno {
-  animation: saltello 0.5s ease;
+.mascotte-figura {
+  position: absolute;
+  left: 18%;
+  bottom: 2%;
+  width: 64%;
+  transform-origin: 50% 100%;       /* rimbalza "appoggiata" sui piedi */
+}
+.mascotte-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mascotte-umore {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Si vede solo lo sfondo del momento giusto. */
+.sf {
+  display: none;
+}
+.mascotte[data-momento="mattina"] .sf-mattina,
+.mascotte[data-momento="pomeriggio"] .sf-pomeriggio,
+.mascotte[data-momento="sera"] .sf-sera,
+.mascotte[data-momento="notte"] .sf-notte {
+  display: inline;
+}
+
+/* GLI UMORI: felice se hai preso tutto, triste se hai dimenticato una dose. */
+.umore-felice,
+.umore-triste {
+  display: none;
+}
+.mascotte.felice .umore-felice,
+.mascotte.preoccupata .umore-triste {
+  display: inline;
+}
+
+/*
+  QUANDO LA TOCCHI: rimbalza (e basta: niente altre animazioni, la scena resta ferma).
+  La classe "salta" la mette il JavaScript a ogni tocco.
+*/
+.mascotte.salta .mascotte-figura {
+  animation: molla 0.8s ease-out;
+}
+/* Il rimbalzo: si schiaccia, salta in alto girandosi un po', atterra, fa un rimbalzino e si ferma. */
+@keyframes molla {
+  0%   { transform: translateY(0) rotate(0) scale(1, 1); }
+  12%  { transform: translateY(0) rotate(0) scale(1.08, 0.9); }
+  35%  { transform: translateY(-22px) rotate(-7deg) scale(0.95, 1.06); }
+  55%  { transform: translateY(0) rotate(4deg) scale(1.06, 0.93); }
+  70%  { transform: translateY(-8px) rotate(-2deg) scale(1, 1.02); }
+  85%  { transform: translateY(0) rotate(0) scale(1.02, 0.98); }
+  100% { transform: translateY(0) rotate(0) scale(1, 1); }
 }
 /* E il fumetto "spunta" con la frase nuova. */
 .fumetto.nuova-frase {
   animation: spunta 0.3s ease;
 }
-
-@keyframes sbatti {
-  0%, 92%, 100% { transform: scaleY(1); }
-  95%           { transform: scaleY(0.1); }
-}
-@keyframes saluta {
-  0%, 100% { transform: rotate(0deg); }
-  50%      { transform: rotate(-18deg); }
-}
-@keyframes saltello {
-  0%   { transform: translateY(0) rotate(0); }
-  30%  { transform: translateY(-14px) rotate(-6deg); }
-  60%  { transform: translateY(0) rotate(4deg); }
-  80%  { transform: translateY(-4px) rotate(0); }
-  100% { transform: translateY(0); }
-}
 @keyframes spunta {
   from { transform: scale(0.92); opacity: 0.4; }
   to   { transform: scale(1); opacity: 1; }
 }
-
-
-/* ---------- 13 ter. GLI UMORI DELLA MASCOTTE ---------- */
-
-/* All'inizio si vede solo il sorriso normale: le altre bocche e le sopracciglia sono nascoste. */
-.bocca-felice,
-.bocca-preoccupata,
-.sopracciglia {
-  display: none;
+/* Chi preferisce meno movimento (impostazione del telefono): niente rimbalzo. */
+@media (prefers-reduced-motion: reduce) {
+  .mascotte.salta .mascotte-figura {
+    animation: none;
+  }
 }
-/* Felice (hai preso tutto): bocca aperta contenta. */
-.mascotte.felice .bocca-normale { display: none; }
-.mascotte.felice .bocca-felice { display: inline; }
-/* Preoccupata (c'è una dose in ritardo): bocca storta e sopracciglia all'insù. */
-.mascotte.preoccupata .bocca-normale { display: none; }
-.mascotte.preoccupata .bocca-preoccupata,
-.mascotte.preoccupata .sopracciglia { display: inline; }
-/* Quando è preoccupata non saluta: il braccino sta fermo. */
-.mascotte.preoccupata .braccio-saluto {
-  animation: none;
-}
-
 
 /* ---------- 13 quater. LA FESTA: I CORIANDOLI ---------- */
 
@@ -2026,8 +2228,8 @@ button {
   .saluto {
     font-size: 1.75em;
   }
-  .illustrazione {
-    width: 110px;
+  .disegno-cielo {
+    width: 160px;
   }
   .blister {
     gap: 6px;
@@ -2038,4 +2240,332 @@ button {
   .azione {
     font-size: 0.85em;
   }
+}
+
+/* ======================================================================
+   15. LO STILE PLAYFUL POP (la "regia" grafica dell'app)
+   Le regole qui sotto vengono DOPO le altre, quindi vincono su quelle di prima.
+   Le idee, sempre le stesse in tutta l'app:
+   - colori PIENI e allegri per gli stati: turchese = presa, corallo = in ritardo,
+     con scritte e icone Ink (scure) sopra, come i pulsanti tondi del catalogo;
+   - icone pulite dentro cerchi colorati (sole, rosa, viola, turchese, Ink);
+   - texture solo nei punti "importanti": grana viola nella fascia in alto,
+     tramonto quando hai preso tutto; sotto siringhe, boccette e bustine uno sfondo lilla semplice;
+   - contorno Ink + ombra netta per le cose "disegnate" e per il pulsante "+".
+   ====================================================================== */
+
+/* I colori di stato, in un posto solo. color-mix mescola due colori: es. 16% corallo + 84% card. */
+:root {
+  --stato-presa: var(--pp-turchese);
+  --stato-ritardo: var(--pp-corallo);
+  --riga-presa: var(--pp-turchese-tenue);
+  --riga-ritardo: #FFEDE7;
+}
+:root[data-tema="scuro"] {
+  /* Nel buio le righe restano COLORATE (non grigie): un velo del colore sopra la card. */
+  --stato-presa: #4FDCCF;
+  --stato-ritardo: #FF8466;
+  --riga-presa: color-mix(in srgb, #4FDCCF 15%, var(--pp-superficie));
+  /* Un arancio scuro diventa per forza "marrone spento": qui lo sfondo resta quasi neutro
+     e a dare colore sono il bordo, l'alone e le etichette corallo pieno. */
+  --riga-ritardo: color-mix(in srgb, #FF8466 8%, var(--pp-superficie));
+}
+:root[data-tema="scuro"] .dose.in-ritardo {
+  border-width: 2px;
+}
+
+/* ---------- La testa della scheda "Oggi": semplice, la protagonista è la lista ---------- */
+/* Titolo con l'ultima parola sottolineata a mano, riepilogo e una barra sottile. */
+.banner-oggi {
+  margin-bottom: 16px;
+}
+.banner-oggi .testa-scheda {
+  margin-bottom: 12px;
+}
+.banner-oggi .barra {
+  height: 8px;
+  margin-bottom: 0;
+  background: var(--pp-primario-tenue);
+}
+.banner-oggi .barra-piena {
+  background: var(--pp-colore-primario);
+}
+/* Hai preso tutto: la barra diventa turchese (il colore del "fatto"). */
+.banner-oggi.completa .barra-piena {
+  background: var(--stato-presa);
+}
+/* La stellina disegnata sul bordo della scheda, un po' storta (segno a mano di Playful Pop). */
+#vista-oggi .scheda {
+  position: relative;
+}
+.stella-scheda {
+  position: absolute;
+  top: -16px;
+  right: -12px;
+  width: 42px;
+  transform: rotate(14deg);
+  --pp-colore-segno: var(--pp-viola);
+}
+/* Nel buio un viola più chiaro, altrimenti sparisce. */
+:root[data-tema="scuro"] .stella-scheda {
+  --pp-colore-segno: var(--pp-colore-primario);
+}
+/* ...e quando hai preso tutto diventa gialla. "~" = un elemento che viene dopo, allo stesso livello. */
+.banner-oggi.completa ~ .stella-scheda {
+  --pp-colore-segno: var(--pp-sole);
+}
+/* ---------- I titoletti Mattina / Pomeriggio / Sera: icona in un cerchietto colorato ---------- */
+.icona-momento {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.titolo-momento .icona-momento svg {
+  width: 16px;
+  height: 16px;
+  color: var(--pp-ink);
+}
+.momento-mattina .icona-momento    { background: var(--pp-sole); }
+.momento-pomeriggio .icona-momento { background: var(--pp-rosa); }
+.momento-sera .icona-momento       { background: var(--pp-viola); }
+.titolo-momento {
+  gap: 8px;
+  color: var(--pp-testo);
+  font-size: 0.85em;
+}
+
+/* ---------- Le righe delle dosi ---------- */
+.dose {
+  border: 1.5px solid var(--pp-bordo);
+}
+.ora {
+  background: var(--pp-superficie-tenue);
+  color: var(--pp-testo);
+  font-weight: 700;
+}
+/* Il cerchio da spuntare: un anello viola; la spunta disegnata dentro si vede solo da presa. */
+.spunta {
+  width: 36px;
+  height: 36px;
+  border: 2.5px solid var(--pp-colore-primario);
+  color: var(--pp-ink);
+}
+.spunta svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+/*
+  LA GERARCHIA DELLE RIGHE: deve saltare all'occhio quello che c'è ancora da FARE.
+  - In ritardo: la più evidente (corallo pieno e ombra netta corallo).
+  - Da prendere: bianca, bordo lilla, orario lilla e un'ombra netta lilla (come un adesivo).
+  - Presa: tranquilla, "archiviata": niente ombra, testi più tenui, spunta turchese chiaro.
+*/
+/* DA PRENDERE (la riga normale). */
+.dose {
+  border-color: var(--pp-lavanda-tenue);
+  box-shadow: 3px 3px 0 var(--pp-lavanda-tenue);
+}
+.dose .ora {
+  background: var(--pp-primario-tenue);
+  color: var(--pp-colore-primario);
+}
+
+/* PRESA: sfondo della card, bordo sottile, niente ombra, testi tenui. */
+.dose.presa {
+  background: var(--pp-superficie);
+  border-color: var(--pp-bordo);
+  box-shadow: none;
+}
+.dose.presa .ora {
+  background: var(--pp-superficie-tenue);
+  color: var(--pp-testo-tenue);
+}
+.dose.presa .nome {
+  color: var(--pp-testo-tenue);
+  font-weight: 600;
+}
+.dose.presa .spunta {
+  width: 32px;
+  height: 32px;
+  background: var(--riga-presa);
+  border-color: var(--riga-presa);
+  color: var(--pp-successo);
+}
+.dose.presa .spunta svg {
+  opacity: 1;
+}
+
+/* IN RITARDO: la più evidente. Orario ed etichetta corallo PIENI con scritta Ink, ombra netta corallo. */
+.dose.in-ritardo {
+  background: var(--riga-ritardo);
+  border-color: var(--stato-ritardo);
+  box-shadow: 3px 3px 0 var(--stato-ritardo);
+}
+.dose.in-ritardo .ora,
+.etichetta-ritardo {
+  background: var(--stato-ritardo);
+  color: var(--pp-ink);
+}
+.dose.in-ritardo .spunta {
+  border-color: var(--stato-ritardo);
+}
+.dose.in-ritardo .divisore {
+  background: color-mix(in srgb, var(--stato-ritardo) 45%, transparent);
+}
+/* Le dosi dei giorni futuri: niente ombra (non si possono ancora spuntare). */
+.dose:disabled {
+  box-shadow: none;
+}
+/* ---------- Pulsanti tondi con icona, come nel catalogo (cerchio pieno, icona Ink) ---------- */
+/* La luna/sole: cerchio Ink con icona crema (nel buio si inverte). */
+.pulsante-tema {
+  background: var(--pp-ink);
+  color: var(--pp-crema);
+}
+:root[data-tema="scuro"] .pulsante-tema {
+  background: var(--pp-crema);
+  color: var(--pp-ink);
+}
+/* La matita per modificare: cerchio giallo sole. */
+.modifica-scheda,
+.modifica-scheda:hover {
+  width: 38px;
+  height: 38px;
+  background: var(--pp-sole);
+  color: var(--pp-ink);
+}
+/* Il "+" fisso: cerchio viola con contorno Ink e ombra netta, come un adesivo. */
+.pulsante-fisso {
+  background: var(--pp-viola);
+  color: var(--pp-ink);
+  border: 2.5px solid var(--pp-ink);
+  box-shadow: 4px 4px 0 var(--ombra-disegno);
+}
+:root[data-tema="scuro"] .pulsante-fisso {
+  border-color: var(--pp-crema);
+}
+
+/* ---------- Le bustine ---------- */
+.contenitore-bustine {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 22px 12px 18px;
+}
+.bustina {
+  display: block;
+  width: 60px;
+  margin-left: -24px;              /* si sovrappongono un po', come un mazzetto */
+  transform: rotate(var(--giro, 0deg));
+  filter: drop-shadow(2px 2px 0 var(--ombra-disegno));
+}
+.bustina:first-child {
+  margin-left: 0;
+}
+.contenitore .bustina svg {
+  width: 100%;
+  max-width: none;
+}
+.carta-bustina {
+  fill: var(--colore);
+}
+/* Finite: resta una bustina "fantasma", trasparente. */
+.contenitore-bustine.vuota .bustina {
+  opacity: 0.35;
+  filter: none;
+}
+/* Quella appena presa vola via verso l'alto. */
+.vola-via-bustina {
+  position: absolute;
+  left: calc(50% - 30px);
+  top: 22px;
+  margin: 0;
+  animation: vola-bustina 0.7s ease-out forwards;
+}
+@keyframes vola-bustina {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-50px) rotate(25deg) scale(0.6); opacity: 0; }
+}
+
+/* ======================================================================
+   16. IL CIELO DIETRO IL SALUTO (pagina "Oggi")
+   Uno sfondo sfumato che cambia con l'ora (mattina, pomeriggio, sera), con la grana
+   di Playful Pop e, a destra, il sole che sorge, il sole alto o la luna.
+   Sta DIETRO la barra in alto, il saluto e i giorni, e in fondo sfuma nel colore della pagina.
+   ====================================================================== */
+
+/* I colori del cielo: --cielo-alto (in cima) e --cielo-basso (a metà), poi sfuma nello sfondo. */
+.cielo[data-momento="mattina"]    { --cielo-alto: #FFD6B3; --cielo-basso: #FFEFD6; --nuvola: #FFFFFF; }
+.cielo[data-momento="pomeriggio"] { --cielo-alto: #FFC6E2; --cielo-basso: #FFE8DC; --nuvola: #FFFFFF; }
+.cielo[data-momento="sera"]       { --cielo-alto: #C9B8FF; --cielo-basso: #EAE2FF; --nuvola: #F6F2FF; }
+/* Nel tema scuro: gli stessi cieli, ma di notte (colori profondi, mai marroni o grigi). */
+:root[data-tema="scuro"] .cielo[data-momento="mattina"]    { --cielo-alto: #4A2A3E; --cielo-basso: #251A2A; --nuvola: #5A4578; }
+:root[data-tema="scuro"] .cielo[data-momento="pomeriggio"] { --cielo-alto: #4D2250; --cielo-basso: #26182E; --nuvola: #64457E; }
+:root[data-tema="scuro"] .cielo[data-momento="sera"]       { --cielo-alto: #2E2468; --cielo-basso: #18142E; --nuvola: #3F357A; }
+
+.cielo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(310px + env(safe-area-inset-top));
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;      /* non "ruba" i tocchi */
+  background: linear-gradient(180deg, var(--cielo-alto) 0%, var(--cielo-basso) 55%, var(--pp-sfondo) 100%);
+}
+/* La grana "grunge" sopra il cielo: sfuma verso il basso insieme al colore. */
+.cielo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--pp-img-grana-scura);
+  -webkit-mask-image: linear-gradient(180deg, black 30%, transparent 95%);
+  mask-image: linear-gradient(180deg, black 30%, transparent 95%);
+}
+/* La barra in alto e il contenuto stanno SOPRA il cielo. */
+.barra-alta,
+main {
+  position: relative;
+  z-index: 1;
+}
+/* Il disegno a destra: allineato alla colonna dell'app anche sul computer. */
+.disegno-cielo {
+  position: absolute;
+  top: calc(44px + env(safe-area-inset-top));
+  right: max(0px, calc((100% - 640px) / 2));
+  width: 190px;
+  height: auto;
+}
+/* Si vede solo la scena del momento giusto. */
+.cielo-scena {
+  display: none;
+}
+.cielo[data-momento="mattina"] .cielo-mattina,
+.cielo[data-momento="pomeriggio"] .cielo-pomeriggio,
+.cielo[data-momento="sera"] .cielo-sera {
+  display: inline;
+}
+.nuvola {
+  fill: var(--nuvola);
+}
+/* Nella pagina "Medicine" il cielo non c'è. ":has" = "che contiene": se la pagina Oggi è nascosta... */
+body:has(#vista-oggi[hidden]) .cielo {
+  display: none;
+}
+/* Il saluto un po' più distanziato dalla barra in alto, per far respirare il cielo. */
+.saluto-box {
+  margin-top: 22px;
+  min-height: 92px;
 }
