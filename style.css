@@ -1723,20 +1723,25 @@ button {
   padding: 4px;
 }
 
-/* La scheda di una medicina che oggi non va presa è un po' più tenue. */
-.scheda-blister.non-oggi {
+/*
+  Le schede "a posto per oggi" diventano più tenui (semitrasparenti),
+  così salta all'occhio solo quello che c'è ancora da prendere:
+  - non-oggi: oggi questa medicina non va presa;
+  - presa-oggi: l'hai già presa tutta.
+  Il concetto è lo stesso, quindi anche l'aspetto è lo stesso.
+*/
+.scheda-blister.non-oggi,
+.scheda-blister.presa-oggi {
   opacity: 0.7;
 }
 /*
-  Già presa oggi: solo lo SFONDO della scheda diventa lilla semitrasparente (senza bordo né ombra).
-  Il contenuto (nome, blister, siringa...) resta ben visibile.
-  rgba(238, 232, 247, 0.6) è il nostro lilla (#EEE8F7) con il 60% di opacità.
+  Già presa oggi: in più lo SFONDO della scheda diventa lilla semitrasparente (senza bordo né ombra).
 */
 .scheda-blister.presa-oggi {
   background: var(--velo-presa);
   border-color: transparent;
   box-shadow: none;
-  transition: background 0.4s;
+  transition: background 0.4s, opacity 0.4s;
 }
 
 
