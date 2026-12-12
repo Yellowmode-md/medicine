@@ -178,13 +178,8 @@
 
   <!-- ===== BARRA IN ALTO: logo, nome dell'app e interruttore della lingua ===== -->
   <header class="barra-alta">
-    <!-- Il logo: una piccola capsula disegnata in SVG (un'immagine fatta di forme scritte come testo). -->
-    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <g transform="translate(16 16) rotate(-40)">
-        <rect x="-13" y="-6.5" width="26" height="13" rx="6.5" fill="#EEE8F7" stroke="#9275BD" stroke-width="2"/>
-        <path d="M0 -6.5 H6.5 A6.5 6.5 0 0 1 6.5 6.5 H0 Z" fill="#9275BD"/>
-      </g>
-    </svg>
+    <!-- Il logo: la stessa icona dell'app (la mascotte su sfondo giallo). alt="" perché accanto c'è già il nome. -->
+    <img class="logo" src="icona-192.png" alt="" width="32" height="32">
     <span class="nome-app" data-testo="nomeApp">Le mie medicine</span>
 
     <!--
@@ -285,7 +280,7 @@
         Due strati, uno sopra l'altro:
         1) lo SFONDO (disegno SVG) che cambia con l'ora, grazie a data-momento sul pulsante
            (lo sceglie il JavaScript): mattina, pomeriggio, sera e notte (dalle 22 alle 5);
-        2) la MASCOTTE (immagine img/mascotte.webp) con sopra i dettagli dell'umore:
+        2) la MASCOTTE (immagine mascotte.webp) con sopra i dettagli dell'umore:
            - "felice" (hai preso tutto): un sorriso e due stelline;
            - "preoccupata" = triste (hai dimenticato una dose): sopracciglia tristi,
              bocca all'ingiù e una lacrimuccia.
@@ -348,7 +343,7 @@
 
           <!-- 2) LA MASCOTTE con i dettagli dell'umore: quando la tocchi rimbalzano tutti insieme. -->
           <span class="mascotte-figura">
-            <img class="mascotte-img" src="img/mascotte.webp" alt="" width="383" height="370">
+            <img class="mascotte-img" src="mascotte.webp" alt="" width="383" height="370">
             <!-- viewBox 383×370 = le misure dell'immagine: così i dettagli cadono al punto giusto sulla faccia. -->
             <svg class="mascotte-umore" viewBox="0 0 383 370" aria-hidden="true" focusable="false">
               <!-- FELICE: un sorriso e due stelline intorno alla testa. -->

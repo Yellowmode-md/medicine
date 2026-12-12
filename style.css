@@ -152,6 +152,7 @@ body {
 .logo {
   width: 32px;
   height: 32px;
+  border-radius: 9px;        /* angoli arrotondati, come l'icona sul telefono */
 }
 .nome-app {
   font-weight: 700;
