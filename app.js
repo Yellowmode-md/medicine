@@ -269,7 +269,6 @@ const TESTI = {
     promemoriaNota: "Ricevi una notifica all'ora delle medicine, anche con l'app chiusa. Se dopo 30 minuti non le hai ancora segnate, arriva un secondo avviso.",
     promemoriaAttiviNota: "Promemoria attivi su questo telefono. Al server mandiamo solo gli orari: i nomi delle medicine restano qui.",
     attivaPromemoria: "Attiva i promemoria",
-    provaPromemoria: "Manda una notifica di prova",
     disattivaPromemoria: "Disattiva i promemoria",
     promemoriaAttivati: "Promemoria attivati",
     promemoriaDisattivati: "Promemoria disattivati",
@@ -277,8 +276,9 @@ const TESTI = {
     promemoriaErrore: "Non riesco a parlare con il server dei promemoria. Controlla la connessione e riprova",
     promemoriaIphone: "Su iPhone i promemoria funzionano solo con l'app nella schermata Home: tocca Condividi → Aggiungi alla schermata Home, poi apri l'app da lì.",
     promemoriaNonSupportati: "Questo browser non può ricevere notifiche.",
-    provaMandata: "Prova mandata: la notifica arriva tra pochi secondi",
-    provaAspetta: "Aspetta un minuto prima di mandare un'altra prova",
+    chiediPromemoria: "Vuoi ricevere una notifica all'ora delle medicine, anche con l'app chiusa? Puoi cambiare idea quando vuoi nella pagina Medicine, scheda Promemoria.",
+    siPromemoria: "Sì, avvisami",
+    nonOra: "Non ora",
 
     // --- Mascotte ---
     toccaMascotte: "Tocca la mascotte per una frase motivazionale",
@@ -539,7 +539,6 @@ const TESTI = {
     promemoriaNota: "Get a notification when it's time for your medicines, even with the app closed. If you haven't checked them off after 30 minutes, a second reminder arrives.",
     promemoriaAttiviNota: "Reminders are on for this phone. Only the times are sent to the server: medicine names stay here.",
     attivaPromemoria: "Turn on reminders",
-    provaPromemoria: "Send a test notification",
     disattivaPromemoria: "Turn off reminders",
     promemoriaAttivati: "Reminders on",
     promemoriaDisattivati: "Reminders off",
@@ -547,8 +546,9 @@ const TESTI = {
     promemoriaErrore: "Can't reach the reminder server. Check your connection and try again",
     promemoriaIphone: "On iPhone, reminders only work with the app on the Home Screen: tap Share → Add to Home Screen, then open the app from there.",
     promemoriaNonSupportati: "This browser can't receive notifications.",
-    provaMandata: "Test sent: the notification will arrive in a few seconds",
-    provaAspetta: "Wait a minute before sending another test",
+    chiediPromemoria: "Want a notification when it's time for your medicines, even with the app closed? You can change your mind anytime on the Medicines page, in Reminders.",
+    siPromemoria: "Yes, remind me",
+    nonOra: "Not now",
 
     // --- Mascot ---
     toccaMascotte: "Tap the mascot for a motivational quote",
@@ -764,6 +764,7 @@ function salvaTutto() {
   salvaDati(CHIAVE_MEDICINE, medicine);
   salvaDati(CHIAVE_PRESE, storico);
   sincronizzaPromemoria(); // se i promemoria sono attivi, il server riceve gli orari aggiornati
+  forseChiediPromemoria(); // la prima volta che ci sono medicine, chiediamo se vuoi le notifiche
 }
 
 /*
@@ -1233,12 +1234,16 @@ const pulsanteNoFinestra = document.getElementById("no-finestra");
 
 let rispondiFinestra = null; // la funzione che "mantiene la promessa" con la risposta (null = finestra chiusa)
 let numeroFinestra = 1;      // il numero mostrato nel contatore "−  1  +"
+let azioneSubitoFinestra = null; // cosa fare SUBITO, dentro il tocco su "Sì" (vedi alSi qui sotto)
 
 /*
-  Apre la finestra. opzioni = { testo, si, no, numero }:
+  Apre la finestra. opzioni = { testo, si, no, numero, alSi }:
   - testo: la domanda;
   - si / no: le scritte dei due pulsanti;
-  - numero: true se deve comparire il contatore (allora la risposta è il numero, o null).
+  - numero: true se deve comparire il contatore (allora la risposta è il numero, o null);
+  - alSi (facoltativo): una funzione da eseguire nel momento stesso in cui tocchi "Sì".
+    Serve per il permesso delle notifiche: l'iPhone lo concede solo se chiesto
+    proprio mentre stai toccando un pulsante.
 */
 function apriFinestra(opzioni) {
   return new Promise(function (risolvi) {
@@ -1250,6 +1255,7 @@ function apriFinestra(opzioni) {
     valoreFinestra.textContent = "1";
     veloFinestra.hidden = false;
     rispondiFinestra = risolvi;
+    azioneSubitoFinestra = opzioni.alSi || null;
     pulsanteSiFinestra.focus(); // così con la tastiera basta premere Invio
   });
 }
@@ -1261,6 +1267,7 @@ function chiudiFinestra(risposta) {
   }
   const risolvi = rispondiFinestra;
   rispondiFinestra = null;
+  azioneSubitoFinestra = null;
   veloFinestra.hidden = true;
   risolvi(risposta);
 }
@@ -1289,7 +1296,11 @@ pulsantePiuFinestra.addEventListener("click", function () {
   cambiaNumeroFinestra(1);
 });
 pulsanteSiFinestra.addEventListener("click", function () {
+  const azioneSubito = azioneSubitoFinestra; // la leggiamo prima che chiudiFinestra la cancelli
   chiudiFinestra(contatoreFinestra.hidden ? true : numeroFinestra);
+  if (azioneSubito) {
+    azioneSubito();
+  }
 });
 pulsanteNoFinestra.addEventListener("click", function () {
   chiudiFinestra(contatoreFinestra.hidden ? false : null);
@@ -3694,7 +3705,6 @@ let statoPromemoria = caricaDati(CHIAVE_PROMEMORIA, { id: null, attivi: false })
 const sezionePromemoria = document.getElementById("sezione-promemoria");
 const notaPromemoria = document.getElementById("nota-promemoria");
 const pulsanteAttivaPromemoria = document.getElementById("attiva-promemoria");
-const pulsanteProvaPromemoria = document.getElementById("prova-promemoria");
 const pulsanteDisattivaPromemoria = document.getElementById("disattiva-promemoria");
 
 /* Registriamo il service worker (sw.js) appena si apre l'app. */
@@ -3734,7 +3744,6 @@ function mostraStatoPromemoria() {
   }
   notaPromemoria.textContent = nota;
   pulsanteAttivaPromemoria.hidden = !puoAttivare || statoPromemoria.attivi;
-  pulsanteProvaPromemoria.hidden = !statoPromemoria.attivi;
   pulsanteDisattivaPromemoria.hidden = !statoPromemoria.attivi;
 }
 
@@ -3929,27 +3938,32 @@ async function disattivaPromemoria() {
   mostraAvviso(t("promemoriaDisattivati"), false);
 }
 
-/* "Manda una notifica di prova". */
-async function provaPromemoria() {
-  pulsanteProvaPromemoria.disabled = true;
-  try {
-    await inviaAlServer(); // prima ci assicuriamo che il server abbia i dati giusti
-    const risposta = await chiamaServer("/prova", { id: statoPromemoria.id });
-    if (!risposta.ok) {
-      throw new Error("stato " + risposta.stato);
-    }
-    mostraAvviso(t("provaMandata"), false);
-  } catch (errore) {
-    suonoErrore();
-    // 429: hai appena mandato una prova (il server ne accetta una al minuto).
-    mostraAvviso(errore.stato === 429 ? t("provaAspetta") : t("promemoriaErrore"), false);
+/*
+  La PRIMA volta che apri l'app (con almeno una medicina) ti chiediamo noi se vuoi i promemoria.
+  Lo chiediamo una volta sola: se rispondi "Non ora", puoi attivarli quando vuoi
+  dalla scheda Promemoria nella pagina Medicine.
+  Se l'app non ha ancora medicine, la domanda arriva subito dopo che ne aggiungi una.
+*/
+function forseChiediPromemoria() {
+  if (statoPromemoria.chiesto || statoPromemoria.attivi || INDIRIZZO_SERVER === "" ||
+      medicine.length === 0 || !notificheSupportate() || eIPhoneNonInstallato() ||
+      Notification.permission === "denied") {
+    return;
   }
-  pulsanteProvaPromemoria.disabled = false;
+  // Aspettiamo un attimo, così la pagina è già disegnata quando compare la domanda.
+  setTimeout(function () {
+    if (statoPromemoria.chiesto || rispondiFinestra !== null) {
+      return; // già chiesto, oppure c'è già un'altra domanda aperta: riproveremo al prossimo salvataggio
+    }
+    statoPromemoria.chiesto = true;
+    salvaDati(CHIAVE_PROMEMORIA, statoPromemoria);
+    // alSi: il permesso viene chiesto proprio nel tocco su "Sì, avvisami" (l'iPhone lo pretende).
+    apriFinestra({ testo: t("chiediPromemoria"), si: t("siPromemoria"), no: t("nonOra"), numero: false, alSi: attivaPromemoria });
+  }, 800);
 }
 
 pulsanteAttivaPromemoria.addEventListener("click", attivaPromemoria);
 pulsanteDisattivaPromemoria.addEventListener("click", disattivaPromemoria);
-pulsanteProvaPromemoria.addEventListener("click", provaPromemoria);
 
 
 /* ============================================================
