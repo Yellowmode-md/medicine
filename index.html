@@ -619,6 +619,34 @@
       </details>
 
       <!--
+        ===== PROMEMORIA =====
+        Le notifiche all'ora delle medicine. La scheda resta nascosta finché in app.js
+        non c'è l'indirizzo del server (INDIRIZZO_SERVER). La spiegazione la scrive app.js,
+        perché cambia (attivi / non attivi / iPhone da aggiungere alla Home...).
+      -->
+      <section id="sezione-promemoria" class="scheda sezione-dati" hidden>
+        <h2 data-testo="promemoria">Promemoria</h2>
+        <p id="nota-promemoria" class="nota"></p>
+        <div class="pulsanti-dati">
+          <button type="button" id="attiva-promemoria" class="pulsante-leggero">
+            <!-- Icona: una campanella -->
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>
+            <span data-testo="attivaPromemoria">Attiva i promemoria</span>
+          </button>
+          <button type="button" id="prova-promemoria" class="pulsante-leggero" hidden>
+            <!-- Icona: un aeroplanino di carta (manda) -->
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4L3.5 11l6.5 2.5L12.5 20z"/><path d="M10 13.5L20 4"/></svg>
+            <span data-testo="provaPromemoria">Manda una notifica di prova</span>
+          </button>
+          <button type="button" id="disattiva-promemoria" class="pulsante-leggero" hidden>
+            <!-- Icona: la campanella sbarrata -->
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path d="M4 4l16 16"/></svg>
+            <span data-testo="disattivaPromemoria">Disattiva i promemoria</span>
+          </button>
+        </div>
+      </section>
+
+      <!--
         ===== I TUOI DATI =====
         Salvare e caricare una copia di tutte le medicine e dello storico (un piccolo file .json).
         Serve per non perdere niente se cambi telefono o cancelli i dati del browser.

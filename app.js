@@ -264,6 +264,22 @@ const TESTI = {
     copiaCaricata: "Copia caricata",
     copiaNonValida: "Questo file non è una copia di Le mie medicine",
 
+    // --- Promemoria (notifiche) ---
+    promemoria: "Promemoria",
+    promemoriaNota: "Ricevi una notifica all'ora delle medicine, anche con l'app chiusa. Se dopo 30 minuti non le hai ancora segnate, arriva un secondo avviso.",
+    promemoriaAttiviNota: "Promemoria attivi su questo telefono. Al server mandiamo solo gli orari: i nomi delle medicine restano qui.",
+    attivaPromemoria: "Attiva i promemoria",
+    provaPromemoria: "Manda una notifica di prova",
+    disattivaPromemoria: "Disattiva i promemoria",
+    promemoriaAttivati: "Promemoria attivati",
+    promemoriaDisattivati: "Promemoria disattivati",
+    promemoriaNegato: "Le notifiche sono bloccate: puoi permetterle dalle impostazioni del telefono, poi riprova.",
+    promemoriaErrore: "Non riesco a parlare con il server dei promemoria. Controlla la connessione e riprova",
+    promemoriaIphone: "Su iPhone i promemoria funzionano solo con l'app nella schermata Home: tocca Condividi → Aggiungi alla schermata Home, poi apri l'app da lì.",
+    promemoriaNonSupportati: "Questo browser non può ricevere notifiche.",
+    provaMandata: "Prova mandata: la notifica arriva tra pochi secondi",
+    provaAspetta: "Aspetta un minuto prima di mandare un'altra prova",
+
     // --- Mascotte ---
     toccaMascotte: "Tocca la mascotte per una frase motivazionale",
     toccami: "Toccami!",
@@ -518,6 +534,22 @@ const TESTI = {
     copiaCaricata: "Copy loaded",
     copiaNonValida: "This file isn't a copy of My medicines",
 
+    // --- Reminders (notifications) ---
+    promemoria: "Reminders",
+    promemoriaNota: "Get a notification when it's time for your medicines, even with the app closed. If you haven't checked them off after 30 minutes, a second reminder arrives.",
+    promemoriaAttiviNota: "Reminders are on for this phone. Only the times are sent to the server: medicine names stay here.",
+    attivaPromemoria: "Turn on reminders",
+    provaPromemoria: "Send a test notification",
+    disattivaPromemoria: "Turn off reminders",
+    promemoriaAttivati: "Reminders on",
+    promemoriaDisattivati: "Reminders off",
+    promemoriaNegato: "Notifications are blocked: allow them in your phone settings, then try again.",
+    promemoriaErrore: "Can't reach the reminder server. Check your connection and try again",
+    promemoriaIphone: "On iPhone, reminders only work with the app on the Home Screen: tap Share → Add to Home Screen, then open the app from there.",
+    promemoriaNonSupportati: "This browser can't receive notifications.",
+    provaMandata: "Test sent: the notification will arrive in a few seconds",
+    provaAspetta: "Wait a minute before sending another test",
+
     // --- Mascot ---
     toccaMascotte: "Tap the mascot for a motivational quote",
     toccami: "Tap me!",
@@ -731,6 +763,7 @@ function salvaTutto() {
   pulisciStorico();
   salvaDati(CHIAVE_MEDICINE, medicine);
   salvaDati(CHIAVE_PRESE, storico);
+  sincronizzaPromemoria(); // se i promemoria sono attivi, il server riceve gli orari aggiornati
 }
 
 /*
@@ -3629,8 +3662,294 @@ pulsanteAnnullaAzione.addEventListener("click", annullaUltimaAzione);
 document.addEventListener("visibilitychange", function () {
   if (!document.hidden) {
     aggiornaTutto();
+    sincronizzaPromemoria(); // e ricordiamo al server i prossimi giorni
   }
 });
+
+
+/* ============================================================
+   PROMEMORIA (le notifiche all'ora delle medicine)
+   ============================================================
+   Come funziona, in breve:
+   1. Tocchi "Attiva i promemoria": il telefono chiede il permesso per le notifiche.
+   2. Il telefono ci dà un "indirizzo per le notifiche" (lo crea Apple o Google).
+   3. Mandiamo al NOSTRO server (su Cloudflare) quell'indirizzo e gli ORARI delle dosi
+      ancora da prendere nei prossimi 30 giorni. Solo gli orari, niente nomi.
+   4. Il server, all'ora giusta, manda un messaggio; il service worker (sw.js) lo riceve
+      e mostra la notifica con i nomi, che legge da una copia salvata qui nel telefono.
+   Ogni volta che segni una dose o cambi una medicina, il server riceve gli orari aggiornati:
+   così non ti avvisa per una dose che hai già preso.
+*/
+
+/* L'indirizzo del server dei promemoria (il tuo Worker su Cloudflare). Finché è vuoto, la scheda resta nascosta. */
+const INDIRIZZO_SERVER = "https://timeclock.martina-dellacqua.workers.dev";
+
+const CHIAVE_PROMEMORIA = "medicine-promemoria"; // nel localStorage: { id: "codice del telefono", attivi: true/false }
+const GIORNI_CALENDARIO = 30;                    // per quanti giorni in avanti mandiamo gli orari
+const CACHE_PROMEMORIA = "medicine-promemoria";  // dove salviamo i nomi per il service worker (gli stessi nomi di sw.js)
+const FILE_NOMI = "promemoria-nomi.json";
+
+let statoPromemoria = caricaDati(CHIAVE_PROMEMORIA, { id: null, attivi: false });
+
+const sezionePromemoria = document.getElementById("sezione-promemoria");
+const notaPromemoria = document.getElementById("nota-promemoria");
+const pulsanteAttivaPromemoria = document.getElementById("attiva-promemoria");
+const pulsanteProvaPromemoria = document.getElementById("prova-promemoria");
+const pulsanteDisattivaPromemoria = document.getElementById("disattiva-promemoria");
+
+/* Registriamo il service worker (sw.js) appena si apre l'app. */
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(function () {
+    // se non riesce (es. aperta come file dal computer), semplicemente niente promemoria
+  });
+}
+
+/* Vero se questo browser sa ricevere notifiche "push". */
+function notificheSupportate() {
+  return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+}
+
+/* Vero su iPhone/iPad quando l'app è aperta in Safari e NON dalla schermata Home. */
+function eIPhoneNonInstallato() {
+  const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const installata = navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
+  return apple && !installata;
+}
+
+/* Scrive nella scheda la spiegazione giusta e mostra solo i pulsanti che servono. */
+function mostraStatoPromemoria() {
+  sezionePromemoria.hidden = INDIRIZZO_SERVER === "";
+  let nota = t("promemoriaNota");
+  let puoAttivare = true;
+  if (eIPhoneNonInstallato()) {
+    nota = t("promemoriaIphone");
+    puoAttivare = false;
+  } else if (!notificheSupportate()) {
+    nota = t("promemoriaNonSupportati");
+    puoAttivare = false;
+  } else if (Notification.permission === "denied") {
+    nota = t("promemoriaNegato");
+  } else if (statoPromemoria.attivi) {
+    nota = t("promemoriaAttiviNota");
+  }
+  notaPromemoria.textContent = nota;
+  pulsanteAttivaPromemoria.hidden = !puoAttivare || statoPromemoria.attivi;
+  pulsanteProvaPromemoria.hidden = !statoPromemoria.attivi;
+  pulsanteDisattivaPromemoria.hidden = !statoPromemoria.attivi;
+}
+
+/* Parla con il server: GET se non ci sono dati, POST se ci sono. Restituisce la risposta già letta. */
+async function chiamaServer(percorso, dati) {
+  const opzioni = dati
+    ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dati) }
+    : { method: "GET" };
+  const risposta = await fetch(INDIRIZZO_SERVER.replace(/\/$/, "") + percorso, opzioni);
+  const contenuto = await risposta.json();
+  if (!risposta.ok) {
+    const errore = new Error(contenuto.errore || "errore " + risposta.status);
+    errore.stato = risposta.status; // es. 429 = "aspetta un attimo"
+    throw errore;
+  }
+  return contenuto;
+}
+
+/* La chiave del server arriva come testo "base64url": il telefono la vuole come byte. */
+function daBase64url(testo) {
+  const normale = testo.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((testo.length + 3) % 4);
+  return Uint8Array.from(atob(normale), function (c) {
+    return c.charCodeAt(0);
+  });
+}
+
+/*
+  Le dosi ancora da prendere da IERI ai prossimi 30 giorni, raggruppate per orario:
+  - calendario: { "2026-12-13": ["08:00", "20:00"], ... }   ← va al server (solo orari)
+  - nomi:       { "2026-12-13": { "08:00": ["Pillola"] } } ← resta nel telefono, per il service worker
+  Ieri serve per le dosi di tarda sera: una dose delle 23:45 ha il secondo avviso alle 00:15.
+*/
+function calcolaPromemoria() {
+  const calendario = {};
+  const nomi = {};
+  for (let i = -1; i < GIORNI_CALENDARIO; i++) {
+    const data = spostaGiorni(dataDiOggi(), i);
+    const registrate = storico[data] || {};
+    const perOrario = {};
+    for (const dose of dosiPreviste(data)) {
+      if (codiceDose(dose.medicina, dose.orario) in registrate) {
+        continue; // già presa: niente notifica
+      }
+      if (!perOrario[dose.orario]) {
+        perOrario[dose.orario] = [];
+      }
+      perOrario[dose.orario].push(dose.medicina.nome);
+    }
+    calendario[data] = Object.keys(perOrario).sort();
+    nomi[data] = perOrario;
+  }
+  return { calendario: calendario, nomi: nomi };
+}
+
+/*
+  Salva la copia dei nomi dove il service worker la può leggere (la "Cache" del browser).
+  Ci mettiamo anche indirizzo del server e codice del telefono: servono al service worker
+  se il browser rinnova da solo l'iscrizione alle notifiche (vedi sw.js).
+*/
+async function salvaNomiPerNotifiche(nomi) {
+  const cache = await caches.open(CACHE_PROMEMORIA);
+  const contenuto = JSON.stringify({ lingua: lingua, giorni: nomi, server: INDIRIZZO_SERVER, id: statoPromemoria.id });
+  await cache.put(FILE_NOMI, new Response(contenuto, { headers: { "Content-Type": "application/json" } }));
+}
+
+/* Toglie dal telefono le notifiche delle dosi che nel frattempo hai segnato. */
+async function chiudiNotificheGiaPrese(registrazione, calendario) {
+  const notifiche = await registrazione.getNotifications();
+  for (const notifica of notifiche) {
+    const info = notifica.data || {};
+    const daPrendere = calendario[info.data]; // gli orari ancora da prendere in QUEL giorno
+    if (info.orario && daPrendere && !daPrendere.includes(info.orario)) {
+      notifica.close();
+    }
+  }
+}
+
+/* Manda al server indirizzo, fuso orario e orari aggiornati. Se qualcosa va storto, lancia un errore. */
+async function inviaAlServer() {
+  const registrazione = await navigator.serviceWorker.ready;
+  const iscrizione = await registrazione.pushManager.getSubscription();
+  if (!iscrizione) {
+    // Il telefono ha tolto l'iscrizione (es. hai bloccato le notifiche): i promemoria sono spenti.
+    statoPromemoria.attivi = false;
+    salvaDati(CHIAVE_PROMEMORIA, statoPromemoria);
+    mostraStatoPromemoria();
+    return;
+  }
+  const dati = calcolaPromemoria();
+  await salvaNomiPerNotifiche(dati.nomi);
+  await chiudiNotificheGiaPrese(registrazione, dati.calendario);
+  await chiamaServer("/sincronizza", {
+    id: statoPromemoria.id,
+    iscrizione: iscrizione.toJSON(),
+    fuso: Intl.DateTimeFormat().resolvedOptions().timeZone, // es. "Europe/Rome"
+    calendario: dati.calendario
+  });
+}
+
+/*
+  Chiamata dopo ogni salvataggio. Aspetta un secondo e mezzo prima di partire:
+  se tocchi tre pillole di fila, il server riceve UN solo aggiornamento.
+*/
+let attesaSincronizza = null;
+function sincronizzaPromemoria() {
+  if (!statoPromemoria.attivi || INDIRIZZO_SERVER === "" || !notificheSupportate()) {
+    return;
+  }
+  clearTimeout(attesaSincronizza);
+  attesaSincronizza = setTimeout(function () {
+    inviaAlServer().catch(function () {
+      // Senza internet non importa: riproveremo al prossimo salvataggio o quando riapri l'app.
+    });
+  }, 1500);
+}
+
+/*
+  Un codice a caso per riconoscere questo telefono sul server (non dice niente di te).
+  Funziona come una password: è impossibile da indovinare e resta solo qui e sul server.
+*/
+function nuovoCodiceTelefono() {
+  if (crypto.randomUUID) {
+    return crypto.randomUUID();
+  }
+  // Riserva per browser vecchi: 16 byte casuali "da crittografia", scritti come 32 lettere/numeri.
+  const byte = crypto.getRandomValues(new Uint8Array(16));
+  return Array.from(byte, function (b) {
+    return b.toString(16).padStart(2, "0");
+  }).join("");
+}
+
+/* Se segni una dose senza internet, appena la connessione torna mandiamo gli orari aggiornati. */
+window.addEventListener("online", sincronizzaPromemoria);
+
+/* "Attiva i promemoria". */
+async function attivaPromemoria() {
+  // Il permesso va chiesto SUBITO dopo il tocco (l'iPhone lo pretende).
+  const permesso = await Notification.requestPermission();
+  if (permesso !== "granted") {
+    mostraAvviso(t("promemoriaNegato"), false);
+    mostraStatoPromemoria();
+    return;
+  }
+  pulsanteAttivaPromemoria.disabled = true;
+  try {
+    const registrazione = await navigator.serviceWorker.register("sw.js");
+    await navigator.serviceWorker.ready;
+    const risposta = await chiamaServer("/chiave");
+    // Se c'era già una vecchia iscrizione la togliamo, così ripartiamo puliti.
+    const vecchia = await registrazione.pushManager.getSubscription();
+    if (vecchia) {
+      await vecchia.unsubscribe();
+    }
+    await registrazione.pushManager.subscribe({
+      userVisibleOnly: true, // promettiamo che ogni messaggio mostrerà una notifica
+      applicationServerKey: daBase64url(risposta.chiave)
+    });
+    if (!statoPromemoria.id) {
+      statoPromemoria.id = nuovoCodiceTelefono();
+    }
+    statoPromemoria.attivi = true;
+    salvaDati(CHIAVE_PROMEMORIA, statoPromemoria);
+    await inviaAlServer();
+    suonoSalva();
+    mostraAvviso(t("promemoriaAttivati"), false);
+  } catch (errore) {
+    statoPromemoria.attivi = false;
+    salvaDati(CHIAVE_PROMEMORIA, statoPromemoria);
+    suonoErrore();
+    mostraAvviso(t("promemoriaErrore"), false);
+  }
+  pulsanteAttivaPromemoria.disabled = false;
+  mostraStatoPromemoria();
+}
+
+/* "Disattiva i promemoria": togliamo l'iscrizione dal telefono e diciamo al server di dimenticarci. */
+async function disattivaPromemoria() {
+  statoPromemoria.attivi = false;
+  salvaDati(CHIAVE_PROMEMORIA, statoPromemoria);
+  mostraStatoPromemoria();
+  try {
+    const registrazione = await navigator.serviceWorker.ready;
+    const iscrizione = await registrazione.pushManager.getSubscription();
+    if (iscrizione) {
+      await iscrizione.unsubscribe();
+    }
+    await chiamaServer("/disattiva", { id: statoPromemoria.id });
+  } catch (errore) {
+    // Se il server non risponde, ci dimenticherà comunque da solo dopo un po'.
+  }
+  suonoTogli();
+  mostraAvviso(t("promemoriaDisattivati"), false);
+}
+
+/* "Manda una notifica di prova". */
+async function provaPromemoria() {
+  pulsanteProvaPromemoria.disabled = true;
+  try {
+    await inviaAlServer(); // prima ci assicuriamo che il server abbia i dati giusti
+    const risposta = await chiamaServer("/prova", { id: statoPromemoria.id });
+    if (!risposta.ok) {
+      throw new Error("stato " + risposta.stato);
+    }
+    mostraAvviso(t("provaMandata"), false);
+  } catch (errore) {
+    suonoErrore();
+    // 429: hai appena mandato una prova (il server ne accetta una al minuto).
+    mostraAvviso(errore.stato === 429 ? t("provaAspetta") : t("promemoriaErrore"), false);
+  }
+  pulsanteProvaPromemoria.disabled = false;
+}
+
+pulsanteAttivaPromemoria.addEventListener("click", attivaPromemoria);
+pulsanteDisattivaPromemoria.addEventListener("click", disattivaPromemoria);
+pulsanteProvaPromemoria.addEventListener("click", provaPromemoria);
 
 
 /* ============================================================
@@ -3681,6 +4000,7 @@ function traduciPagina() {
   aggiornaTestiModulo();
   scriviFumetto();
   aggiornaPulsanteTema(); // la descrizione del pulsante luna/sole
+  mostraStatoPromemoria(); // la spiegazione nella scheda Promemoria
 
   // Evidenziamo il pulsantino della lingua attiva.
   pulsanteLinguaIt.setAttribute("aria-pressed", lingua === "it" ? "true" : "false");
@@ -3694,6 +4014,7 @@ function cambiaLingua(nuovaLingua) {
   suonoTic();
   traduciPagina();
   aggiornaTutto(); // ridisegna le parti create dal JavaScript (giorni, dosi, blister)
+  sincronizzaPromemoria(); // le notifiche parleranno la nuova lingua
 }
 
 pulsanteLinguaIt.addEventListener("click", function () {
